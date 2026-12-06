@@ -8,12 +8,12 @@ tags:
 
 ## Principios y herramientas
 
-- [[matriz-de-eisenhower|Matriz de Eisenhower]] — decidir qué tareas priorizar según importancia y urgencia.
-- [[ley-de-parkinson|Ley de Parkinson]] — evitar que el trabajo se extienda innecesariamente hasta ocupar el tiempo disponible.
+- [[productividad/matriz-de-eisenhower|Matriz de Eisenhower]] — decidir qué tareas priorizar según importancia y urgencia.
+- [[productividad/ley-de-parkinson|Ley de Parkinson]] — evitar que el trabajo se extienda innecesariamente hasta ocupar el tiempo disponible.
 
-- [[timeboxing|Timeboxing]] — delimitar la duración de una actividad.
-- [[kanban|Kanban]] — visualizar y limitar el trabajo en curso.
-- [[gantt|Diagrama de Gantt]] — planificar actividades, hitos y dependencias.
+- [[productividad/timeboxing|Timeboxing]] — delimitar la duración de una actividad.
+- [[productividad/kanban|Kanban]] — visualizar y limitar el trabajo en curso.
+- [[productividad/gantt|Diagrama de Gantt]] — planificar actividades, hitos y dependencias.
 
 ## Cómo combinarlos
 
@@ -26,4 +26,4 @@ El objetivo no es estar ocupado más tiempo, sino obtener resultados útiles con
 - [ ] Técnica Pomodoro.
 - [ ] Principio de Pareto.
 
-[[index|Inicio]]
+[[/index|Inicio]]
