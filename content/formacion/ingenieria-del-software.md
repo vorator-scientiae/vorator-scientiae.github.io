@@ -24,19 +24,19 @@ Según las guías públicas 2026/2027:
 - Texto base: Sebastián Rubén Gómez Palomo y Eduardo Antonio Moraleda Gil, *Aproximación a la ingeniería del software*, 2.ª edición, CERASA, 2019. ISBN 9788499613291.
 - Bibliografía complementaria: Roger S. Pressman, *Ingeniería del software: un enfoque práctico*, 7.ª edición, 2010 (ISBN 9786071503145); Ian Sommerville, *Ingeniería del software*, 7.ª edición (ISBN 9788478290741); y otros títulos recogidos en la guía.
 
-### Gestión de Proyectos Informáticos
+### [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]]
 
 - Bibliografía básica: Roger S. Pressman y Bruce R. Maxim, *Ingeniería de software. Un enfoque práctico*, 9.ª edición, McGraw-Hill Interamericana. ISBN 9781456287726.
 - Bibliografía complementaria: Capers Jones, *Estimación de costos y administración de proyectos de software*, 2.ª edición, 2008. ISBN 9789701067055.
 
-La asignatura aborda tres ejes: fundamentos y gestión, planificación y estimación, seguimiento y control. Las notas [[kanban]] y [[gantt]] amplían estos ejes mediante fuentes especializadas; no son transcripciones de los manuales.
+Kanban y Gantt pertenecen específicamente a Gestión de Proyectos Informáticos, no a Introducción a la Ingeniería de Software. La asignatura aborda tres ejes: fundamentos y gestión, planificación y estimación, seguimiento y control. Las notas [[productividad/kanban]] y [[productividad/gantt]] amplían estos ejes mediante fuentes especializadas; no son transcripciones de los manuales.
 
 La bibliografía de Diseño del Software y Pruebas de Software puede consultarse en sus respectivas guías; se incorporará en futuras notas. No se han consultado los manuales íntegros.
 
 ## Notas relacionadas
 
-- [[grado-ingenieria-informatica]]
-- [[kanban]]
-- [[gantt]]
-- [[timeboxing]]
+- [[formacion/grado-ingenieria-informatica]]
+- [[productividad/kanban]]
+- [[productividad/gantt]]
+- [[productividad/timeboxing]]
 - [[tecnologia]]
