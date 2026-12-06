@@ -45,7 +45,7 @@
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     if(e.key==="F2"||e.key==="F3"){
       e.preventDefault();
-      if(!e.repeat) { if(e.key==="F2") toggleGraph(); else toggleSearch(); }
+      if(!e.repeat) { if(e.key==="F3") toggleGraph(); else toggleSearch(); }
       return;
     }
     if(e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
