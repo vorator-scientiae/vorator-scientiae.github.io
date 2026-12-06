@@ -89,3 +89,8 @@ footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Recent notes — visual consistency with LucidOS panels. */
+.recent-notes { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 8px; margin-top: 12px; min-width: 0; box-sizing: border-box; }
+.recent-notes > h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; margin: 0 0 8px; font-size: 18px; }
+.recent-notes ul { padding-inline-start: 1.25rem; }
