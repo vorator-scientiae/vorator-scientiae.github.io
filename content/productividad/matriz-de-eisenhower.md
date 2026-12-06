@@ -64,7 +64,7 @@ La clasificación depende del contexto: una mejora estética puede ser important
 
 ## Relación con la ley de Parkinson
 
-La matriz ayuda a decidir **qué hacer y cuándo**. La [[ley-de-parkinson|ley de Parkinson]] ayuda a controlar **cuánto tiempo dedicar** a una tarea.
+La matriz ayuda a decidir **qué hacer y cuándo**. La [[productividad/ley-de-parkinson|ley de Parkinson]] ayuda a controlar **cuánto tiempo dedicar** a una tarea.
 
 Después de seleccionar una prioridad, conviene definir su alcance, el criterio de finalización y un límite temporal realista. Así se reduce el riesgo de extender el trabajo sin aportar valor adicional.
 
@@ -82,5 +82,5 @@ La herramienta es una heurística, no un algoritmo que determine objetivamente e
 
 ## Notas relacionadas
 
-- [[productividad|Productividad y gestión del tiempo]]
-- [[ley-de-parkinson|Ley de Parkinson]]
+- [[productividad/index|Productividad y gestión del tiempo]]
+- [[productividad/ley-de-parkinson|Ley de Parkinson]]
