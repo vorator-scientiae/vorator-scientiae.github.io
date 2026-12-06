@@ -1,4 +1,5 @@
 ---
+graphParent: "proyectos"
 reviewed: false
 title: Hoja de ruta de LucidOS
 description: Visión, líneas futuras y experimentos previstos para el portfolio y jardín digital.
@@ -35,7 +36,7 @@ Me gustaría explorar un reproductor inspirado en Winamp o en las interfaces mul
 
 ### Terminal y herramientas Linux
 
-Quiero ampliar la terminal de LucidOS para que permita explorar el sitio, ejecutar scripts de Bash o herramientas de Linux en un entorno adecuado y consultar información actualizada.
+La terminal simulada se ha retirado de la interfaz. Como línea futura, quiero explorar una terminal funcional opcional que permita explorar el sitio, ejecutar scripts de Bash o herramientas de Linux en un entorno adecuado y consultar información actualizada.
 
 Comandos propuestos:
 
@@ -87,7 +88,7 @@ Los componentes se renderizarán dentro del cuerpo de la nota, compartirán las 
 - No exponer credenciales ni permitir acceso arbitrario al sistema de archivos, al repositorio o a servicios externos. Las consultas de red se limitarán a fuentes autorizadas y compatibles con CORS, con tratamiento de errores.
 - Cargar los módulos pesados bajo demanda, ofrecer alternativa estática accesible y mantener el sitio usable en dispositivos de bajo rendimiento.
 
-Esta funcionalidad es distinta de LucidShell: la terminal permite navegar y consultar información mediante comandos; LucidBlocks convierte cada nota en una posible aplicación interactiva integrada en el sitio.
+Esta funcionalidad es independiente de una futura terminal opcional: LucidBlocks convierte cada nota en una posible aplicación interactiva integrada en el sitio.
 
 ## Otras ideas para explorar
 
@@ -99,7 +100,7 @@ Las siguientes son propuestas abiertas, no decisiones definitivas.
 - **Panel de proyectos:** repositorios, lenguajes y actividad pública mediante datos de GitHub, con caché y actualización controlada.
 - **Museo de interfaces:** evolución de sistemas operativos, diseño gráfico y tecnología, con recreaciones originales.
 - **Registro de actividad:** diario de aprendizaje, changelog, notas recientes y RSS.
-- **Grafo avanzado:** filtros por etiquetas, agrupaciones temáticas y recorridos de aprendizaje.
+- **Grafo avanzado:** vista SVG local y global, colores e iconos por nota; explorar filtros por etiquetas y recorridos de aprendizaje.
 - **Modo ligero y offline:** evaluar caché local y PWA, manteniendo una experiencia usable sin cargar experimentos pesados.
 - **Herramientas de consulta:** calculadoras de redes, conversores, codificación de texto y utilidades de desarrollo locales.
 
@@ -110,7 +111,7 @@ Las siguientes son propuestas abiertas, no decisiones definitivas.
 | 1 | Estabilizar la interfaz VGA, accesibilidad y rendimiento |
 | 2 | Ampliar el contenido técnico, portfolio y música |
 | 3 | Crear un sistema de temas y preferencias persistentes |
-| 4 | Ampliar la terminal y la búsqueda local; crear los primeros LucidBlocks ejecutables |
+| 4 | Explorar una terminal funcional opcional y ampliar la búsqueda local; crear los primeros LucidBlocks ejecutables |
 | 5 | Integrar fuentes públicas de información y datos actualizados mediante APIs o Actions |
 | 6 | Experimentar con herramientas Linux aisladas, WebAssembly y escritorio interactivo |
 

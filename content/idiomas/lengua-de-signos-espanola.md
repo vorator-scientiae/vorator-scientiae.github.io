@@ -1,4 +1,6 @@
 ---
+graphColor: "#c19bed"
+graphParent: "hobbies"
 title: Lengua de signos española (LSE)
 description: Introducción a la gramática, el léxico y los recursos de aprendizaje de la LSE.
 reviewed: false

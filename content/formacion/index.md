@@ -1,4 +1,7 @@
 ---
+graphColor: "#73bc8c"
+graphParent: "tecnologia"
+graphIcon: "book"
 reviewed: false
 title: Formación académica
 description: Asignaturas y conocimientos universitarios.

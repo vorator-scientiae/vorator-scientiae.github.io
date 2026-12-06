@@ -1,4 +1,6 @@
 ---
+graphColor: "#a0adc0"
+graphIcon: "home"
 reviewed: false
 title: Inicio
 description: Portfolio profesional y jardín digital.

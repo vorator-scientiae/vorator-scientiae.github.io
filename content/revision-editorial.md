@@ -1,4 +1,7 @@
 ---
+graphColor: "#a0adc0"
+graphParent: "index"
+graphIcon: "check"
 title: Revisión editorial y transparencia
 description: Política de uso de IA y estado de revisión humana de los contenidos de LucidOS.
 reviewed: false

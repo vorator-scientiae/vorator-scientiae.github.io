@@ -1,4 +1,7 @@
 ---
+graphColor: "#b6a4ef"
+graphParent: "index"
+graphIcon: "user"
 reviewed: false
 title: Sobre mí
 ---

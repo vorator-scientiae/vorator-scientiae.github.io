@@ -1,4 +1,7 @@
 ---
+graphColor: "#dca85c"
+graphParent: "index"
+graphIcon: "folder"
 reviewed: false
 title: Proyectos
 ---

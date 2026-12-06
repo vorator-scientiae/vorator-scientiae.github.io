@@ -57,8 +57,6 @@ button, input, select, textarea { font: inherit; }
 h1,h2,h3,h4 { letter-spacing: normal; font-weight: normal; }
 .explorer, .graph, .backlinks, .toc { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 8px; box-sizing: border-box; min-width: 0; }
 .explorer h2, .graph h3, .backlinks h3, .toc h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; margin: 0 0 8px; font-size: 18px; text-transform: uppercase; }
-.graph .graph-container { border-radius: 0; border-color: var(--lucid-border); }
-.graph { scroll-margin-top: 16px; }
 a.internal, button, input, pre, code, .callout, .popover-inner { border-radius: 0 !important; }
 a.internal { background: transparent; text-decoration: underline; text-underline-offset: .15em; }
 a.internal:hover { background: #244a9b; color: white; }
@@ -66,13 +64,6 @@ a.internal:hover { background: #244a9b; color: white; }
 pre { background: #05080d; border: 1px solid var(--lucid-border); }
 footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
 .lucid-bottom { background: #080b10; }
-.lucid-shell { margin: 10px; border: 1px solid var(--lucid-border); background: #05080d; }
-.lucid-shell-body { padding: 12px; }
-#lucid-output { background: transparent; border: 0; color: #b9c1cc; margin: 0 0 8px; padding: 0; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 48px; max-height: 220px; overflow-y: auto; }
-#lucid-command-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-#lucid-command-form label { color: #8cafff; }
-#lucid-command { flex: 1 1 120px; min-width: 0; border: 1px solid transparent; background: #0d121c; color: #e0e7f2; padding: 4px 6px; }
-#lucid-command-form button { border: 1px solid var(--lucid-border); background: var(--lucid-bar); color: #dbe7ff; padding: 4px 12px; cursor: pointer; }
 .lucid-keys { padding: 4px 10px; gap: 6px; border-top: 1px solid var(--lucid-border); }
 .lucid-keys a, .lucid-keys button { background: #152c60; }
 .lucid-credit { padding: 6px 12px; font-size: 18px; color: #a0adc0; }
@@ -104,3 +95,27 @@ footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
 .lucid-review p { margin: 6px 0 0; }
 .lucid-review-index { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 12px; margin-top: 12px; overflow-wrap: anywhere; }
 .lucid-review-index h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; }
+
+/* LucidGraph — SVG, keyboard and touch accessible, no remote rendering dependencies. */
+.lucid-graph-panel { border: 1px solid var(--lucid-border); padding: 8px; background: var(--lucid-panel); min-width: 0; }
+.lucid-graph-panel h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; margin: 0 0 8px; font-size: 18px; }
+.lucid-graph-panel button, .lucid-graph-toolbar button { font: inherit; background: #152c60; color: #e0e7f2; border: 1px solid var(--lucid-border); padding: 6px 12px; min-height: 44px; cursor: pointer; }
+.lucid-graph-panel button { margin-top: 8px; width: 100%; }
+.lucid-graph-scroll { overflow: auto; overscroll-behavior: contain; background: var(--lucid-panel); min-width: 0; min-height: 0; }
+.lucid-graph-panel .lucid-graph-scroll { height: 300px; border: 1px solid var(--lucid-border); }
+.lucid-graph-scroll svg { display: block; max-width: none; flex: none; }
+.lucid-graph-edges line { stroke: #66748c; stroke-width: 1.2; opacity: .58; }
+.lucid-graph-node { cursor: pointer; }
+.lucid-graph-label { font-family: var(--bodyFont); font-size: 18px; stroke: #0d121c; stroke-width: 4px; paint-order: stroke fill; stroke-linejoin: round; }
+.lucid-graph-node:hover circle, .lucid-graph-node:focus-visible circle { stroke: white; stroke-width: 4px; }
+.lucid-graph-dialog { position: fixed; inset: 0; box-sizing: border-box; width: min(96vw, 1400px); height: 94vh; height: 94dvh; max-width: none; max-height: none; margin: auto; border: 1px solid var(--lucid-border); padding: 10px; background: var(--light); color: var(--dark); overflow: hidden; }
+.lucid-graph-dialog[open] { display: flex; flex-direction: column; gap: 8px; }
+.lucid-graph-dialog::backdrop { background: #05080de8; }
+.lucid-graph-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: var(--lucid-bar); padding: 6px; }
+.lucid-graph-toolbar h2 { margin: 0 auto 0 0; font-size: 20px; color: #dbe7ff; }
+.lucid-graph-help { margin: 0; color: var(--darkgray); font-size: 16px; }
+.lucid-graph-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; max-height: 24vh; overflow: auto; font-size: 16px; }
+.lucid-graph-legend span { display: inline-flex; gap: 5px; align-items: center; }
+.lucid-graph-legend i { width: 12px; height: 12px; flex: none; border: 1px solid #b9c1cc; }
+#lucid-global-viewport { flex: 1; border: 1px solid var(--lucid-border); }
+@media all and ($mobile) { .lucid-graph-dialog { width: 100vw; height: 100dvh; padding: 6px; } .lucid-graph-toolbar h2 { width: 100%; } .lucid-graph-help { font-size: 15px; } }

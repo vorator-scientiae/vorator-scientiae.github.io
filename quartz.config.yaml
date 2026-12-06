@@ -17,6 +17,8 @@ configuration:
       body: IBM VGA 8x16
       code: IBM VGA 8x16
 plugins:
+  - source: "@quartz-community/graph"
+    enabled: false
   - source: "@quartz-community/explorer"
     enabled: true
     options:

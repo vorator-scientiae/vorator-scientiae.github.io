@@ -111,7 +111,7 @@ export default (() => {
 
         <link rel="icon" type="image/svg+xml" href={iconPath} />
         <link rel="preload" href={joinSegments(baseDir, "static/fonts/IBM-VGA-8x16.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
-        <script src={joinSegments(baseDir, "static/lucid-shell.js")} defer data-persist="" />
+        <script src={joinSegments(baseDir, "static/lucid-graph.js")} defer data-persist="" />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 

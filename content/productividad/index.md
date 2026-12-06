@@ -1,4 +1,7 @@
 ---
+graphColor: "#e8c66b"
+graphParent: "index"
+graphIcon: "clock"
 reviewed: false
 title: Productividad y gestión del tiempo
 description: Métodos para priorizar tareas, organizar el trabajo y mejorar la gestión del tiempo.

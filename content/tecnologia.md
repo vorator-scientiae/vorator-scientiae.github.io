@@ -1,4 +1,7 @@
 ---
+graphColor: "#6aa9ff"
+graphParent: "index"
+graphIcon: "code"
 reviewed: false
 title: Tecnología
 ---

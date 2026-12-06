@@ -1,4 +1,7 @@
 ---
+graphColor: "#c19bed"
+graphParent: "index"
+graphIcon: "book"
 reviewed: false
 title: Aficiones
 ---
