@@ -15,6 +15,7 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[productividad/index|Productividad y gestión del tiempo]]
 - [[formacion/index|Formación académica]] — [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 - [[ferrocarril/index|Ferrocarril y Metro]]
+- [[idiomas/lengua-de-signos-espanola|Lengua de signos española (LSE)]]
 - [[revision-editorial|Revisión editorial y transparencia]]
 
 > [!note] LucidOS v0.1
