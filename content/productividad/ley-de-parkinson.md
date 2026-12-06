@@ -54,7 +54,7 @@ Los tiempos son hipotéticos. El objetivo no es elegir siempre el plazo más cor
 
 ## Relación con la matriz de Eisenhower
 
-La [[matriz-de-eisenhower|matriz de Eisenhower]] permite seleccionar las tareas importantes. La ley de Parkinson complementa esa selección mediante límites temporales y criterios de finalización.
+La [[productividad/matriz-de-eisenhower|matriz de Eisenhower]] permite seleccionar las tareas importantes. La ley de Parkinson complementa esa selección mediante límites temporales y criterios de finalización.
 
 Una tarea importante y no urgente puede planificarse hoy, con un plazo interno realista, sin esperar a que se convierta en urgente.
 
@@ -70,5 +70,5 @@ La finalidad es reducir la expansión innecesaria del trabajo, no sacrificar cal
 
 ## Notas relacionadas
 
-- [[productividad|Productividad y gestión del tiempo]]
-- [[matriz-de-eisenhower|Matriz de Eisenhower]]
+- [[productividad/index|Productividad y gestión del tiempo]]
+- [[productividad/matriz-de-eisenhower|Matriz de Eisenhower]]
