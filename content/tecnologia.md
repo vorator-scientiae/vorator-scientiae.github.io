@@ -3,10 +3,13 @@ title: Tecnología
 ---
 ## Formación y conocimientos técnicos
 
-- [[grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
-- [[ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
-- [[kanban|Kanban]]
-- [[gantt|Diagrama de Gantt]]
+- [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
+- [[formacion/ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
+- [[productividad/kanban|Kanban]]
+- [[productividad/gantt|Diagrama de Gantt]]
+
+- [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]]
+- [[ferrocarril/senalizacion-ferroviaria|Sistemas de señalización ferroviaria]]
 
 Sección en construcción.
 
