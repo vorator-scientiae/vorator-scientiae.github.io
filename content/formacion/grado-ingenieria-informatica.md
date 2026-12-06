@@ -1,4 +1,5 @@
 ---
+reviewed: false
 aliases:
   - grado-ingenieria-informatica
 title: Grado en Ingeniería Informática — UNED

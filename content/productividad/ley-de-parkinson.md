@@ -1,4 +1,5 @@
 ---
+reviewed: false
 aliases:
   - ley-de-parkinson
 title: Ley de Parkinson

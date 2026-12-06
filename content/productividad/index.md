@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Productividad y gestión del tiempo
 description: Métodos para priorizar tareas, organizar el trabajo y mejorar la gestión del tiempo.
 tags:

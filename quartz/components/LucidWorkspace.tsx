@@ -6,6 +6,7 @@ const sections = [
   ["laboratorio", "/laboratorio", "Laboratorio", "shell"],
   ["hobbies", "/hobbies", "Aficiones", "star"],
   ["identidad", "/identidad", "Sobre mí", "user"],
+  ["revision-editorial", "/revision-editorial", "Revisión", "file"],
 ] as const
 
 const icons: Record<string, string> = {

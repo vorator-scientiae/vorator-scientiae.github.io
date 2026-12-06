@@ -2,6 +2,7 @@ import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import { LucidHeader, LucidFooter } from "./LucidWorkspace"
+import { LucidReviewBanner, LucidReviewIndex, editorialSlug } from "./LucidReview"
 import { siteBasePath } from "../util/basePath"
 import {
   CSSResource,
@@ -463,6 +464,7 @@ export function renderPage(
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <LucidHeader slug={slug} basePath={basePath} />
+          <LucidReviewBanner file={componentData.fileData} basePath={basePath} />
           <Body {...componentData}>
             {[
               frame.render({
@@ -471,7 +473,7 @@ export function renderPage(
                 header,
                 beforeBody,
                 pageBody: Content,
-                afterBody,
+                afterBody: slug === editorialSlug ? [LucidReviewIndex, ...afterBody] : afterBody,
                 left,
                 right,
                 footer,

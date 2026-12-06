@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Inicio
 description: Portfolio profesional y jardín digital.
 ---
@@ -14,6 +15,7 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[productividad/index|Productividad y gestión del tiempo]]
 - [[formacion/index|Formación académica]] — [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 - [[ferrocarril/index|Ferrocarril y Metro]]
+- [[revision-editorial|Revisión editorial y transparencia]]
 
 > [!note] LucidOS v0.1
 > Sitio en construcción. Las secciones se ampliarán progresivamente.

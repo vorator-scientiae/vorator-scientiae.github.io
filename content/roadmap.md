@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Hoja de ruta de LucidOS
 description: Visión, líneas futuras y experimentos previstos para el portfolio y jardín digital.
 tags:

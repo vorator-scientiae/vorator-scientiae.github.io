@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Tecnología
 ---
 ## Formación y conocimientos técnicos

@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Material móvil de Metro de Madrid
 description: Familias de trenes 2000, 3000, 5000, 7000, 8000, 9000 y otras series históricas y futuras.
 tags: [ferrocarril, metro-madrid, material-rodante, transporte]

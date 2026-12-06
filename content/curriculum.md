@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Currículum
 description: Formación, competencias técnicas y proyectos académicos de Guillermo Fernández Quesada, ingeniero informático.
 tags:

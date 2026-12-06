@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Formación académica
 description: Asignaturas y conocimientos universitarios.
 tags: [uned, formacion]

@@ -94,3 +94,13 @@ footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
 .recent-notes { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 8px; margin-top: 12px; min-width: 0; box-sizing: border-box; }
 .recent-notes > h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; margin: 0 0 8px; font-size: 18px; }
 .recent-notes ul { padding-inline-start: 1.25rem; }
+
+/* Editorial review: a single human-controlled state, rendered at build time. */
+.lucid-review, .lucid-review-policy { border: 1px solid var(--lucid-border); padding: 10px 12px; margin: 10px 0; background: var(--lucid-panel); }
+.lucid-pending { border-left: 4px solid #e5ba65; }
+.lucid-pending > strong { color: #f0cc85; }
+.lucid-reviewed { border-left: 4px solid #8cafff; }
+.lucid-reviewed > strong { color: #c5d6f5; }
+.lucid-review p { margin: 6px 0 0; }
+.lucid-review-index { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 12px; margin-top: 12px; overflow-wrap: anywhere; }
+.lucid-review-index h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; }

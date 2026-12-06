@@ -1,4 +1,5 @@
 ---
+reviewed: false
 title: Diagrama de Gantt
 description: Representación temporal de actividades, hitos y dependencias de un proyecto.
 aliases: [gantt, Cronograma]
