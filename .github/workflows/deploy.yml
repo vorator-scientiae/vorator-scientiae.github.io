@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
   pages: write
   id-token: write
 
@@ -29,59 +28,11 @@ jobs:
       - run: npm ci
       - run: npx quartz plugin install
       - run: npx quartz plugin install --from-config
-      - name: Restore verified IBM VGA font cache
-        id: vga-cache
-        uses: actions/cache/restore@v4
-        with:
-          path: .lucid-font-cache
-          key: lucid-ibm-vga-8x16-v2.2-614e7eb1-v1
-      - name: Install original IBM VGA webfont
+      - name: Verify repository IBM VGA webfont
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p .lucid-font-cache quartz/static/fonts
-          if ! (cd .lucid-font-cache && sha256sum -c SHA256SUMS); then
-            rm -f .lucid-font-cache/IBM-VGA-8x16.woff .lucid-font-cache/SHA256SUMS
-            downloaded=false
-            for attempt in 1 2 3; do
-              if curl --fail --location --connect-timeout 10 --max-time 45 'https://int10h.org/oldschool-pc-fonts/download/oldschool_pc_font_pack_v2.2_web.zip' -o /tmp/lucid-vga.zip && echo '614e7eb1541cff3e6a163df43c0ad6da  /tmp/lucid-vga.zip' | md5sum -c -; then
-                downloaded=true
-                break
-              fi
-              echo "::warning::Original font archive unavailable or invalid (attempt $attempt)"
-              sleep "$((attempt * 2))"
-            done
-            if [ "$downloaded" = true ]; then
-              python3 -c 'import zipfile,pathlib; z=zipfile.ZipFile("/tmp/lucid-vga.zip"); matches=[n for n in z.namelist() if n.rsplit("/",1)[-1]=="WebPlus_IBM_VGA_8x16.woff"]; assert len(matches)==1,matches; pathlib.Path(".lucid-font-cache/IBM-VGA-8x16.woff").write_bytes(z.read(matches[0]))'
-            else
-              echo "::warning::Recovering font from the verified successful Pages artifact 16009747509"
-              curl --fail --location --retry 2 --connect-timeout 10 --max-time 60 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/guillefdezq/guillefdezq.github.io/actions/artifacts/16009747509/zip" -o /tmp/lucid-pages-backup.zip
-              echo '36560da786a1ec1f513237db4913fc70d2024804ffe4a133563cb39262c12e1b  /tmp/lucid-pages-backup.zip' | sha256sum -c -
-              python3 - <<'PY'
-          import io, pathlib, tarfile, zipfile
-          with zipfile.ZipFile("/tmp/lucid-pages-backup.zip") as archive:
-              candidates = [n for n in archive.namelist() if n.endswith((".tar", ".tar.gz", ".tgz"))]
-              assert len(candidates) == 1, candidates
-              with tarfile.open(fileobj=io.BytesIO(archive.read(candidates[0])), mode="r:*") as tar:
-                  members = [m for m in tar.getmembers() if m.isfile() and m.name.lstrip("./") == "static/fonts/IBM-VGA-8x16.woff"]
-                  assert len(members) == 1, members
-                  pathlib.Path(".lucid-font-cache/IBM-VGA-8x16.woff").write_bytes(tar.extractfile(members[0]).read())
-          PY
-            fi
-            python3 -c 'import pathlib,struct; b=pathlib.Path(".lucid-font-cache/IBM-VGA-8x16.woff").read_bytes(); assert len(b)>=44 and b[:4]==b"wOFF" and struct.unpack(">I",b[8:12])[0]==len(b), "Invalid WOFF"'
-            (cd .lucid-font-cache && sha256sum IBM-VGA-8x16.woff > SHA256SUMS)
-          fi
-          (cd .lucid-font-cache && sha256sum -c SHA256SUMS)
-          cp .lucid-font-cache/IBM-VGA-8x16.woff quartz/static/fonts/IBM-VGA-8x16.woff
-      - name: Save verified IBM VGA font cache
-        if: steps.vga-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        continue-on-error: true
-        with:
-          path: .lucid-font-cache
-          key: lucid-ibm-vga-8x16-v2.2-614e7eb1-v1
+          test "$(git hash-object quartz/static/fonts/IBM-VGA-8x16.woff)" = "466064deaedfbb94b9ca281f66b7ad2194b80bf6"
       - run: npx quartz build
       - name: Verify VGA font in generated site
         run: cmp quartz/static/fonts/IBM-VGA-8x16.woff public/static/fonts/IBM-VGA-8x16.woff
