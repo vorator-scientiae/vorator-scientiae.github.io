@@ -13,10 +13,13 @@
     control.click();
   }
   function toggleSearch() {
-    if (!document.querySelector(".search .search-button")) return;
+    const button = document.querySelector(".search .search-button");
+    if (!button) return;
     if (document.querySelector(".global-graph-outer.active")) toggle();
-    // Use Quartz's existing Ctrl+K handler, including its open/close and focus behavior.
-    document.dispatchEvent(new KeyboardEvent("keydown", {key:"k", code:"KeyK", ctrlKey:true, bubbles:true, cancelable:true}));
+    const active = document.querySelector(".search-container.active");
+    // Open using the native Search button; close using the native backdrop
+    // click handler (verified against search v1.1.5 / utils v1.3.1).
+    if (active) active.click(); else button.click();
   }
   function toggleGraph() {
     if (document.querySelector(".search-container.active")) toggleSearch();
@@ -41,18 +44,19 @@
     e.preventDefault(); e.stopImmediatePropagation();
     if (action.dataset.lucidAction === "search") toggleSearch(); else toggleGraph();
   },true);
-  document.addEventListener("keydown",e=>{
+  window.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    if(e.key==="F2"||e.key==="F3"){
-      e.preventDefault();
-      if(!e.repeat) { if(e.key==="F3") toggleGraph(); else toggleSearch(); }
+    const key = e.key === "F2" || e.key === "F3" ? e.key : e.code;
+    if(key==="F2"||key==="F3"){
+      e.preventDefault(); e.stopImmediatePropagation();
+      if(!e.repeat) { if(key==="F3") toggleGraph(); else toggleSearch(); }
       return;
     }
     if(e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
     if(e.key==="F1"&&!document.querySelector(".global-graph-outer.active, .search-container.active")){
       const c=document.querySelector('[data-lucid-key="'+e.key+'"]');if(c){e.preventDefault();c.click();}
     }
-  });
+  },true);
   const observer = new MutationObserver(sync);
   function watch(){
     observer.disconnect();
