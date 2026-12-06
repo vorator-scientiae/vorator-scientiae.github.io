@@ -76,4 +76,4 @@ Los ferrocarriles son un ejemplo de sistemas distribuidos y de tiempo real: cont
 - [Contrato PATO series 8000](https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-instalacion-funcionalidad-pato-trenes-series-8000-1a-8000-lote-2-metro)
 - [Comunidad de Madrid — Renovación de señalización de línea 7](https://www.comunidad.madrid/noticias/2024/11/23/comunidad-madrid-renueva-sistema-senalizacion-linea-7-metro-mejorar-su-frecuencia-seguridad)
 
-[[ferrocarril/metro-madrid-material-movil|Material móvil de Metro de Madrid]] · [[ferrocarril/index|Ferrocarril y Metro]] · [[grado-ingenieria-informatica|Ingeniería informática]]
+[[ferrocarril/metro-madrid-material-movil|Material móvil de Metro de Madrid]] · [[ferrocarril/index|Ferrocarril y Metro]] · [[formacion/grado-ingenieria-informatica|Ingeniería informática]]
