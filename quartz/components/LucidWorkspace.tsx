@@ -36,7 +36,8 @@ export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) 
       <div><div class="lucid-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>
       <a class="lucid-brand" href={root + "/"}>LUCID<span>.SYS</span>_</a>
       <div class="lucid-name">Guillermo Fernández Quesada</div>
-      <div class="lucid-kicker">Technology · Knowledge · Curiosity</div></div>
+      <div class="lucid-kicker" lang="la">Vorator scientiae · Semper discens · Numquam satis scio</div>
+      <div class="lucid-kicker" lang="es">Devorador de conocimiento. Siempre aprendiendo. Nunca sé lo suficiente.</div></div>
     </div>
     <div class="lucid-path">02 / ~/{slug === "index" ? "index" : slug}.md</div>
   </header>
