@@ -12,7 +12,9 @@
     }
     control.click();
   }
+  function closeWorkspace() { window.lucidWorkspace?.close(); }
   function toggleSearch() {
+    closeWorkspace();
     const button = document.querySelector(".search .search-button");
     if (!button) return;
     if (document.querySelector(".global-graph-outer.active")) toggle();
@@ -22,6 +24,7 @@
     if (active) active.click(); else button.click();
   }
   function toggleGraph() {
+    closeWorkspace();
     if (document.querySelector(".search-container.active")) toggleSearch();
     toggle(); sync();
   }
@@ -40,18 +43,28 @@
   // a LucidOS menu button immediately closes the freshly opened native overlay.
   document.addEventListener("click", e=>{
     const action = e.target.closest?.('[data-lucid-action]');
-    if (!action || !["graph","search"].includes(action.dataset.lucidAction)) return;
+    if (!action) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    if (action.dataset.lucidAction === "search") toggleSearch(); else toggleGraph();
+    dispatch(action.dataset.lucidAction);
   },true);
+  let loading;
+  function dispatch(action) {
+    if(action==="search"){toggleSearch();return;}
+    if(action==="graph"){toggleGraph();return;}
+    if(action==="reload"){location.reload();return;}
+    if(!["editor","links","random","themes"].includes(action))return;
+    if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
+    if(document.querySelector(".global-graph-outer.active")) toggle();
+    const url = new URL("lucid-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
+    loading ||= import(url.href).catch(error=>{loading=null;throw error;});
+    loading.then(module=>module.open(action)).catch(()=>alert("No se pudo cargar la herramienta. Recarga la página e inténtalo de nuevo."));
+  }
   window.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    const key = e.key === "F2" || e.key === "F3" ? e.key : e.code;
-    if(key==="F2"||key==="F3"){
-      e.preventDefault(); e.stopImmediatePropagation();
-      if(!e.repeat) { if(key==="F3") toggleGraph(); else toggleSearch(); }
-      return;
-    }
+    const key = /^F[1-8]$/.test(e.key) ? e.key : e.code;
+    const action = {F2:"search",F3:"graph",F4:"editor",F6:"links",F7:"random",F8:"themes"}[key];
+    if(action){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dispatch(action);return;}
+    // F5 remains the browser\u0027s native reload, including Ctrl+F5.
     if(e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
     if(e.key==="F1"&&!document.querySelector(".global-graph-outer.active, .search-container.active")){
       const c=document.querySelector('[data-lucid-key="'+e.key+'"]');if(c){e.preventDefault();c.click();}

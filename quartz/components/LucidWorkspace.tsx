@@ -1,3 +1,28 @@
+import type { QuartzComponentProps } from "./types"
+import type { QuartzPluginData } from "../plugins/vfile"
+
+function publicNote(file: QuartzPluginData): boolean {
+  const meta = (file.frontmatter ?? {}) as Record<string, unknown>
+  return typeof file.relativePath === "string" && /\.md$/i.test(file.relativePath) &&
+    !!file.slug && file.unlisted !== true && meta.unlisted !== true &&
+    !meta.password && meta.stealth !== true && file.encrypted !== true && meta.draft !== true
+}
+export function workspaceData(props: QuartzComponentProps, slug: string) {
+  const files = props.allFiles.filter(publicNote)
+  const normalize = (value: string) => value.replace(/^\/+|\/+$/g, "").replace(/(^|\/)index$/, "$1").replace(/\/$/, "")
+  const notes = files.map(f => ({ slug: String(f.slug), title: String(f.frontmatter?.title ?? f.slug) }))
+  const current = files.find(f => f.slug === slug)
+  const links = (f: QuartzPluginData) => new Set((Array.isArray(f.links) ? f.links : []).map(l => normalize(String(l))))
+  const outgoing = current ? links(current) : new Set<string>()
+  const key = normalize(slug)
+  return {
+    path: current?.relativePath ?? null,
+    outgoing: notes.filter(n => n.slug !== slug && outgoing.has(normalize(n.slug))),
+    incoming: files.filter(f => f.slug !== slug && links(f).has(key)).map(f => ({slug: String(f.slug), title: String(f.frontmatter?.title ?? f.slug)})),
+    random: notes.filter(n => n.slug !== slug && n.slug !== "index").map(n => n.slug),
+  }
+}
+
 // LucidOS chrome, rendered on every Quartz page. Native content and plugins stay in the frame.
 const sections = [
   ["index", "/", "Inicio", "home"],
@@ -27,6 +52,7 @@ export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) 
     <nav class="lucid-menu" aria-label="Navegación principal">
       {sections.map(([key, href, label, icon]) => <a key={key} href={root + href} data-lucid-page={key} aria-current={slug === key ? "page" : undefined}><Icon name={icon}/>{label}</a>)}
       <button type="button" data-lucid-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
+      <button type="button" data-lucid-action="editor">Editar nota</button>
     </nav>
     <div class="lucid-hero">
       <div class="lucid-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guillermo" width={160} height={160} decoding="async" /></div>
@@ -47,6 +73,11 @@ export function LucidFooter({basePath}: {basePath: string}) {
       <a href={root + "/"} data-lucid-key="F1">F1 Inicio</a>
       <button type="button" data-lucid-action="search" data-lucid-key="F2" aria-keyshortcuts="F2">F2 Buscar</button>
       <button type="button" data-lucid-action="graph" data-lucid-key="F3" aria-keyshortcuts="F3" aria-expanded="false">F3 Grafo global</button>
+      <button type="button" data-lucid-action="editor" data-lucid-key="F4" aria-keyshortcuts="F4">F4 Editor</button>
+      <button type="button" data-lucid-action="reload" data-lucid-key="F5" aria-keyshortcuts="F5">F5 Recargar</button>
+      <button type="button" data-lucid-action="links" data-lucid-key="F6" aria-keyshortcuts="F6">F6 Enlaces</button>
+      <button type="button" data-lucid-action="random" data-lucid-key="F7" aria-keyshortcuts="F7">F7 Aleatorio</button>
+      <button type="button" data-lucid-action="themes" data-lucid-key="F8" aria-keyshortcuts="F8">F8 Temas</button>
     </nav>
     <div class="lucid-status"><span>● SYSTEM ONLINE</span><span>UTF-8 | STATIC | VGA</span></div>
     <div class="lucid-credit">IBM VGA 8×16 — <a href="https://int10h.org/oldschool-pc-fonts/">VileR / The Ultimate Oldschool PC Font Pack</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Sin modificaciones</div>

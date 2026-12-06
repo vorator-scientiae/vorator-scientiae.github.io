@@ -1,0 +1,1 @@
+try{const v=localStorage.getItem("workspace-theme");if(["vga","cga","green","amber","chicago","aero"].includes(v))document.documentElement.dataset.workspaceTheme=v}catch{}

@@ -146,3 +146,111 @@ input[type="checkbox"] { accent-color: var(--vga-10); }
 .graph-view.color-line { color: var(--vga-8); }
 .graph-view.color-line-highlight { color: var(--vga-11); }
 .graph-view.color-text { color: var(--vga-15); }
+
+/* Workspace dialogs: keyboard accessible, no runtime dependency. */
+.lucid-tool {
+  box-sizing: border-box; width: min(940px, calc(100vw - 20px)); max-width: none;
+  max-height: 92vh; max-height: 92dvh; padding: 0; overflow: auto;
+  color: var(--darkgray); background: var(--light); border: 2px solid var(--lucid-border);
+  font-family: var(--bodyFont); font-size: 18px; border-radius: 0;
+}
+.lucid-tool::backdrop { background: var(--vga-0); }
+.lucid-tool-title { position: sticky; top: 0; z-index: 1; background: var(--lucid-bar); color: var(--workspace-bar-text, var(--vga-15)); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; }
+.lucid-tool-title h2 { color: inherit; margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+.lucid-tool-body { padding: clamp(10px,2vw,20px); overflow-wrap: anywhere; }
+.lucid-tool-body > :first-child { margin-top: 0; }
+.lucid-tool button, .lucid-tool-actions a {
+  font: inherit; border: 1px solid var(--lucid-border); padding: 6px 10px; min-height: 44px;
+  color: var(--workspace-bar-text,var(--vga-15)); background: var(--lucid-bar); cursor: pointer;
+  text-decoration: none; box-sizing: border-box; display: inline-flex; align-items: center;
+}
+.lucid-tool button:hover, .lucid-tool-actions a:hover { background: var(--secondary); color: var(--light); }
+.lucid-tool button:disabled { color: var(--gray); background: var(--lightgray); cursor: not-allowed; }
+.lucid-tool [hidden] { display: none !important; }
+.lucid-tool-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.lucid-tool textarea { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; line-height: 1.4; color: var(--dark); background: var(--light); border: 1px solid var(--lucid-border); padding: 10px; }
+.lucid-tool-hint { color: var(--gray); font-size: 0.9em; }
+.lucid-tool-warning { color: var(--workspace-warning,var(--vga-14)); }
+.lucid-tool-warning:empty { display: none; }
+.lucid-tool-preview { border: 1px solid var(--lucid-border); padding: 10px; overflow-wrap: anywhere; white-space: pre-wrap; min-height: 120px; }
+.lucid-tool-preview .lucid-add { color: var(--workspace-success,var(--vga-10)); }
+.lucid-tool-preview .lucid-remove { color: var(--workspace-error,var(--vga-12)); }
+.lucid-theme-option { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; border-bottom: 1px solid var(--lucid-border); }
+.lucid-theme-option input { accent-color: var(--secondary); }
+.lucid-tool a { overflow-wrap: anywhere; }
+@media all and ($mobile) {
+  .lucid-tool { width: calc(100vw - 12px); max-height: 94dvh; }
+  .lucid-tool textarea { min-height: 100px; }
+}
+
+/* Theme preferences are separate from Quartz's dark/light flag. VGA remains the default. */
+html:root[data-workspace-theme="cga"] {
+  --light:#000000; --lightgray:#555555; --gray:#aaaaaa; --darkgray:#aaaaaa; --dark:#ffffff;
+  --secondary:#55ffff; --tertiary:#ff55ff; --highlight:#aa00aa; --textHighlight:#aa00aa;
+  --lucid-panel:#000000; --lucid-border:#55ffff; --lucid-bar:#aa00aa; --lucid-chrome:#55ffff;
+}
+html:root[data-workspace-theme="green"] {
+  --light:#000000; --lightgray:#003b00; --gray:#7fd67f; --darkgray:#55ff55; --dark:#c6ffc6;
+  --secondary:#55ff55; --tertiary:#c6ffc6; --highlight:#003b00; --textHighlight:#003b00;
+  --lucid-panel:#000000; --lucid-border:#00aa00; --lucid-bar:#003b00; --lucid-chrome:#00aa00;
+  --workspace-warning:#c6ffc6; --workspace-success:#55ff55; --workspace-error:#c6ffc6;
+}
+html:root[data-workspace-theme="amber"] {
+  --light:#000000; --lightgray:#442900; --gray:#d9a24b; --darkgray:#ffbf55; --dark:#ffe2aa;
+  --secondary:#ffbf55; --tertiary:#ffe2aa; --highlight:#442900; --textHighlight:#442900;
+  --lucid-panel:#000000; --lucid-border:#aa5500; --lucid-bar:#442900; --lucid-chrome:#ffbf55;
+  --workspace-warning:#ffe2aa; --workspace-success:#ffbf55; --workspace-error:#ffe2aa;
+}
+html:root[data-workspace-theme="chicago"] {
+  color-scheme:light; --light:#c0c0c0; --lightgray:#808080; --gray:#404040; --darkgray:#000000; --dark:#000000;
+  --secondary:#000080; --tertiary:#800080; --highlight:#dfdfdf; --textHighlight:#dfdfdf;
+  --lucid-panel:#ffffff; --lucid-border:#808080; --lucid-bar:#000080; --lucid-chrome:#c0c0c0;
+  --workspace-warning:#805000; --workspace-success:#006000; --workspace-error:#aa0000;
+  --bodyFont:Tahoma,Arial,sans-serif; --headerFont:var(--bodyFont); --titleFont:var(--bodyFont); --codeFont:monospace;
+}
+html:root[data-workspace-theme="aero"] {
+  color-scheme:light; --light:#e8f4ff; --lightgray:#b3cde4; --gray:#405b72; --darkgray:#102a43; --dark:#102a43;
+  --secondary:#00549d; --tertiary:#075c38; --highlight:#d5ecff; --textHighlight:#d5ecff;
+  --lucid-panel:#ffffff; --lucid-border:#739cc3; --lucid-bar:#1764a5; --lucid-chrome:#d4e9fa;
+  --workspace-warning:#805000; --workspace-success:#006000; --workspace-error:#aa0000;
+  --bodyFont:"Segoe UI",system-ui,sans-serif; --headerFont:var(--bodyFont); --titleFont:var(--bodyFont); --codeFont:monospace;
+}
+html[data-workspace-theme]:not([data-workspace-theme="vga"]) {
+  .lucid-menu,.lucid-keys,.lucid-hero,.lucid-bottom,pre { background:var(--light); }
+  .lucid-menu a,.lucid-menu button,.lucid-brand,.lucid-brand span,.page-title a { color:var(--secondary); }
+  .lucid-name { color:var(--dark); }
+  .lucid-kicker,.lucid-kicker[lang="es"],.lucid-credit { color:var(--gray); }
+  .lucid-kicker[lang="la"] { color:var(--tertiary); }
+  .lucid-path,.lucid-panel-title,.explorer h2,.graph h3,.backlinks h3,.toc h3,.recent-notes > h3,.lucid-review-index h3 { background:var(--lucid-bar); color:var(--workspace-bar-text,#ffffff); }
+  .lucid-keys a,.lucid-keys button,.lucid-native-graph-close { background:var(--lucid-bar); color:var(--workspace-bar-text,#ffffff); }
+  .lucid-menu a[aria-current="page"],.lucid-menu a:hover,.lucid-menu button:hover,.lucid-keys a:hover,.lucid-keys button:hover,a.internal:hover { background:var(--secondary); color:var(--light); }
+  .lucid-hero { border-bottom-color:var(--secondary); }
+  .lucid-hero::after { background:var(--secondary); }
+  .lucid-logo img,.lucid-header,.lucid-bottom,.lucid-review,.lucid-review-index { border-color:var(--lucid-border); }
+  .lucid-pending { border-left-color:var(--workspace-warning,var(--vga-14)); }
+  .lucid-pending > strong { color:var(--workspace-warning,var(--vga-14)); }
+  .lucid-reviewed { border-left-color:var(--workspace-success,var(--vga-10)); }
+  .lucid-reviewed > strong { color:var(--workspace-success,var(--vga-10)); }
+  .callout[data-callout] { --bg:var(--lucid-panel); --color:var(--secondary); }
+  .callout[data-callout="warning"],.callout[data-callout="question"] { --color:var(--workspace-warning,var(--vga-14)); }
+  .callout[data-callout="success"],.callout[data-callout="tip"] { --color:var(--workspace-success,var(--vga-10)); }
+  .callout[data-callout="danger"],.callout[data-callout="failure"],.callout[data-callout="bug"] { --color:var(--workspace-error,var(--vga-12)); }
+  ::selection { background:var(--secondary); color:var(--light); }
+  :focus-visible { outline-color:var(--secondary); }
+  mark,.text-highlight { background:var(--textHighlight); color:var(--dark); }
+  th { background:var(--lucid-bar); color:#ffffff; }
+  .graph-view.color-fill { color:var(--darkgray); }
+  .graph-view.color-fill-focused,.graph-view.color-line-highlight { color:var(--secondary); }
+  .graph-view.color-text { color:var(--dark); }
+  .graph-view.color-fill-tag { color:var(--tertiary); }
+  .graph-view.color-line { color:var(--lucid-border); }
+}
+html[data-workspace-theme="chicago"] {
+  .lucid-header,.lucid-bottom,.lucid-tool,.lucid-tool button,.lucid-keys button,.lucid-keys a { border:2px solid; border-color:#ffffff #404040 #404040 #ffffff; }
+  .lucid-menu { background:#c0c0c0; }
+}
+html[data-workspace-theme="aero"] {
+  .lucid-hero { background:linear-gradient(130deg,#ffffff,#cceaff,#c7f1df); }
+  .lucid-top,.lucid-status { background:linear-gradient(#ffffff,#c3e3fb); }
+  .lucid-header,.lucid-bottom,.lucid-tool { box-shadow:0 3px 12px #739cc366; border-radius:6px; }
+}

@@ -1,7 +1,7 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
-import { LucidHeader, LucidFooter } from "./LucidWorkspace"
+import { LucidHeader, LucidFooter, workspaceData } from "./LucidWorkspace"
 import { LucidReviewBanner, LucidReviewIndex, editorialSlug } from "./LucidReview"
 import { siteBasePath } from "../util/basePath"
 import {
@@ -460,7 +460,7 @@ export function renderPage(
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
-      <body data-slug={slug} data-basepath={basePath}>
+      <body data-slug={slug} data-basepath={basePath} data-workspace={JSON.stringify(workspaceData(componentData, slug))}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
           <LucidHeader slug={slug} basePath={basePath} />
