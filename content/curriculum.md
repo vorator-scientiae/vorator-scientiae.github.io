@@ -24,7 +24,7 @@ Trabajo con un enfoque analítico, metódico y orientado a la calidad, combinand
 - Estudios finalizados.
 - Trabajo de Fin de Grado: **9/10**.
 
-[[grado-ingenieria-informatica|Consultar el plan de estudios y las guías docentes de la UNED]].
+[[formacion/grado-ingenieria-informatica|Consultar el plan de estudios y las guías docentes de la UNED]].
 
 ## Competencias técnicas
 
@@ -50,7 +50,7 @@ Diseño y desarrollo integral de una plataforma para gestionar cursos, usuarios,
 - Persistencia con PostgreSQL y almacenamiento de objetos compatible con S3 mediante MinIO.
 - Recomendador híbrido con scikit-learn, TF-IDF y similitud coseno, combinando filtrado colaborativo, contenido, preferencias y actividad, con recálculo en segundo plano.
 - Integración de los servicios mediante Docker Compose, variables de entorno, volúmenes y comprobaciones de salud.
-- Organización del desarrollo mediante [[kanban|Kanban]], iteraciones incrementales, refactorización y validación por módulos.
+- Organización del desarrollo mediante [[productividad/kanban|Kanban]], iteraciones incrementales, refactorización y validación por módulos.
 
 #### Validación y pruebas
 
