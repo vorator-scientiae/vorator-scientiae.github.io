@@ -21,17 +21,9 @@ plugins:
     enabled: true
     options:
       localGraph:
-        fontSize: 1.1
-        opacityScale: 3
-        linkDistance: 45
-        showTags: true
+        linkDistance: 35
       globalGraph:
-        depth: -1
-        fontSize: 1.2
-        opacityScale: 4.75
-        linkDistance: 65
-        showTags: true
-        focusOnHover: true
+        linkDistance: 35
     layout:
       position: right
       priority: 10
