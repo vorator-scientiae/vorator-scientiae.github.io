@@ -16,6 +16,27 @@ configuration:
       header: IBM VGA 8x16
       body: IBM VGA 8x16
       code: IBM VGA 8x16
+    colors:
+      lightMode:
+        light: "#000000"
+        lightgray: "#555555"
+        gray: "#aaaaaa"
+        darkgray: "#aaaaaa"
+        dark: "#ffffff"
+        secondary: "#55ffff"
+        tertiary: "#ffff55"
+        highlight: "#0000aa"
+        textHighlight: "#0000aa"
+      darkMode:
+        light: "#000000"
+        lightgray: "#555555"
+        gray: "#aaaaaa"
+        darkgray: "#aaaaaa"
+        dark: "#ffffff"
+        secondary: "#55ffff"
+        tertiary: "#ffff55"
+        highlight: "#0000aa"
+        textHighlight: "#0000aa"
 plugins:
   - source: "@quartz-community/graph"
     enabled: true
