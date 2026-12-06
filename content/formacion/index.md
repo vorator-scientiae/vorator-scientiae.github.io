@@ -6,5 +6,6 @@ tags: [uned, formacion]
 
 - [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 - [[formacion/ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
+- [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]]
 
-[[curriculum|Currículum]] · [[tecnologia|Tecnología]] · [[index|Inicio]]
+[[curriculum|Currículum]] · [[tecnologia|Tecnología]] · [[/index|Inicio]]
