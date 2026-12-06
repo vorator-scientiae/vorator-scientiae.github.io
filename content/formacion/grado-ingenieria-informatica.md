@@ -114,10 +114,12 @@ Universidad Nacional de Educación a Distancia (UNED), titulación 7101, vía or
 
 ## Mapa de conocimientos
 
-- [[ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
-- [[kanban|Kanban]]
-- [[gantt|Diagrama de Gantt]]
-- [[timeboxing|Timeboxing]]
+- [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]]
+
+- [[formacion/ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
+- [[productividad/kanban|Kanban]]
+- [[productividad/gantt|Diagrama de Gantt]]
+- [[productividad/timeboxing|Timeboxing]]
 - [[tecnologia|Tecnología]]
 - [[curriculum|Currículum]]
 
