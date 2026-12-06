@@ -17,4 +17,4 @@ tags: [ferrocarril, transporte, aficiones]
 - [ ] Historia del material rodante de Madrid.
 - [ ] Diferencias entre Metro, Cercanías, alta velocidad y metro ligero.
 
-[[hobbies|Aficiones]] · [[tecnologia|Tecnología]] · [[index|Inicio]]
+[[hobbies|Aficiones]] · [[tecnologia|Tecnología]] · [[/index|Inicio]]
