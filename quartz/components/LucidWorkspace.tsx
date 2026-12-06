@@ -45,8 +45,8 @@ export function LucidFooter({basePath}: {basePath: string}) {
   return <section class="lucid-bottom" aria-label="Atajos y estado del sistema">
     <nav class="lucid-keys" aria-label="Atajos de funciones">
       <a href={root + "/"} data-lucid-key="F1">F1 Inicio</a>
-      <a href={root + "/tecnologia"} data-lucid-key="F2">F2 Wiki</a>
-      <button type="button" data-lucid-action="graph" data-lucid-key="F3" aria-expanded="false">F3 Grafo global</button>
+      <button type="button" data-lucid-action="graph" data-lucid-key="F2" aria-keyshortcuts="F2" aria-expanded="false">F2 Grafo global</button>
+      <button type="button" data-lucid-action="search" data-lucid-key="F3" aria-keyshortcuts="F3">F3 Buscar</button>
     </nav>
     <div class="lucid-status"><span>● SYSTEM ONLINE</span><span>UTF-8 | STATIC | VGA</span></div>
     <div class="lucid-credit">IBM VGA 8×16 — <a href="https://int10h.org/oldschool-pc-fonts/">VileR / The Ultimate Oldschool PC Font Pack</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Sin modificaciones</div>

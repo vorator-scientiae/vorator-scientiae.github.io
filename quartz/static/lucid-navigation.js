@@ -12,6 +12,16 @@
     }
     control.click();
   }
+  function toggleSearch() {
+    if (!document.querySelector(".search .search-button")) return;
+    if (document.querySelector(".global-graph-outer.active")) toggle();
+    // Use Quartz's existing Ctrl+K handler, including its open/close and focus behavior.
+    document.dispatchEvent(new KeyboardEvent("keydown", {key:"k", code:"KeyK", ctrlKey:true, bubbles:true, cancelable:true}));
+  }
+  function toggleGraph() {
+    if (document.querySelector(".search-container.active")) toggleSearch();
+    toggle(); sync();
+  }
   function sync() {
     const active = document.querySelector(".global-graph-outer.active");
     document.querySelectorAll('[data-lucid-action="graph"][aria-expanded]').forEach(b=>b.setAttribute("aria-expanded",String(!!active)));
@@ -26,14 +36,20 @@
   // Capture before the native outside-click listener. Otherwise opening via
   // a LucidOS menu button immediately closes the freshly opened native overlay.
   document.addEventListener("click", e=>{
-    if (!e.target.closest?.('[data-lucid-action="graph"]')) return;
+    const action = e.target.closest?.('[data-lucid-action]');
+    if (!action || !["graph","search"].includes(action.dataset.lucidAction)) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    toggle(); sync();
+    if (action.dataset.lucidAction === "search") toggleSearch(); else toggleGraph();
   },true);
   document.addEventListener("keydown",e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
-    if(e.key==="F3"){e.preventDefault();toggle();sync();return;}
-    if(["F1","F2"].includes(e.key)&&!document.querySelector(".global-graph-outer.active")){
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(e.key==="F2"||e.key==="F3"){
+      e.preventDefault();
+      if(!e.repeat) { if(e.key==="F2") toggleGraph(); else toggleSearch(); }
+      return;
+    }
+    if(e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
+    if(e.key==="F1"&&!document.querySelector(".global-graph-outer.active, .search-container.active")){
       const c=document.querySelector('[data-lucid-key="'+e.key+'"]');if(c){e.preventDefault();c.click();}
     }
   });
