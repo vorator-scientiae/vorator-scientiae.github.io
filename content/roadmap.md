@@ -100,7 +100,7 @@ Las siguientes son propuestas abiertas, no decisiones definitivas.
 - **Panel de proyectos:** repositorios, lenguajes y actividad pública mediante datos de GitHub, con caché y actualización controlada.
 - **Museo de interfaces:** evolución de sistemas operativos, diseño gráfico y tecnología, con recreaciones originales.
 - **Registro de actividad:** diario de aprendizaje, changelog, notas recientes y RSS.
-- **Grafo avanzado:** vista SVG local y global, colores e iconos por nota; explorar filtros por etiquetas y recorridos de aprendizaje.
+- **Grafo avanzado:** mantener el grafo nativo de Quartz; mejorar la legibilidad y explorar colores por categoría e iconos solo si pueden integrarse sin alterar su visualización original.
 - **Modo ligero y offline:** evaluar caché local y PWA, manteniendo una experiencia usable sin cargar experimentos pesados.
 - **Herramientas de consulta:** calculadoras de redes, conversores, codificación de texto y utilidades de desarrollo locales.
 

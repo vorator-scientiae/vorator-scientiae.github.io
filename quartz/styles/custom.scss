@@ -96,26 +96,9 @@ footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
 .lucid-review-index { border: 1px solid var(--lucid-border); background: var(--lucid-panel); padding: 12px; margin-top: 12px; overflow-wrap: anywhere; }
 .lucid-review-index h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; }
 
-/* LucidGraph — SVG, keyboard and touch accessible, no remote rendering dependencies. */
-.lucid-graph-panel { border: 1px solid var(--lucid-border); padding: 8px; background: var(--lucid-panel); min-width: 0; }
-.lucid-graph-panel h3 { background: var(--lucid-bar); color: #dbe7ff; padding: 4px 8px; margin: 0 0 8px; font-size: 18px; }
-.lucid-graph-panel button, .lucid-graph-toolbar button { font: inherit; background: #152c60; color: #e0e7f2; border: 1px solid var(--lucid-border); padding: 6px 12px; min-height: 44px; cursor: pointer; }
-.lucid-graph-panel button { margin-top: 8px; width: 100%; }
-.lucid-graph-scroll { overflow: auto; overscroll-behavior: contain; background: var(--lucid-panel); min-width: 0; min-height: 0; }
-.lucid-graph-panel .lucid-graph-scroll { height: 300px; border: 1px solid var(--lucid-border); }
-.lucid-graph-scroll svg { display: block; max-width: none; flex: none; }
-.lucid-graph-edges line { stroke: #66748c; stroke-width: 1.2; opacity: .58; }
-.lucid-graph-node { cursor: pointer; }
-.lucid-graph-label { font-family: var(--bodyFont); font-size: 18px; stroke: #0d121c; stroke-width: 4px; paint-order: stroke fill; stroke-linejoin: round; }
-.lucid-graph-node:hover circle, .lucid-graph-node:focus-visible circle { stroke: white; stroke-width: 4px; }
-.lucid-graph-dialog { position: fixed; inset: 0; box-sizing: border-box; width: min(96vw, 1400px); height: 94vh; height: 94dvh; max-width: none; max-height: none; margin: auto; border: 1px solid var(--lucid-border); padding: 10px; background: var(--light); color: var(--dark); overflow: hidden; }
-.lucid-graph-dialog[open] { display: flex; flex-direction: column; gap: 8px; }
-.lucid-graph-dialog::backdrop { background: #05080de8; }
-.lucid-graph-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: var(--lucid-bar); padding: 6px; }
-.lucid-graph-toolbar h2 { margin: 0 auto 0 0; font-size: 20px; color: #dbe7ff; }
-.lucid-graph-help { margin: 0; color: var(--darkgray); font-size: 16px; }
-.lucid-graph-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; max-height: 24vh; overflow: auto; font-size: 16px; }
-.lucid-graph-legend span { display: inline-flex; gap: 5px; align-items: center; }
-.lucid-graph-legend i { width: 12px; height: 12px; flex: none; border: 1px solid #b9c1cc; }
-#lucid-global-viewport { flex: 1; border: 1px solid var(--lucid-border); }
-@media all and ($mobile) { .lucid-graph-dialog { width: 100vw; height: 100dvh; padding: 6px; } .lucid-graph-toolbar h2 { width: 100%; } .lucid-graph-help { font-size: 15px; } }
+/* Native Quartz graph: retain its physics and rendering. */
+.graph .graph-outer { height: 300px; border-radius: 0; border-color: var(--lucid-border); }
+.graph .global-graph-icon { opacity: 1; width: 36px; height: 36px; }
+.graph .global-graph-container { width: 94vw; height: 88vh; height: 88dvh; border-radius: 0; border-color: var(--lucid-border); }
+.graph .global-graph-outer.active { background: #080b10b3; }
+.lucid-native-graph-close { position: fixed; top: max(8px, env(safe-area-inset-top)); right: 12px; z-index: 10000; color: #e0e7f2; background: #152c60; border: 1px solid var(--lucid-border); padding: 6px 12px; min-height: 44px; cursor: pointer; }

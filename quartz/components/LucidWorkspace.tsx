@@ -26,10 +26,10 @@ function Logo() {
 export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) {
   const root = basePath.replace(/\/$/, "")
   return <header class="lucid-header">
-    <div class="lucid-top"><span>◆ LUCIDOS / WORKSPACE</span><span>v0.3.0</span></div>
+    <div class="lucid-top"><span>◆ LUCIDOS / WORKSPACE</span><span>v0.3.1</span></div>
     <nav class="lucid-menu" aria-label="Navegación principal">
       {sections.map(([key, href, label, icon]) => <a key={key} href={root + href} data-lucid-page={key} aria-current={slug === key ? "page" : undefined}><Icon name={icon}/>{label}</a>)}
-      <button type="button" data-lucid-action="graph" aria-controls="lucid-global-graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
+      <button type="button" data-lucid-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
     </nav>
     <div class="lucid-hero">
       <div class="lucid-logo"><Logo/></div>
@@ -47,7 +47,7 @@ export function LucidFooter({basePath}: {basePath: string}) {
     <nav class="lucid-keys" aria-label="Atajos de funciones">
       <a href={root + "/"} data-lucid-key="F1">F1 Inicio</a>
       <a href={root + "/tecnologia"} data-lucid-key="F2">F2 Wiki</a>
-      <button type="button" data-lucid-action="graph" data-lucid-key="F3" aria-controls="lucid-global-graph" aria-expanded="false">F3 Grafo global</button>
+      <button type="button" data-lucid-action="graph" data-lucid-key="F3" aria-expanded="false">F3 Grafo global</button>
     </nav>
     <div class="lucid-status"><span>● SYSTEM ONLINE</span><span>UTF-8 | STATIC | VGA</span></div>
     <div class="lucid-credit">IBM VGA 8×16 — <a href="https://int10h.org/oldschool-pc-fonts/">VileR / The Ultimate Oldschool PC Font Pack</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Sin modificaciones</div>

@@ -2,7 +2,6 @@ import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import { LucidHeader, LucidFooter } from "./LucidWorkspace"
-import { LucidGraphDialog, LucidGraphPanel } from "./LucidGraph"
 import { LucidReviewBanner, LucidReviewIndex, editorialSlug } from "./LucidReview"
 import { siteBasePath } from "../util/basePath"
 import {
@@ -476,14 +475,13 @@ export function renderPage(
                 pageBody: Content,
                 afterBody: slug === editorialSlug ? [LucidReviewIndex, ...afterBody] : afterBody,
                 left,
-                right: slug === "404" ? right : [LucidGraphPanel, ...right],
+                right,
                 footer,
                 sidebars: { left: sidebars?.left ?? "fit", right: sidebars?.right ?? "fit" },
               }),
             ]}
           </Body>
           <LucidFooter basePath={basePath} />
-          <LucidGraphDialog files={componentData.allFiles} slug={slug} basePath={basePath} />
         </div>
       </body>
       {pageResources.js
