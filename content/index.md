@@ -13,12 +13,12 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[hobbies|Aficiones]]
 - [[identidad|Sobre mí]]
 - [[curriculum|Currículum]]
-- [[roadmap|Hoja de ruta de LucidOS]]
+- [[roadmap|Hoja de ruta del sitio]]
 - [[productividad/index|Productividad y gestión del tiempo]]
 - [[formacion/index|Formación académica]] — [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 - [[ferrocarril/index|Ferrocarril y Metro]]
 - [[idiomas/lengua-de-signos-espanola|Lengua de signos española (LSE)]]
 - [[revision-editorial|Revisión editorial y transparencia]]
 
-> [!note] LucidOS v0.1
+> [!note] Sitio en construcción
 > Sitio en construcción. Las secciones se ampliarán progresivamente.

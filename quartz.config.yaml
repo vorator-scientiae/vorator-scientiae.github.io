@@ -1,7 +1,7 @@
 extends: default
 configuration:
   pageTitle: "Guillermo Fernández Quesada"
-  pageTitleSuffix: " | LucidOS"
+  pageTitleSuffix: " | guillefdezq.github.io"
   baseUrl: guillefdezq.github.io
   locale: es-ES
   analytics: null

@@ -26,7 +26,7 @@ function Logo() {
 export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) {
   const root = basePath.replace(/\/$/, "")
   return <header class="lucid-header">
-    <div class="lucid-top"><span>◆ LUCIDOS / WORKSPACE</span><span>v0.3.1</span></div>
+    <div class="lucid-top"><span>◆ guillefdezq.github.io / WORKSPACE</span><span>v0.3.1</span></div>
     <nav class="lucid-menu" aria-label="Navegación principal">
       {sections.map(([key, href, label, icon]) => <a key={key} href={root + href} data-lucid-page={key} aria-current={slug === key ? "page" : undefined}><Icon name={icon}/>{label}</a>)}
       <button type="button" data-lucid-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
@@ -34,7 +34,8 @@ export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) 
     <div class="lucid-hero">
       <div class="lucid-logo"><Logo/></div>
       <div><div class="lucid-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>
-      <a class="lucid-brand" href={root + "/"}>LUCID<span>.SYS</span>_</a>
+      <a class="lucid-brand" href={root + "/"}>guillefdezq.github.io</a>
+      <div class="lucid-kicker">(ya se me ocurrirá algo)</div>
       <div class="lucid-name">Guillermo Fernández Quesada</div>
       <div class="lucid-kicker" lang="la">Vorator scientiae · Semper discens · Numquam satis scio</div>
       <div class="lucid-kicker" lang="es">Devorador de conocimiento. Siempre aprendiendo. Nunca sé lo suficiente.</div></div>

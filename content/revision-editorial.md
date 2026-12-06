@@ -3,13 +3,13 @@ graphColor: "#a0adc0"
 graphParent: "index"
 graphIcon: "check"
 title: Revisión editorial y transparencia
-description: Política de uso de IA y estado de revisión humana de los contenidos de LucidOS.
+description: Política de uso de IA y estado de revisión humana de los contenidos de guillefdezq.github.io.
 reviewed: false
 ---
 
 ## Política editorial
 
-LucidOS recoge conocimientos, intereses y experiencias reales que su autor ha ido adquiriendo a lo largo de su formación, su práctica y su aprendizaje personal. Las notas han sido recopiladas, estructuradas, redactadas y, en ocasiones, ampliadas con ayuda de inteligencia artificial. Esto no significa que cada afirmación generada por IA haya sido comprobada por el autor.
+guillefdezq.github.io recoge conocimientos, intereses y experiencias reales que su autor ha ido adquiriendo a lo largo de su formación, su práctica y su aprendizaje personal. Las notas han sido recopiladas, estructuradas, redactadas y, en ocasiones, ampliadas con ayuda de inteligencia artificial. Esto no significa que cada afirmación generada por IA haya sido comprobada por el autor.
 
 Es necesaria una segunda revisión humana de los datos, las explicaciones, las referencias y los ejemplos antes de considerarlos verificados. El contenido puede contener errores, omisiones o información desactualizada.
 
