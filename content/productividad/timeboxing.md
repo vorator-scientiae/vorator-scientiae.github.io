@@ -12,7 +12,7 @@ El timeboxing consiste en asignar de antemano un intervalo de duración determin
 
 ## Método
 
-1. Elegir una prioridad mediante la [[matriz-de-eisenhower]].
+1. Elegir una prioridad mediante la [[productividad/matriz-de-eisenhower]].
 2. Definir un resultado verificable y sus criterios de aceptación.
 3. Reservar un intervalo realista, con margen para imprevistos.
 4. Trabajar en la actividad evitando interrupciones.
@@ -33,7 +33,7 @@ Ejemplo hipotético, adaptable a la complejidad real.
 
 El time blocking reserva espacio en el calendario; el timeboxing añade un límite explícito y una revisión al finalizar. Pomodoro es una técnica particular que utiliza intervalos habitualmente de 25 minutos. En desarrollo ágil, las iteraciones de duración fija permiten ajustar el alcance al tiempo disponible manteniendo la calidad.
 
-El timeboxing complementa la [[ley-de-parkinson]]: limita la expansión innecesaria del trabajo. No debe utilizarse para eliminar pruebas esenciales, ignorar riesgos ni convertir toda actividad en una carrera contra el reloj.
+El timeboxing complementa la [[productividad/ley-de-parkinson]]: limita la expansión innecesaria del trabajo. No debe utilizarse para eliminar pruebas esenciales, ignorar riesgos ni convertir toda actividad en una carrera contra el reloj.
 
 ## Referencias
 
@@ -42,6 +42,6 @@ El timeboxing complementa la [[ley-de-parkinson]]: limita la expansión innecesa
 
 ## Notas relacionadas
 
-- [[productividad]]
-- [[kanban]]
-- [[gantt]]
+- [[productividad/index]]
+- [[productividad/kanban]]
+- [[productividad/gantt]]
