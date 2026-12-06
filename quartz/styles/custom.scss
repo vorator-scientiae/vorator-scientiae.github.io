@@ -36,6 +36,7 @@ button, input, select, textarea { font: inherit; }
 .lucid-hero { display: flex; align-items: center; gap: 24px; padding: 24px; background: linear-gradient(120deg,#0b1019,#121d33); }
 .lucid-hero > div:last-child { min-width: 0; }
 .lucid-logo { color: #7ba7ff; flex: 0 0 auto; display: flex; }
+.lucid-logo img { display: block; width: 160px; height: 160px; image-rendering: pixelated; border: 1px solid var(--lucid-border); object-fit: contain; }
 .lucid-kicker { color: #a0adc0; font-size: 18px; overflow-wrap: anywhere; }
 .lucid-brand { font-size: clamp(22px, 3.5vw, 42px); overflow-wrap: anywhere; line-height: 1.1; color: #c5d6f5; font-weight: normal; text-decoration: none; display: inline-block; }
 .lucid-brand span { color: #7ba7ff; }
@@ -73,7 +74,7 @@ footer { border-top: 1px solid var(--lucid-border); padding-top: 8px; }
   .lucid-hero { gap: 12px; padding: 16px; }
   .lucid-brand { font-size: clamp(20px, 5vw, 28px); }
   .lucid-name { font-size: 18px; }
-  .lucid-logo svg { width: 40px; height: 40px; }
+  .lucid-logo img { width: 80px; height: 80px; }
   .lucid-menu a, .lucid-menu button { padding: 6px 8px; }
   .page #quartz-body .sidebar { padding: 0; }
   .page #quartz-body .sidebar.right > * { min-width: min(100%, 180px); }

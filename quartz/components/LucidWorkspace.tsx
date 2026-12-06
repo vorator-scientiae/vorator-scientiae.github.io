@@ -20,9 +20,6 @@ const icons: Record<string, string> = {
 function Icon({name}: {name: string}) {
   return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={icons[name]} /></svg>
 }
-function Logo() {
-  return <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><rect x="2" y="2" width="60" height="60"/><path d="M14 16v31h15 M35 16l15 15-15 15 M39 49h14"/></svg>
-}
 export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) {
   const root = basePath.replace(/\/$/, "")
   return <header class="lucid-header">
@@ -32,7 +29,7 @@ export function LucidHeader({slug, basePath}: {slug: string; basePath: string}) 
       <button type="button" data-lucid-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
     </nav>
     <div class="lucid-hero">
-      <div class="lucid-logo"><Logo/></div>
+      <div class="lucid-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guillermo" width={160} height={160} decoding="async" /></div>
       <div><div class="lucid-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>
       <a class="lucid-brand" href={root + "/"}>guillefdezq.github.io</a>
       <div class="lucid-kicker">(ya se me ocurrirá algo)</div>
