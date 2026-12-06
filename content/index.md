@@ -12,6 +12,7 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[curriculum|Currículum]]
 - [[roadmap|Hoja de ruta de LucidOS]]
 - [[productividad|Productividad y gestión del tiempo]]
+- [[grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 
 > [!note] LucidOS v0.1
 > Sitio en construcción. Las secciones se ampliarán progresivamente.
