@@ -56,7 +56,7 @@ Evolución de la familia de AnsaldoBreda de gálibo ancho, introducida a partir 
 | Serie 10000 (10K) | Nueva generación CAF para automatizar la línea 6; pruebas en 2026 y servicio previsto en 2027 |
 | Alstom Citadis 302 | Metro Ligero; tranvía de piso bajo, distinto de la red pesada |
 
-El primer tren automático de los 48 destinados a la línea 6 fue presentado el 13 de julio de 2026. La previsión oficial de entrada en servicio es 2027; no equivale a afirmar que ya transporta pasajeros. La renovación también contempla material para la línea 1.
+El primer tren automático de los 48 destinados a la línea 6 fue presentado el 13 de julio de 2026. En noviembre de 2026 se completó la primera fase de pruebas nocturnas con cinco unidades. La previsión oficial de entrada en servicio es 2027; no equivale a afirmar que ya transporta pasajeros. La renovación también contempla material para la línea 1.
 
 ## Perspectiva de ingeniería
 
@@ -74,6 +74,8 @@ La familia del tren no determina por sí sola el sistema de protección ni su gr
 - [Comunidad de Madrid — Ampliación del Metro de Madrid](https://www.comunidad.madrid/transporte/ampliacion-metro-madrid)
 - [Comunidad de Madrid — MetroSur, línea 12](https://www.comunidad.madrid/transporte/linea-12-metrosur-metro-madrid)
 - [Comunidad de Madrid — Colección de trenes históricos](https://www.comunidad.madrid/noticias/2026/09/10/comunidad-madrid-declarara-bic-coleccion-trenes-historicos-metro)
+- [CRTM — Primera fase de pruebas nocturnas de los trenes automáticos de línea 6 (11/11/2026)](https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/11112026-la-comunidad-de-madrid-completa-la-primera-fase-de-las-pruebas-nocturnas-con-trenes-automaticos-en-la-linea-6-de-metro/?lang=es)
+- [Trenvista — Pruebas de la serie 10000](https://www.trenvista.net/noticias/comienzan-pruebas-serie-10000-metro-de-madrid/)
 - [CRTM — Presentación de los nuevos trenes automáticos (13/07/2026)](https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/13072026-diaz-ayuso-presenta-el-primero-de-los-48-nuevos-trenes-autonomos-que-circularan-por-la-l6-en-2027-metro-crece-al-compas-de-esta-region-trepidante/)
 
 [[ferrocarril/index|Ferrocarril y Metro]]
