@@ -11,17 +11,19 @@ tags:
 - [[matriz-de-eisenhower|Matriz de Eisenhower]] — decidir qué tareas priorizar según importancia y urgencia.
 - [[ley-de-parkinson|Ley de Parkinson]] — evitar que el trabajo se extienda innecesariamente hasta ocupar el tiempo disponible.
 
+- [[timeboxing|Timeboxing]] — delimitar la duración de una actividad.
+- [[kanban|Kanban]] — visualizar y limitar el trabajo en curso.
+- [[gantt|Diagrama de Gantt]] — planificar actividades, hitos y dependencias.
+
 ## Cómo combinarlos
 
-Primero se selecciona una tarea según su importancia y urgencia. Después se define su resultado, se estima un tiempo realista, se reserva un bloque de trabajo y se comprueba si el resultado cumple los criterios de finalización.
+Seleccionar prioridades con Eisenhower, evitar la expansión innecesaria del trabajo con Parkinson y Timeboxing, gestionar el flujo diario mediante Kanban y planificar hitos y dependencias con Gantt.
 
 El objetivo no es estar ocupado más tiempo, sino obtener resultados útiles con un esfuerzo proporcionado y sostenible.
 
 ## Futuras notas
 
-- [ ] Timeboxing y planificación por bloques.
 - [ ] Técnica Pomodoro.
 - [ ] Principio de Pareto.
-- [ ] Gestión del trabajo en curso (Kanban).
 
 [[index|Inicio]]
