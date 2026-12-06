@@ -30,16 +30,15 @@ Cuando una columna alcanza su límite, se prioriza terminar o desbloquear trabaj
 
 La interpretación requiere considerar la variabilidad, el tamaño de las tareas y los límites del sistema. Kanban no exige sprints ni roles concretos y puede coexistir con Scrum.
 
-## Ingeniería del software — UNED
+## Gestión de Proyectos Informáticos — UNED
 
-En el [[grado-ingenieria-informatica]] se relaciona con [[ingenieria-del-software]], en particular con la asignatura Gestión de Proyectos Informáticos (71014052), cuarto curso, segundo semestre: desarrollo ágil (tema 3), gestión de proyectos (tema 6) y mejora del proceso (tema 16). Es una conexión temática; la guía pública no enumera Kanban expresamente como epígrafe.
+Esta nota corresponde principalmente a la asignatura [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]] (71014052), cuarto curso, segundo semestre, del [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]]. Según mi experiencia académica, Kanban se estudia en este contexto. Se relaciona temáticamente con desarrollo ágil, gestión y mejora del proceso; la guía pública no enumera Kanban expresamente como epígrafe.
 
 Bibliografía docente 2026/2027:
 
-- Gómez Palomo, S. R. y Moraleda Gil, E. A. *Aproximación a la ingeniería del software*, 2.ª ed., CERASA, 2019. ISBN 9788499613291.
 - Pressman, R. S. y Maxim, B. R. *Ingeniería de software. Un enfoque práctico*, 9.ª ed., McGraw-Hill Interamericana. ISBN 9781456287726 (bibliografía básica de Gestión de Proyectos Informáticos).
 
-Estas referencias contextualizan la asignatura; no se ha consultado el contenido íntegro de los manuales ni se afirma que contienen un capítulo específico de Kanban. Para el método concreto se utiliza la guía especializada.
+Esta referencia contextualiza la asignatura; no se ha consultado el contenido íntegro de los manuales ni se afirma que contienen un capítulo específico de Kanban. Para el método concreto se utiliza la guía especializada.
 
 ## Aplicación
 
@@ -49,11 +48,10 @@ En un proyecto de software, separar desarrollo, revisión y pruebas, fijar lími
 
 - [Kanban University — The Official Guide to the Kanban Method](https://kanban.university/kanban-guide/)
 - [Kanban Guides](https://kanbanguides.org/)
-- [UNED — Introducción a la Ingeniería de Software](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902077&codTitulacion=7101)
 - [UNED — Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)
 
 ## Notas relacionadas
 
-- [[productividad]]
-- [[timeboxing]]
-- [[gantt]]
+- [[productividad/index]]
+- [[productividad/timeboxing]]
+- [[productividad/gantt]]
