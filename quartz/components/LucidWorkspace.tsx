@@ -72,7 +72,7 @@ export function LucidFooter({basePath}: {basePath: string}) {
     <nav class="lucid-keys" aria-label="Atajos de funciones">
       <a href={root + "/"} data-lucid-key="F1">F1 Inicio</a>
       <button type="button" data-lucid-action="search" data-lucid-key="F2" aria-keyshortcuts="F2">F2 Buscar</button>
-      <button type="button" data-lucid-action="graph" data-lucid-key="F3" aria-keyshortcuts="F3" aria-expanded="false">F3 Grafo global</button>
+      <button type="button" data-lucid-action="graph" data-lucid-key="F3" aria-keyshortcuts="F3" aria-expanded="false">F3 Grafo</button>
       <button type="button" data-lucid-action="editor" data-lucid-key="F4" aria-keyshortcuts="F4">F4 Editor</button>
       <button type="button" data-lucid-action="reload" data-lucid-key="F5" aria-keyshortcuts="F5">F5 Recargar</button>
       <button type="button" data-lucid-action="links" data-lucid-key="F6" aria-keyshortcuts="F6">F6 Enlaces</button>

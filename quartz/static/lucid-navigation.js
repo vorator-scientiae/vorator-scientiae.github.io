@@ -65,14 +65,24 @@
     const action = {F2:"search",F3:"graph",F4:"editor",F6:"links",F7:"random",F8:"themes"}[key];
     if(action){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dispatch(action);return;}
     // F5 remains the browser\u0027s native reload, including Ctrl+F5.
-    if(e.target.closest?.("input,textarea,select,[contenteditable=true]"))return;
-    if(e.key==="F1"&&!document.querySelector(".global-graph-outer.active, .search-container.active")){
-      const c=document.querySelector('[data-lucid-key="'+e.key+'"]');if(c){e.preventDefault();c.click();}
+    if(key==="F1"&&!document.querySelector(".global-graph-outer.active, .search-container.active")){
+      closeWorkspace();
+      const c=document.querySelector('.lucid-bottom [data-lucid-key="F1"]');if(c){e.preventDefault();c.click();}
     }
   },true);
   const observer = new MutationObserver(sync);
+  const measureDock = () => {
+    const dock = document.querySelector(".lucid-bottom > .lucid-keys");
+    if(dock) document.documentElement.style.setProperty("--workspace-keys-height", Math.ceil(dock.getBoundingClientRect().height)+"px");
+  };
+  const dockObserver = typeof ResizeObserver === "function" ? new ResizeObserver(measureDock) : null;
+  window.addEventListener("resize",measureDock);
   function watch(){
     observer.disconnect();
+    dockObserver?.disconnect();
+    const dock = document.querySelector(".lucid-bottom > .lucid-keys");
+    if(dock) dockObserver?.observe(dock);
+    measureDock();
     document.querySelectorAll(".global-graph-outer").forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["class"]}));
     sync();
   }

@@ -254,3 +254,91 @@ html[data-workspace-theme="aero"] {
   .lucid-top,.lucid-status { background:linear-gradient(#ffffff,#c3e3fb); }
   .lucid-header,.lucid-bottom,.lucid-tool { box-shadow:0 3px 12px #739cc366; border-radius:6px; }
 }
+
+/* EDIT.EXE-inspired theme. All declared colours are from the VGA RGBI palette.
+   Keep the content surface separate from the blue desktop so native Quartz
+   widgets using --light also retain readable black text. */
+html:root[data-workspace-theme="edit"] {
+  color-scheme: light;
+  --light: #aaaaaa; --lightgray: #555555; --gray: #000000;
+  --darkgray: #000000; --dark: #000000; --secondary: #0000aa;
+  --tertiary: #000000; --highlight: #ffffff; --textHighlight: #ffffff;
+  --lucid-panel: #aaaaaa; --lucid-border: #000000;
+  --lucid-bar: #aaaaaa; --lucid-chrome: #aaaaaa;
+  --workspace-bar-text: #000000; --workspace-warning: #000000;
+  --workspace-success: #000000; --workspace-error: #000000;
+  --bodyFont: "IBM VGA 8x16", ui-monospace, Consolas, monospace;
+  --headerFont: var(--bodyFont); --titleFont: var(--bodyFont); --codeFont: var(--bodyFont);
+  background: var(--vga-1);
+  body { background: var(--vga-1); }
+  .lucid-header, .lucid-bottom { background: var(--vga-7); border: 2px solid var(--vga-0); }
+  .lucid-top, .lucid-status { background: var(--vga-7); color: var(--vga-0); border-bottom-color: var(--vga-0); }
+  .lucid-menu, .lucid-hero, .lucid-keys { background: var(--vga-7); }
+  .lucid-menu a, .lucid-menu button, .lucid-brand, .lucid-brand span, .lucid-name,
+  .lucid-kicker, .lucid-kicker[lang="es"], .lucid-kicker[lang="la"], .lucid-credit, .page-title a { color: var(--vga-0); }
+  .lucid-hero { border-bottom-color: var(--vga-0); }
+  .lucid-hero::after { background: var(--vga-0); }
+  .lucid-path, .lucid-panel-title, .explorer h2, .graph h3, .backlinks h3, .toc h3,
+  .recent-notes > h3, .lucid-review-index h3 { background: var(--vga-7); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
+  .lucid-menu a[aria-current="page"], .lucid-menu a:hover, .lucid-menu button:hover,
+  .lucid-keys a:hover, .lucid-keys button:hover, a.internal:hover,
+  .lucid-tool button:hover, .lucid-tool-actions a:hover { background: var(--vga-1); color: var(--vga-15); }
+  .page #quartz-body .page-header, .page #quartz-body .center > article,
+  .explorer, .graph, .backlinks, .toc, .recent-notes, .lucid-review, .lucid-review-policy,
+  .lucid-review-index, .page-footer, footer, .popover-inner { background: var(--vga-7); color: var(--vga-0); }
+  .page-footer, footer { padding-inline: 8px; }
+  .lucid-pending { border-left-color: var(--vga-4); }
+  .lucid-reviewed { border-left-color: var(--vga-2); }
+  .lucid-pending > strong, .lucid-reviewed > strong { color: var(--vga-0); }
+  .lucid-tool, .lucid-tool textarea, .lucid-tool-preview { background: var(--vga-7); color: var(--vga-0); }
+  .lucid-tool::backdrop, .graph .global-graph-outer.active { background: var(--vga-1); }
+  .lucid-tool-title { background: var(--vga-7); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
+  .lucid-tool button, .lucid-tool-actions a, .lucid-native-graph-close { background: var(--vga-7); color: var(--vga-0); border: 1px solid var(--vga-0); }
+  .lucid-tool button:disabled { background: var(--vga-7); color: var(--vga-8); }
+  .lucid-tool-preview .lucid-add { background: var(--vga-10); color: var(--vga-0); }
+  .lucid-tool-preview .lucid-remove { background: var(--vga-12); color: var(--vga-0); }
+  pre, :not(pre) > code, code[data-theme*=" "], code[data-theme*=" "] span { background: var(--vga-7); color: var(--vga-0); }
+  th { background: var(--vga-7); color: var(--vga-0); }
+  .callout[data-callout] { --bg: var(--vga-7); --color: var(--vga-0); --border: var(--vga-0); }
+  ::selection { background: var(--vga-1); color: var(--vga-15); }
+  :focus-visible { outline-color: var(--vga-1); }
+}
+
+/* Fixed function bar across themes. The JS measures its actual height, with
+   a CSS fallback for first paint / browsers without ResizeObserver. */
+:root { --workspace-keys-height: 58px; }
+html { scroll-padding-bottom: calc(var(--workspace-keys-height) + 12px); }
+body { padding-bottom: var(--workspace-keys-height); }
+.lucid-bottom > .lucid-keys {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 11000;
+  padding: 4px max(6px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  border-top: 1px solid var(--lucid-border); border-bottom: 0; margin: 0;
+}
+.lucid-keys {
+  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px;
+  box-sizing: border-box;
+}
+.lucid-keys a, .lucid-keys button {
+  justify-content: center; text-align: center; padding: 4px; min-height: 44px;
+  min-width: 0; white-space: normal; overflow-wrap: anywhere;
+  font-size: clamp(13px, 1.4vw, 18px); line-height: 1.15;
+}
+@media (max-width: 900px) {
+  :root { --workspace-keys-height: 110px; }
+  .lucid-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lucid-keys a, .lucid-keys button { font-size: 15px; }
+}
+/* Reserve screen space for the dock in native full-screen tools. */
+.graph .global-graph-outer.active, .search-container.active {
+  padding-bottom: var(--workspace-keys-height); box-sizing: border-box;
+}
+.graph .global-graph-container { max-height: calc(90dvh - var(--workspace-keys-height)); }
+/* Modal dialogs live in the browser top layer: show a copy of the dock
+   within the dialog so its touch actions remain available there as well. */
+.lucid-tool { max-height: calc(100dvh - 12px); }
+.lucid-tool > .lucid-keys { position: sticky; bottom: 0; z-index: 2; border-top: 1px solid var(--lucid-border); padding: 4px; }
+html:root[data-workspace-theme="edit"] {
+  .lucid-keys { background: var(--vga-7); border-color: var(--vga-0); }
+  .lucid-keys a, .lucid-keys button { color: var(--vga-0); background: var(--vga-7); border: 1px solid var(--vga-0); }
+  .lucid-keys a:hover, .lucid-keys button:hover { color: var(--vga-15); background: var(--vga-1); }
+}

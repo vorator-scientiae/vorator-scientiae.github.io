@@ -16,7 +16,10 @@ export function frame(title){
   const h=el("header",undefined,"lucid-tool-title"),heading=el("h2",title);
   heading.id="lucid-tool-heading";node.setAttribute("aria-labelledby",heading.id);
   h.append(heading,btn("Cerrar [Esc]",close));const body=el("section",undefined,"lucid-tool-body");
-  node.append(h,body);document.body.append(node);
+  node.append(h,body);
+  const dock=document.querySelector(".lucid-bottom > .lucid-keys")?.cloneNode(true);
+  if(dock){dock.setAttribute("aria-label","Atajos de funciones de la ventana");node.append(dock);}
+  document.body.append(node);
   node.addEventListener("cancel",e=>{e.preventDefault();close()});
   node.showModal();return body
 }
@@ -32,7 +35,7 @@ function relations(){
   body.append(el("p","Relaciones internas de Quartz. No incluye enlaces externos ni notas privadas.","lucid-tool-hint"))
 }
 function random(){close();const notes=data().random||[];if(notes.length)location.assign(noteURL(notes[Math.floor(Math.random()*notes.length)]));else frame("F7 / ALEATORIO").append(el("p","No hay otras notas públicas."))}
-const themes=[["vga","EGA/VGA — 16 colores"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Aero — interfaz luminosa"]];
+const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Aero — interfaz luminosa"]];
 function themePicker(){
   const body=frame("F8 / TEMAS"),status=el("p","","lucid-tool-hint");body.append(el("p","La preferencia se conserva en este navegador."));
   for(const [id,title] of themes){
