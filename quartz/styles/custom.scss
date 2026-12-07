@@ -415,7 +415,7 @@ html:root[data-workspace-theme="aero"] {
   .workspace-graph-customize { max-width:48vw; }
 }
 
-/* Pixel-art section icons (32×32 cells, 4×4 atlas, transparent PNG).
+/* Pixel-art section icons (40×40 cells, 4×4 atlas, transparent PNG).
    Decorative only: keep link labels, Markdown, focus order and the native graph unchanged. */
 /* ferrocarril */
 article li a.internal:is([data-slug="ferrocarril"], [href="ferrocarril"], [href$="/ferrocarril"], [data-slug="ferrocarril/"], [href="ferrocarril/"], [href$="/ferrocarril/"], [data-slug="ferrocarril/index"], [href="ferrocarril/index"], [href$="/ferrocarril/index"])::before,
