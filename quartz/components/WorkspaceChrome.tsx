@@ -48,7 +48,6 @@ function Icon({name}: {name: string}) {
 export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: string}) {
   const root = basePath.replace(/\/$/, "")
   return <header class="workspace-header">
-    <div class="workspace-top"><span>◆ vorator-scientiae.github.io / WORKSPACE</span><span>v0.3.1</span></div>
     <nav class="workspace-menu" aria-label="Navegación principal">
       {sections.map(([key, href, label, icon]) => <a key={key} href={root + href} data-workspace-page={key} aria-current={slug === key ? "page" : undefined}><Icon name={icon}/>{label}</a>)}
       <button type="button" data-workspace-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
