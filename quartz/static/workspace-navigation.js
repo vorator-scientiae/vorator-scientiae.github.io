@@ -34,9 +34,11 @@
     if (active && !active.querySelector(".workspace-native-graph-close")) {
       const button = document.createElement("button");
       button.type="button"; button.className="workspace-native-graph-close";
-      button.dataset.workspaceAction="graph"; button.textContent="Cerrar [Esc]";
+      button.dataset.workspaceAction="native-graph"; button.textContent="Cerrar [Esc]";
       button.setAttribute("aria-label","Cerrar grafo global");
-      active.append(button);
+      const customize = document.createElement("button");
+      customize.type="button"; customize.className="workspace-graph-customize"; customize.dataset.workspaceAction="graph"; customize.textContent="Personalizar grafo";
+      active.append(button,customize);
     }
   }
   // Capture before the native outside-click listener. Otherwise opening via
@@ -50,9 +52,9 @@
   let loading;
   function dispatch(action) {
     if(action==="search"){toggleSearch();return;}
-    if(action==="graph"){toggleGraph();return;}
+    if(action==="native-graph"){toggleGraph();return;}
     if(action==="reload"){location.reload();return;}
-    if(!["editor","links","random","themes"].includes(action))return;
+    if(!["editor","links","random","themes","graph"].includes(action))return;
     if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
     if(document.querySelector(".global-graph-outer.active")) toggle();
     const url = new URL("workspace-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));

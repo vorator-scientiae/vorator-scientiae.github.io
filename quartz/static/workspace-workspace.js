@@ -7,7 +7,7 @@ export const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==u
 export const btn=(label,fn)=>{const n=el("button",label);n.type="button";n.addEventListener("click",fn);return n};
 export const link=(label,url)=>{const n=el("a",label);n.href=url;return n};
 let dialog,dispose=()=>{};
-function close(){dispose();dispose=()=>{};if(dialog){const d=dialog;dialog=null;d.close();d.remove()}}
+function close(){document.querySelectorAll('[data-workspace-action="graph"][aria-expanded]').forEach(b=>b.setAttribute("aria-expanded","false"));dispose();dispose=()=>{};if(dialog){const d=dialog;dialog=null;d.close();d.remove()}}
 window.workspaceTools={close};
 document.addEventListener("nav",close);
 document.addEventListener("render",close);
@@ -26,16 +26,17 @@ export function frame(title){
 export function onClose(fn){dispose=fn}
 function relations(){
   const body=frame("F6 / RELACIONES"),d=data();body.append(el("p","~/"+(d.path||document.body.dataset.slug||"")));
+  const columns=el("div",undefined,"workspace-relations");body.append(columns);
   for(const [title,items] of [["→ Enlaces salientes",d.outgoing],["← Enlaces entrantes",d.incoming]]){
-    body.append(el("h3",title));const list=el("ul");
+    const column=el("section");columns.append(column);column.append(el("h3",title));const list=el("ul");
     if(!items?.length)list.append(el("li","Sin relaciones internas."));
     else for(const item of [...items].sort((a,b)=>a.title.localeCompare(b.title,"es"))){const li=el("li");li.append(link(item.title,noteURL(item.slug)));list.append(li)}
-    body.append(list)
+    column.append(list)
   }
   body.append(el("p","Relaciones internas de Quartz. No incluye enlaces externos ni notas privadas.","workspace-tool-hint"))
 }
 function random(){close();const notes=data().random||[];if(notes.length)location.assign(noteURL(notes[Math.floor(Math.random()*notes.length)]));else frame("F7 / ALEATORIO").append(el("p","No hay otras notas públicas."))}
-const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Aero — interfaz luminosa"]];
+const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Frutiger Aero — cristal, cielo y naturaleza"]];
 function themePicker(){
   const body=frame("F8 / TEMAS"),status=el("p","","workspace-tool-hint");body.append(el("p","La preferencia se conserva en este navegador."));
   for(const [id,title] of themes){
@@ -46,6 +47,7 @@ function themePicker(){
   body.append(status)
 }
 export async function open(action){
+  if(action==="graph"){if(dialog?.classList.contains("workspace-graph-dialog")){close();return;}const module=await import("./workspace-graph.js");return module.openGraph()}
   if(action==="editor"){const module=await import("./workspace-editor.js");return module.editor()}
   if(action==="links")return relations();
   if(action==="random")return random();

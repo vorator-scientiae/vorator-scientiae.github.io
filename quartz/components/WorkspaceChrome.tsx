@@ -16,6 +16,7 @@ export function workspaceData(props: QuartzComponentProps, slug: string) {
   const outgoing = current ? links(current) : new Set<string>()
   const key = normalize(slug)
   return {
+    graph: files.map(f => ({slug: String(f.slug), title: String(f.frontmatter?.title ?? f.slug), tags: f.frontmatter?.tags ?? [], links: [...links(f)].filter(l => notes.some(n => normalize(n.slug) === l))})),
     path: current?.relativePath ?? null,
     outgoing: notes.filter(n => n.slug !== slug && outgoing.has(normalize(n.slug))),
     incoming: files.filter(f => f.slug !== slug && links(f).has(key)).map(f => ({slug: String(f.slug), title: String(f.frontmatter?.title ?? f.slug)})),
@@ -24,35 +25,9 @@ export function workspaceData(props: QuartzComponentProps, slug: string) {
 }
 
 // jardín digital chrome, rendered on every Quartz page. Native content and plugins stay in the frame.
-const sections = [
-  ["index", "/", "Inicio", "home"],
-  ["tecnologia", "/tecnologia", "Tecnología", "file"],
-  ["proyectos", "/proyectos", "Proyectos", "folder"],
-  ["laboratorio", "/laboratorio", "Laboratorio", "folder"],
-  ["hobbies", "/hobbies", "Aficiones", "star"],
-  ["identidad", "/identidad", "Sobre mí", "user"],
-  ["revision-editorial", "/revision-editorial", "Revisión", "file"],
-] as const
-
-const icons: Record<string, string> = {
-  home: "M3 11 12 3l9 8v10H3z M9 21v-7h6v7",
-  file: "M5 2h10l4 4v16H5z M15 2v5h4 M8 12h8 M8 16h8",
-  folder: "M2 5h8l3 3h9v12H2z",
-  star: "M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z",
-  user: "M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M3 22v-3a9 9 0 0 1 18 0v3",
-  graph: "M5 5l14 3-7 12z M5 5l7 15 M19 8l-7 12",
-}
-function Icon({name}: {name: string}) {
-  return <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={icons[name]} /></svg>
-}
 export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: string}) {
   const root = basePath.replace(/\/$/, "")
   return <header class="workspace-header">
-    <nav class="workspace-menu" aria-label="Navegación principal">
-      {sections.map(([key, href, label, icon]) => <a key={key} href={root + href} data-workspace-page={key} aria-current={slug === key ? "page" : undefined}><Icon name={icon}/>{label}</a>)}
-      <button type="button" data-workspace-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
-      <button type="button" data-workspace-action="editor">Editar nota</button>
-    </nav>
     <div class="workspace-hero">
       <div class="workspace-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guille" width={160} height={160} decoding="async" /></div>
       <div><div class="workspace-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>

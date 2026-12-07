@@ -5,10 +5,10 @@ graphIcon: "folder"
 reviewed: false
 title: Proyectos
 ---
-## guillefdezq.github.io
+## Vorator Scientiae
 
 Portfolio personal y jardín digital construido sobre Quartz y GitHub Pages.
 
-Consulta [[roadmap|la hoja de ruta de guillefdezq.github.io]] para conocer su visión, líneas futuras y experimentos previstos.
+Consulta [[roadmap|la hoja de ruta de Vorator Scientiae]] para conocer su visión, líneas futuras y experimentos previstos.
 
 [[index|Inicio]]

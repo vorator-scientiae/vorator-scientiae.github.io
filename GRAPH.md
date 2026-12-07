@@ -1,9 +1,9 @@
-# Grafo de jardín digital
+# Grafo de Vorator Scientiae
 
-Se ha restaurado el plugin nativo `@quartz-community/graph`. Mantiene la distribución dinámica mediante fuerzas, el arrastre de nodos, el zoom, los nodos de etiquetas y la distinción entre grafo local y global. Las opciones se ajustan en `quartz.config.yaml`.
+F3 abre el grafo configurable, basado en las notas públicas y enlaces internos de Quartz. Permite buscar por título/ruta, filtrar carpetas y etiquetas, ocultar nodos aislados, cambiar colores y etiquetas, ajustar el zoom y consultar la tabla de notas visibles. El trazado SVG se calcula de forma acotada al cambiar filtros, sin animación continua ni dependencias nuevas. Los nodos enlazan a las notas. Los colores y las preferencias de visualización se conservan en este navegador.
 
-El botón Grafo global y F3 llaman al control nativo. Ctrl/Cmd+G y Escape son atajos del plugin. F2 alterna el buscador nativo (Ctrl/Cmd+K). Las etiquetas conservan el tamaño y la opacidad estándar del plugin; la distancia entre nodos enlazados es 35 en vez de 30.
+El grafo nativo de Quartz permanece disponible mediante su icono, Ctrl/Cmd+G o el botón Grafo clásico en F3. Conserva distribución dinámica mediante fuerzas, arrastre, zoom y nodos de etiquetas. Su ventana incluye un acceso al grafo configurable. F2 conserva la búsqueda nativa; F6 presenta enlaces salientes y entrantes en dos columnas adaptables.
 
-Los campos `graphColor`, `graphParent` y `graphIcon` previamente añadidos a las notas se conservan como metadatos para una posible integración futura. El plugin nativo no los interpreta; no hay herencia de color ni iconos personalizados activos. No se ha modificado el motor gráfico.
+Los metadatos graphColor, graphParent y graphIcon se conservan. El grafo configurable no interpreta esos metadatos; permite colores elegidos por el visitante y agrupación por carpeta. La tabla muestra una fila por nota y el número de vecinos visibles, en dos columnas de escritorio o una en móvil.
 
 La shell simulada permanece retirada.
