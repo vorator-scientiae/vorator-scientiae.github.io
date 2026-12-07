@@ -208,7 +208,7 @@ html:root[data-workspace-theme="chicago"] {
   body { background: #00AAAA; }
   color-scheme:light; --light:#c0c0c0; --lightgray:#808080; --gray:#404040; --darkgray:#000000; --dark:#000000;
   --secondary:#000080; --tertiary:#800080; --highlight:#dfdfdf; --textHighlight:#dfdfdf;
-  --workspace-panel:#ffffff; --workspace-border:#808080; --workspace-bar:#000080; --workspace-chrome:#c0c0c0;
+  --workspace-panel:#c0c0c0; --workspace-border:#808080; --workspace-bar:#000080; --workspace-chrome:#c0c0c0;
   --workspace-warning:#805000; --workspace-success:#006000; --workspace-error:#aa0000;
   --bodyFont:"MS Sans Serif","WIN95FA","Microsoft Sans Serif",Tahoma,Arial,sans-serif; --headerFont:var(--bodyFont); --titleFont:var(--bodyFont); --codeFont:Fixedsys,"IBM VGA 8x16",monospace;
 }
@@ -259,51 +259,51 @@ html[data-workspace-theme="aero"] {
   .workspace-header,.workspace-bottom,.workspace-tool { box-shadow:0 3px 12px #739cc366; border-radius:6px; }
 }
 
-/* EDIT.EXE-inspired theme. All declared colours are from the VGA RGBI palette.
+/* EDIT.EXE-inspired theme. The panel grey is deliberately lighter than VGA colour 7.
    Keep the content surface separate from the blue desktop so native Quartz
    widgets using --light also retain readable black text. */
 html:root[data-workspace-theme="edit"] {
   color-scheme: light;
-  --light: #aaaaaa; --lightgray: #555555; --gray: #000000;
+  --light: #c0c0c0; --lightgray: #aaaaaa; --gray: #000000;
   --darkgray: #000000; --dark: #000000; --secondary: #0000aa;
   --tertiary: #000000; --highlight: #ffffff; --textHighlight: #ffffff;
-  --workspace-panel: #aaaaaa; --workspace-border: #000000;
-  --workspace-bar: #aaaaaa; --workspace-chrome: #aaaaaa;
+  --workspace-panel: #c0c0c0; --workspace-border: #000000;
+  --workspace-bar: #c0c0c0; --workspace-chrome: #c0c0c0;
   --workspace-bar-text: #000000; --workspace-warning: #000000;
   --workspace-success: #000000; --workspace-error: #000000;
   --bodyFont: "IBM VGA 8x16", ui-monospace, Consolas, monospace;
   --headerFont: var(--bodyFont); --titleFont: var(--bodyFont); --codeFont: var(--bodyFont);
   background: var(--vga-1);
   body { background: var(--vga-1); }
-  .workspace-header, .workspace-bottom { background: var(--vga-7); border: 2px solid var(--vga-0); }
-  .workspace-top, .workspace-status { background: var(--vga-7); color: var(--vga-0); border-bottom-color: var(--vga-0); }
-  .workspace-menu, .workspace-hero, .workspace-keys { background: var(--vga-7); }
+  .workspace-header, .workspace-bottom { background: var(--workspace-panel); border: 2px solid var(--vga-0); }
+  .workspace-top, .workspace-status { background: var(--workspace-panel); color: var(--vga-0); border-bottom-color: var(--vga-0); }
+  .workspace-menu, .workspace-hero, .workspace-keys { background: var(--workspace-panel); }
   .workspace-menu a, .workspace-menu button, .workspace-brand, .workspace-brand span, .workspace-name,
-  .workspace-kicker, .workspace-kicker[lang="es"], .workspace-kicker[lang="la"], .workspace-credit, .page-title a { color: var(--vga-0); }
+  .workspace-kicker, .workspace-kicker[lang="es"], .workspace-kicker[lang="la"], .workspace-credit { color: var(--vga-0); }
   .workspace-hero { border-bottom-color: var(--vga-0); }
   .workspace-hero::after { background: var(--vga-0); }
   .workspace-path, .workspace-panel-title, .explorer h2, .graph h3, .backlinks h3, .toc h3,
-  .recent-notes > h3, .workspace-review-index h3 { background: var(--vga-7); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
+  .recent-notes > h3, .workspace-review-index h3 { background: var(--workspace-panel); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
   .workspace-menu a[aria-current="page"], .workspace-menu a:hover, .workspace-menu button:hover,
   .workspace-keys a:hover, .workspace-keys button:hover, a.internal:hover,
   .workspace-tool button:hover, .workspace-tool-actions a:hover { background: var(--vga-1); color: var(--vga-15); }
   .page #quartz-body .page-header, .page #quartz-body .center > :is(article, .popover-hint, .page-listing), .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style),
   .explorer, .graph, .backlinks, .toc, .recent-notes, .workspace-review, .workspace-review-policy,
-  .workspace-review-index, .page-footer, footer, .popover-inner { background: var(--vga-7); color: var(--vga-0); }
+  .workspace-review-index, .page-footer, footer, .popover-inner { background: var(--workspace-panel); color: var(--vga-0); }
   .page-footer, footer { padding-inline: 8px; }
   .workspace-pending { border-left-color: var(--vga-4); }
   .workspace-reviewed { border-left-color: var(--vga-2); }
   .workspace-pending > strong, .workspace-reviewed > strong { color: var(--vga-0); }
-  .workspace-tool, .workspace-tool textarea, .workspace-tool-preview { background: var(--vga-7); color: var(--vga-0); }
+  .workspace-tool, .workspace-tool textarea, .workspace-tool-preview { background: var(--workspace-panel); color: var(--vga-0); }
   .workspace-tool::backdrop, .graph .global-graph-outer.active { background: var(--vga-1); }
-  .workspace-tool-title { background: var(--vga-7); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
-  .workspace-tool button, .workspace-tool-actions a, .workspace-native-graph-close { background: var(--vga-7); color: var(--vga-0); border: 1px solid var(--vga-0); }
-  .workspace-tool button:disabled { background: var(--vga-7); color: var(--vga-8); }
+  .workspace-tool-title { background: var(--workspace-panel); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
+  .workspace-tool button, .workspace-tool-actions a, .workspace-native-graph-close { background: var(--workspace-panel); color: var(--vga-0); border: 1px solid var(--vga-0); }
+  .workspace-tool button:disabled { background: var(--workspace-panel); color: var(--vga-8); }
   .workspace-tool-preview .workspace-add { background: var(--vga-10); color: var(--vga-0); }
   .workspace-tool-preview .workspace-remove { background: var(--vga-12); color: var(--vga-0); }
-  pre, :not(pre) > code, code[data-theme*=" "], code[data-theme*=" "] span { background: var(--vga-7); color: var(--vga-0); }
-  th { background: var(--vga-7); color: var(--vga-0); }
-  .callout[data-callout] { --bg: var(--vga-7); --color: var(--vga-0); --border: var(--vga-0); }
+  pre, :not(pre) > code, code[data-theme*=" "], code[data-theme*=" "] span { background: var(--workspace-panel); color: var(--vga-0); }
+  th { background: var(--workspace-panel); color: var(--vga-0); }
+  .callout[data-callout] { --bg: var(--workspace-panel); --color: var(--vga-0); --border: var(--vga-0); }
   ::selection { background: var(--vga-1); color: var(--vga-15); }
   :focus-visible { outline-color: var(--vga-1); }
 }
@@ -342,8 +342,8 @@ body { padding-bottom: var(--workspace-keys-height); }
 .workspace-tool { max-height: calc(100dvh - 12px); }
 .workspace-tool > .workspace-keys { position: sticky; bottom: 0; z-index: 2; border-top: 1px solid var(--workspace-border); padding: 4px; }
 html:root[data-workspace-theme="edit"] {
-  .workspace-keys { background: var(--vga-7); border-color: var(--vga-0); }
-  .workspace-keys a, .workspace-keys button { color: var(--vga-0); background: var(--vga-7); border: 1px solid var(--vga-0); }
+  .workspace-keys { background: var(--workspace-panel); border-color: var(--vga-0); }
+  .workspace-keys a, .workspace-keys button { color: var(--vga-0); background: var(--workspace-panel); border: 1px solid var(--vga-0); }
   .workspace-keys a:hover, .workspace-keys button:hover { color: var(--vga-15); background: var(--vga-1); }
 }
 
@@ -532,4 +532,78 @@ body[data-slug="index"] .callout[data-callout="note"] > .callout-title > .callou
   mask: none; -webkit-mask: none;
   background: url("/static/workspace-icons.png") 0% 100% / 400% 400% no-repeat;
   image-rendering: pixelated;
+}
+
+/* Chicago: grey system chrome, blue title bars, white document surface. */
+html:root[data-workspace-theme="chicago"] {
+  .workspace-keys, .workspace-bottom, .workspace-hero, .workspace-tool,
+  .workspace-top, .workspace-status { background: #c0c0c0; }
+  .page #quartz-body .center > article { background: #ffffff; }
+  .page #quartz-body .page-header, .explorer, .graph, .backlinks, .toc,
+  .recent-notes, .workspace-review, .workspace-review-index,
+  .page-footer, footer { background: #c0c0c0; color: #000000; }
+  .workspace-keys a, .workspace-keys button, .workspace-tool button,
+  .workspace-tool-actions a, .workspace-native-graph-close {
+    color: #000000; background: #c0c0c0;
+    border: 2px solid; border-color: #ffffff #404040 #404040 #ffffff;
+    box-shadow: inset -1px -1px #808080;
+  }
+  .workspace-keys a:hover, .workspace-keys button:hover, .workspace-tool button:hover,
+  .workspace-tool-actions a:hover, .workspace-native-graph-close:hover {
+    color: #000000; background: #dfdfdf;
+  }
+  .workspace-keys a:active, .workspace-keys button:active, .workspace-tool button:active,
+  .workspace-tool-actions a:active {
+    background: #c0c0c0; border-color: #404040 #ffffff #ffffff #404040;
+    box-shadow: inset 1px 1px #808080;
+  }
+  .workspace-tool button:disabled { color: #595959; background: #c0c0c0; cursor: not-allowed; }
+}
+
+/* EDIT.EXE: the native site title sits on the blue desktop, not a grey panel. */
+html:root[data-workspace-theme="edit"] {
+  .page-title { color: var(--vga-15); background: var(--vga-1); padding: 4px 8px; }
+  .page-title a, .page-title a:hover, .page-title a:focus-visible { color: var(--vga-15); background: var(--vga-1); }
+  .page-title a:focus-visible { outline-color: var(--vga-15); }
+  .workspace-tool button:disabled { color: var(--vga-0); border-style: dashed; opacity: .8; }
+}
+
+/* Home directory: native Markdown links, enlarged atlas icons, no client JS.
+   Scope the grid to the home article's link list, leaving other notes alone. */
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) {
+  --workspace-icon-size: 64px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  gap: 8px; list-style: none; padding: 12px; margin: 16px 0;
+  border: 1px solid var(--workspace-border); box-sizing: border-box;
+}
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) > li {
+  list-style: none; margin: 0; padding: 0; min-width: 0; text-align: center;
+}
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) > li > p { margin: 0; }
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) > li > a.internal,
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) > li > p > a.internal {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 6px; min-height: 120px; padding: 8px 4px; box-sizing: border-box;
+  text-decoration: none; line-height: 1.25; overflow-wrap: anywhere;
+  border: 1px solid transparent;
+}
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) a.internal:hover,
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) a.internal:focus-visible {
+  border-color: currentColor;
+}
+/* Generic folder fallback for future links; existing atlas selectors take precedence. */
+:where(body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal)) a.internal::before {
+  content: ""; display: block; width: var(--workspace-icon-size); height: var(--workspace-icon-size);
+  flex: 0 0 auto; image-rendering: pixelated;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M2 5h12v3h15v20H2z'/%3E%3Cpath fill='%23aa5500' d='M3 6h10v3h15v18H3z'/%3E%3Cpath fill='%23ffff55' d='M3 11h25v15H3z'/%3E%3Cpath fill='%23ffffff' d='M3 11h25v1H3z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Reuse the personal-document and academic atlas cells for the two related entries. */
+body[data-slug="index"] article li a.internal:is([data-slug="identidad"],[href="identidad"],[href$="/identidad"])::before {
+  background: url("/static/workspace-icons.png") 66.666667% 33.333333% / 400% 400% no-repeat;
+}
+body[data-slug="index"] article li a.internal:is([data-slug="formacion/grado-ingenieria-informatica"],[href="formacion/grado-ingenieria-informatica"],[href$="/formacion/grado-ingenieria-informatica"])::before {
+  background: url("/static/workspace-icons.png") 66.666667% 0% / 400% 400% no-repeat;
+}
+body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) a.internal::before {
+  margin: 0; display: block;
 }

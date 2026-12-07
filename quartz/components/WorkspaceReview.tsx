@@ -13,6 +13,10 @@ export function isReviewed(file: QuartzPluginData): boolean {
   return metadata(file).reviewed === true
 }
 
+export function isPendingReview(file: QuartzPluginData): boolean {
+  return metadata(file).reviewed === false
+}
+
 function isNote(file: QuartzPluginData): boolean {
   return typeof file.relativePath === "string" && /\.md$/i.test(file.relativePath)
 }
@@ -22,13 +26,12 @@ function siteRoot(props: QuartzComponentProps): string {
 }
 
 export function WorkspaceReviewBanner({file, basePath}: {file: QuartzPluginData; basePath: string}) {
+  if (!isNote(file) || !isPendingReview(file)) return null
   const href = basePath.replace(/\/$/, "") + "/" + editorialSlug
-  if (!isNote(file)) return <aside class="workspace-review-policy"><a href={href}>Política editorial y revisión humana</a></aside>
-  const reviewed = isReviewed(file)
-  return <aside class={reviewed ? "workspace-review workspace-reviewed" : "workspace-review workspace-pending"} aria-label="Estado de revisión editorial">
-    <strong>{reviewed ? "[✓] REVISIÓN HUMANA REALIZADA" : "[!] PENDIENTE DE REVISIÓN HUMANA"}</strong>
+  return <aside class="workspace-review workspace-pending" aria-label="Estado de revisión editorial">
+    <strong>[!] PENDIENTE DE REVISIÓN HUMANA</strong>
     <p>Conocimientos y experiencias del autor recopilados y redactados con ayuda de inteligencia artificial.
-      {!reviewed && " Los datos requieren una segunda revisión humana antes de considerarse verificados."}
+      {" "}Los datos requieren una segunda revisión humana antes de considerarse verificados.
       {" "}<a href={href}>Política editorial y registro de revisión</a>.</p>
   </aside>
 }
@@ -38,7 +41,8 @@ export function WorkspaceReviewIndex(props: QuartzComponentProps) {
   const files = props.allFiles.filter(f => isNote(f) && f.slug && f.unlisted !== true && metadata(f).unlisted !== true && !metadata(f).password && metadata(f).stealth !== true && f.encrypted !== true)
     .sort((a,b) => String(metadata(a).title ?? a.slug).localeCompare(String(metadata(b).title ?? b.slug), "es"))
   const reviewed = files.filter(isReviewed)
-  const pending = files.filter(f => !isReviewed(f))
+  const pending = files.filter(isPendingReview)
+  const unspecified = files.filter(f => !isReviewed(f) && !isPendingReview(f))
   const list = (items: QuartzPluginData[]) => items.length
     ? <ul>{items.map(f => <li key={f.slug}><a href={root + "/" + simplifySlug(f.slug!)}>{String(metadata(f).title ?? f.slug)}</a></li>)}</ul>
     : <p>No hay páginas en este estado.</p>
@@ -49,5 +53,7 @@ export function WorkspaceReviewIndex(props: QuartzComponentProps) {
     {list(pending)}
     <h3>[✓] Páginas revisadas ({reviewed.length})</h3>
     {list(reviewed)}
+    <h3>Sin estado de revisión declarado ({unspecified.length})</h3>
+    {list(unspecified)}
   </section>
 }

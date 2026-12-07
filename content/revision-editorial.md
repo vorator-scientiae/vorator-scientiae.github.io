@@ -25,6 +25,6 @@ Una página marcada como revisada indica que su autor ha realizado esa comprobac
 
 Si una nota revisada se modifica de manera sustancial con ayuda de IA, deberá volver al estado pendiente.
 
-El registro de páginas revisadas y pendientes se genera automáticamente a partir del campo `reviewed` del frontmatter de cada nota. Solo `reviewed: true` significa revisión humana realizada; cualquier otro valor o ausencia de la propiedad se considera pendiente.
+El registro de páginas revisadas y pendientes se genera automáticamente a partir del campo `reviewed` del frontmatter de cada nota. Solo `reviewed: true` (booleano) significa revisión humana realizada. Con `reviewed: false` (booleano) se muestra el aviso de revisión pendiente. Si la propiedad no existe o contiene otro valor, no se muestra el aviso y el registro clasifica la nota como sin estado declarado. La ausencia del aviso no implica que la página haya sido revisada.
 
 [[/index|Inicio]]
