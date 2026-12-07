@@ -1,0 +1,177 @@
+---
+title: Estructura e implementación de las páginas
+description: Organización del contenido, tipos de páginas, metadatos y convenciones para ampliar Vorator Scientiae.
+graphParent: proyectos
+graphColor: "#dca85c"
+graphIcon: code
+reviewed: false
+tags: [documentacion, desarrollo]
+---
+
+Esta página documenta cómo se construyen y organizan las páginas de Vorator Scientiae. No pretende explicar el funcionamiento interno de Quartz, sino servir como guía para mantener y ampliar el sitio.
+
+## Organización del contenido
+
+Cada nota se mantiene como un archivo Markdown dentro de `content/`. La ruta del archivo determina su ubicación en el sitio. Las carpetas permiten agrupar contenidos relacionados, mientras que los enlaces internos conectan temas que pertenecen a distintas áreas.
+
+Ejemplo parcial de la estructura existente:
+
+```text
+content/
+├── index.md
+├── tecnologia.md
+├── proyectos.md
+├── laboratorio.md
+├── hobbies.md
+├── identidad.md
+├── curriculum.md
+├── roadmap.md
+├── revision-editorial.md
+├── licencias.md
+├── estructura-del-sitio.md
+├── formacion/
+│   ├── index.md
+│   └── grado-ingenieria-informatica.md
+├── productividad/
+│   ├── index.md
+│   └── kanban.md
+├── fotografia/
+│   └── index.md
+└── idiomas/
+    └── lengua-de-signos-espanola.md
+```
+
+## Tipos de páginas
+
+Estas categorías describen la función editorial de cada página. No constituyen clases de TypeScript ni requieren un campo obligatorio de tipo en el frontmatter.
+
+| Tipo | Función | Ejemplo |
+| --- | --- | --- |
+| Inicio | Punto de entrada y directorio de secciones | [[index|Inicio]] |
+| Sección principal | Agrupar grandes áreas temáticas | [[tecnologia]], [[hobbies]] |
+| Índice temático | Presentar un área y enlazar sus notas | [[formacion/index|Formación académica]] |
+| Nota de conocimiento | Desarrollar un concepto con ejemplos y referencias | [[productividad/kanban|Kanban]] |
+| Portfolio | Presentar trayectoria y proyectos | [[curriculum]], [[proyectos]] |
+| Laboratorio | Reservar espacio para experimentos | [[laboratorio]] |
+| Documentación del sitio | Explicar decisiones, evolución y mantenimiento | [[roadmap]], [[estructura-del-sitio]] |
+| Página editorial o legal | Informar sobre revisión y atribuciones | [[revision-editorial]], [[licencias]] |
+
+Una página puede combinar funciones. Por ejemplo, [[fotografia/index|Fotografía]] es a la vez entrada temática y nota de conocimiento; su galería personal está todavía en preparación.
+
+## Anatomía de una página
+
+Un archivo contiene dos partes: el frontmatter YAML, delimitado por tres guiones, y el cuerpo Markdown.
+
+```markdown
+---
+title: Ejemplo de nota
+description: Descripción breve del contenido.
+reviewed: false
+graphParent: tecnologia
+graphColor: "#6aa9ff"
+graphIcon: code
+tags:
+  - tecnologia
+---
+
+## Concepto
+
+Explicación del tema.
+
+## Ejemplo
+
+Aplicación práctica.
+
+## Referencias
+
+Fuentes consultadas.
+
+## Notas relacionadas
+
+[[tecnologia|Tecnología]]
+```
+
+### Metadatos
+
+| Campo | Finalidad |
+| --- | --- |
+| `title` | Título visible de la página |
+| `description` | Resumen descriptivo |
+| `tags` | Clasificación temática transversal |
+| `aliases` | Nombres alternativos de una nota |
+| `graphParent` | Referencia al nodo padre en la organización del grafo |
+| `graphColor` | Color asociado al nodo |
+| `graphIcon` | Identificador del icono asociado al nodo |
+| `reviewed` | Estado de revisión humana |
+
+Los campos del grafo aparecen en las páginas principales y en algunos índices; no todas las notas los declaran. No deben confundirse con la ruta física del archivo ni con los enlaces del cuerpo.
+
+### Revisión humana
+
+El componente [WorkspaceReview.tsx](https://github.com/vorator-scientiae/vorator-scientiae.github.io/blob/v5/quartz/components/WorkspaceReview.tsx) distingue tres estados:
+
+- `reviewed: false`: muestra el aviso de revisión pendiente.
+- `reviewed: true`: no muestra el aviso y contabiliza la nota como revisada.
+- Campo ausente u otro valor: no muestra el aviso y clasifica la nota como sin estado declarado.
+
+Las notas nuevas deben comenzar con `reviewed: false`. Véase [[revision-editorial|la política editorial]].
+
+## Elementos del cuerpo
+
+| Elemento | Sintaxis de ejemplo |
+| --- | --- |
+| Apartado | `## Concepto` |
+| Subapartado | `### Ejemplo` |
+| Lista | `- Elemento` |
+| Enlace interno | `[[productividad/kanban]]` |
+| Enlace con texto personalizado | `[[productividad/kanban\|Kanban]]` |
+| Enlace externo | `[Fuente](https://example.org)` |
+| Código en línea | Texto entre acentos graves |
+| Bloque de código | Tres acentos graves y lenguaje opcional |
+| Tabla | Columnas separadas por barras verticales |
+| Aviso | Callout mediante `> [!note]` |
+| Imagen | `![Texto alternativo](ruta-de-imagen)` |
+
+Ejemplo de aviso:
+
+> [!note] Nota
+> Los avisos permiten destacar información complementaria sin interrumpir la estructura del texto.
+
+Los bloques de código documentan ejemplos; no implican ejecución automática.
+
+## Convenciones según el contenido
+
+### Índices y secciones
+
+Introducción breve, enlaces a notas existentes y navegación hacia áreas superiores. Una carpeta puede disponer de un archivo `index.md` propio. La portada general se mantiene en `content/index.md`.
+
+### Notas técnicas
+
+Como estructura orientativa: concepto, funcionamiento, ejemplos, aplicación, referencias y notas relacionadas. No es obligatorio utilizar todos los apartados; deben adaptarse al tema.
+
+### Proyectos y experimentos
+
+Conviene distinguir objetivo, implementación, estado, resultados comprobados y limitaciones. Los experimentos interactivos requieren implementación adicional; escribir una nota Markdown no crea por sí solo una herramienta ejecutable.
+
+### Fotografía y otros recursos
+
+Las imágenes deben acompañarse de texto alternativo y, cuando se conozcan, datos relevantes de captura o procedencia. No atribuir datos desconocidos ni confundir una galería prevista con una ya implementada.
+
+## Cómo añadir una página
+
+1. Elegir una ruta coherente dentro de `content/`, con un nombre descriptivo.
+2. Crear el archivo Markdown con su título, descripción y `reviewed: false`.
+3. Redactar el contenido y añadir referencias cuando proceda.
+4. Enlazar la nota desde su índice o sección correspondiente.
+5. Comprobar enlaces, metadatos y resultado de publicación.
+6. Marcarla como revisada únicamente después de la revisión humana.
+
+No es necesario modificar el código del generador para cada nueva nota. Los cambios de presentación o comportamiento interactivo se mantienen separados del contenido.
+
+## Código fuente
+
+- [Directorio de contenidos](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/content)
+- [Configuración del sitio](https://github.com/vorator-scientiae/vorator-scientiae.github.io/blob/v5/quartz.config.yaml)
+- [Componentes](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/quartz/components)
+
+[[proyectos|Proyectos]] · [[roadmap|Hoja de ruta]] · [[index|Inicio]]
