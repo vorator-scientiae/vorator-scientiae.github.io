@@ -1,7 +1,7 @@
-/* Bridge LucidOS shortcuts to the native Quartz graph, without reimplementing its renderer. */
+/* Bridge jardín digital shortcuts to the native Quartz graph, without reimplementing its renderer. */
 (() => {
-  if (window.__lucidNavigation) return;
-  window.__lucidNavigation = true;
+  if (window.__workspaceNavigation) return;
+  window.__workspaceNavigation = true;
   const icon = () => document.querySelector(".graph .global-graph-icon");
   function toggle() {
     const control = icon();
@@ -12,7 +12,7 @@
     }
     control.click();
   }
-  function closeWorkspace() { window.lucidWorkspace?.close(); }
+  function closeWorkspace() { window.workspaceTools?.close(); }
   function toggleSearch() {
     closeWorkspace();
     const button = document.querySelector(".search .search-button");
@@ -30,22 +30,22 @@
   }
   function sync() {
     const active = document.querySelector(".global-graph-outer.active");
-    document.querySelectorAll('[data-lucid-action="graph"][aria-expanded]').forEach(b=>b.setAttribute("aria-expanded",String(!!active)));
-    if (active && !active.querySelector(".lucid-native-graph-close")) {
+    document.querySelectorAll('[data-workspace-action="graph"][aria-expanded]').forEach(b=>b.setAttribute("aria-expanded",String(!!active)));
+    if (active && !active.querySelector(".workspace-native-graph-close")) {
       const button = document.createElement("button");
-      button.type="button"; button.className="lucid-native-graph-close";
-      button.dataset.lucidAction="graph"; button.textContent="Cerrar [Esc]";
+      button.type="button"; button.className="workspace-native-graph-close";
+      button.dataset.workspaceAction="graph"; button.textContent="Cerrar [Esc]";
       button.setAttribute("aria-label","Cerrar grafo global");
       active.append(button);
     }
   }
   // Capture before the native outside-click listener. Otherwise opening via
-  // a LucidOS menu button immediately closes the freshly opened native overlay.
+  // a jardín digital menu button immediately closes the freshly opened native overlay.
   document.addEventListener("click", e=>{
-    const action = e.target.closest?.('[data-lucid-action]');
+    const action = e.target.closest?.('[data-workspace-action]');
     if (!action) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    dispatch(action.dataset.lucidAction);
+    dispatch(action.dataset.workspaceAction);
   },true);
   let loading;
   function dispatch(action) {
@@ -55,7 +55,7 @@
     if(!["editor","links","random","themes"].includes(action))return;
     if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
     if(document.querySelector(".global-graph-outer.active")) toggle();
-    const url = new URL("lucid-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
+    const url = new URL("workspace-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
     loading.then(module=>module.open(action)).catch(()=>alert("No se pudo cargar la herramienta. Recarga la página e inténtalo de nuevo."));
   }
@@ -67,12 +67,12 @@
     // F5 remains the browser\u0027s native reload, including Ctrl+F5.
     if(key==="F1"&&!document.querySelector(".global-graph-outer.active, .search-container.active")){
       closeWorkspace();
-      const c=document.querySelector('.lucid-bottom [data-lucid-key="F1"]');if(c){e.preventDefault();c.click();}
+      const c=document.querySelector('.workspace-bottom [data-workspace-key="F1"]');if(c){e.preventDefault();c.click();}
     }
   },true);
   const observer = new MutationObserver(sync);
   const measureDock = () => {
-    const dock = document.querySelector(".lucid-bottom > .lucid-keys");
+    const dock = document.querySelector(".workspace-bottom > .workspace-keys");
     if(dock) document.documentElement.style.setProperty("--workspace-keys-height", Math.ceil(dock.getBoundingClientRect().height)+"px");
   };
   const dockObserver = typeof ResizeObserver === "function" ? new ResizeObserver(measureDock) : null;
@@ -80,7 +80,7 @@
   function watch(){
     observer.disconnect();
     dockObserver?.disconnect();
-    const dock = document.querySelector(".lucid-bottom > .lucid-keys");
+    const dock = document.querySelector(".workspace-bottom > .workspace-keys");
     if(dock) dockObserver?.observe(dock);
     measureDock();
     document.querySelectorAll(".global-graph-outer").forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["class"]}));

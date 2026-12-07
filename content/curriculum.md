@@ -108,7 +108,7 @@ Pensamiento analítico, resolución de problemas, aprendizaje autónomo, adaptab
 | Alemán | Básico, sin acreditación |
 | Francés | Estudiado hasta Bachillerato, sin acreditación |
 
-## Explorar LucidOS
+## Explorar el jardín digital
 
 - [[identidad|Sobre mí]]
 - [[tecnologia|Tecnología]]

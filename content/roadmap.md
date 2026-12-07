@@ -59,7 +59,7 @@ GitHub Actions podrá ejecutar scripts reales de Bash en tareas programadas o al
 
 Si algún experimento necesita un backend, se evaluará aparte; no quiero que el funcionamiento básico dependa de un servidor propio. No se expondrán secretos, tokens de escritura, ni ejecución arbitraria de comandos en infraestructura compartida.
 
-### Markdown ejecutable y componentes interactivos (LucidBlocks)
+### Markdown ejecutable y componentes interactivos (bloques interactivos)
 
 - [ ] Implementar bloques de código ejecutable y componentes web nativos dentro de las notas Markdown.
 
@@ -75,7 +75,7 @@ Quiero que las notas técnicas no sean únicamente documentación estática. Cua
 
 #### Propuesta técnica
 
-Investigar una extensión o plugin de Quartz que reconozca bloques Markdown explícitamente marcados como interactivos y los transforme durante la compilación en componentes HTML, CSS y JavaScript. Por ejemplo, un bloque `lucid` podría declarar el identificador de un componente revisado y sus parámetros. El código de implementación podría mantenerse en módulos versionados o, para notas de confianza, compilarse desde bloques de código autorizados tras una revisión. La sintaxis definitiva se decidirá durante el desarrollo.
+Investigar una extensión o plugin de Quartz que reconozca bloques Markdown explícitamente marcados como interactivos y los transforme durante la compilación en componentes HTML, CSS y JavaScript. Por ejemplo, un bloque `interactive` podría declarar el identificador de un componente revisado y sus parámetros. El código de implementación podría mantenerse en módulos versionados o, para notas de confianza, compilarse desde bloques de código autorizados tras una revisión. La sintaxis definitiva se decidirá durante el desarrollo.
 
 Los componentes se renderizarán dentro del cuerpo de la nota, compartirán las variables CSS y la tipografía del tema activo y podrán utilizarse con teclado y en móvil. Deberán funcionar también tras la navegación SPA de Quartz, sin duplicar listeners ni conservar recursos innecesarios entre páginas. Los bloques de código convencionales seguirán siendo ejemplos de solo lectura.
 
@@ -88,7 +88,7 @@ Los componentes se renderizarán dentro del cuerpo de la nota, compartirán las 
 - No exponer credenciales ni permitir acceso arbitrario al sistema de archivos, al repositorio o a servicios externos. Las consultas de red se limitarán a fuentes autorizadas y compatibles con CORS, con tratamiento de errores.
 - Cargar los módulos pesados bajo demanda, ofrecer alternativa estática accesible y mantener el sitio usable en dispositivos de bajo rendimiento.
 
-Esta funcionalidad es independiente de una futura terminal opcional: LucidBlocks convierte cada nota en una posible aplicación interactiva integrada en el sitio.
+Esta funcionalidad es independiente de una futura terminal opcional: bloques interactivos convierte cada nota en una posible aplicación interactiva integrada en el sitio.
 
 ## Otras ideas para explorar
 
@@ -111,7 +111,7 @@ Las siguientes son propuestas abiertas, no decisiones definitivas.
 | 1 | Estabilizar la interfaz VGA, accesibilidad y rendimiento |
 | 2 | Ampliar el contenido técnico, portfolio y música |
 | 3 | Crear un sistema de temas y preferencias persistentes |
-| 4 | Explorar una terminal funcional opcional y ampliar la búsqueda local; crear los primeros LucidBlocks ejecutables |
+| 4 | Explorar una terminal funcional opcional y ampliar la búsqueda local; crear los primeros bloques interactivos ejecutables |
 | 5 | Integrar fuentes públicas de información y datos actualizados mediante APIs o Actions |
 | 6 | Experimentar con herramientas Linux aisladas, WebAssembly y escritorio interactivo |
 

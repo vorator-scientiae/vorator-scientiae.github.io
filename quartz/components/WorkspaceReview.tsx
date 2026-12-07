@@ -21,11 +21,11 @@ function siteRoot(props: QuartzComponentProps): string {
   return siteBasePath(props.ctx.argv, props.cfg.baseUrl).replace(/\/$/, "")
 }
 
-export function LucidReviewBanner({file, basePath}: {file: QuartzPluginData; basePath: string}) {
+export function WorkspaceReviewBanner({file, basePath}: {file: QuartzPluginData; basePath: string}) {
   const href = basePath.replace(/\/$/, "") + "/" + editorialSlug
-  if (!isNote(file)) return <aside class="lucid-review-policy"><a href={href}>Política editorial y revisión humana</a></aside>
+  if (!isNote(file)) return <aside class="workspace-review-policy"><a href={href}>Política editorial y revisión humana</a></aside>
   const reviewed = isReviewed(file)
-  return <aside class={reviewed ? "lucid-review lucid-reviewed" : "lucid-review lucid-pending"} aria-label="Estado de revisión editorial">
+  return <aside class={reviewed ? "workspace-review workspace-reviewed" : "workspace-review workspace-pending"} aria-label="Estado de revisión editorial">
     <strong>{reviewed ? "[✓] REVISIÓN HUMANA REALIZADA" : "[!] PENDIENTE DE REVISIÓN HUMANA"}</strong>
     <p>Conocimientos y experiencias del autor recopilados y redactados con ayuda de inteligencia artificial.
       {!reviewed && " Los datos requieren una segunda revisión humana antes de considerarse verificados."}
@@ -33,7 +33,7 @@ export function LucidReviewBanner({file, basePath}: {file: QuartzPluginData; bas
   </aside>
 }
 
-export function LucidReviewIndex(props: QuartzComponentProps) {
+export function WorkspaceReviewIndex(props: QuartzComponentProps) {
   const root = siteRoot(props)
   const files = props.allFiles.filter(f => isNote(f) && f.slug && f.unlisted !== true && metadata(f).unlisted !== true && !metadata(f).password && metadata(f).stealth !== true && f.encrypted !== true)
     .sort((a,b) => String(metadata(a).title ?? a.slug).localeCompare(String(metadata(b).title ?? b.slug), "es"))
@@ -42,7 +42,7 @@ export function LucidReviewIndex(props: QuartzComponentProps) {
   const list = (items: QuartzPluginData[]) => items.length
     ? <ul>{items.map(f => <li key={f.slug}><a href={root + "/" + simplifySlug(f.slug!)}>{String(metadata(f).title ?? f.slug)}</a></li>)}</ul>
     : <p>No hay páginas en este estado.</p>
-  return <section class="lucid-review-index" aria-label="Registro de revisión editorial">
+  return <section class="workspace-review-index" aria-label="Registro de revisión editorial">
     <h2>Registro de revisión humana</h2>
     <p>{reviewed.length} de {files.length} notas revisadas ({files.length ? Math.round(reviewed.length / files.length * 100) : 0}%).</p>
     <h3>[!] Pendientes de revisión ({pending.length})</h3>

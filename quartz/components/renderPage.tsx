@@ -1,8 +1,8 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
-import { LucidHeader, LucidFooter, workspaceData } from "./LucidWorkspace"
-import { LucidReviewBanner, LucidReviewIndex, editorialSlug } from "./LucidReview"
+import { WorkspaceHeader, WorkspaceFooter, workspaceData } from "./WorkspaceChrome"
+import { WorkspaceReviewBanner, WorkspaceReviewIndex, editorialSlug } from "./WorkspaceReview"
 import { siteBasePath } from "../util/basePath"
 import {
   CSSResource,
@@ -463,8 +463,8 @@ export function renderPage(
       <body data-slug={slug} data-basepath={basePath} data-workspace={JSON.stringify(workspaceData(componentData, slug))}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
-          <LucidHeader slug={slug} basePath={basePath} />
-          <LucidReviewBanner file={componentData.fileData} basePath={basePath} />
+          <WorkspaceHeader slug={slug} basePath={basePath} />
+          <WorkspaceReviewBanner file={componentData.fileData} basePath={basePath} />
           <Body {...componentData}>
             {[
               frame.render({
@@ -473,7 +473,7 @@ export function renderPage(
                 header,
                 beforeBody,
                 pageBody: Content,
-                afterBody: slug === editorialSlug ? [LucidReviewIndex, ...afterBody] : afterBody,
+                afterBody: slug === editorialSlug ? [WorkspaceReviewIndex, ...afterBody] : afterBody,
                 left,
                 right,
                 footer,
@@ -481,7 +481,7 @@ export function renderPage(
               }),
             ]}
           </Body>
-          <LucidFooter basePath={basePath} />
+          <WorkspaceFooter basePath={basePath} />
         </div>
       </body>
       {pageResources.js

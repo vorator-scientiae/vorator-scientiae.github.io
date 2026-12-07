@@ -1,4 +1,4 @@
-# Grafo de LucidOS
+# Grafo de jardín digital
 
 Se ha restaurado el plugin nativo `@quartz-community/graph`. Mantiene la distribución dinámica mediante fuerzas, el arrastre de nodos, el zoom, los nodos de etiquetas y la distinción entre grafo local y global. Las opciones se ajustan en `quartz.config.yaml`.
 

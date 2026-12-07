@@ -1,4 +1,4 @@
-import {data,encodePath,noteURL,el,btn,link,frame,onClose} from "./lucid-workspace.js";
+import {data,encodePath,noteURL,el,btn,link,frame,onClose} from "./workspace-workspace.js";
 const repo="https://github.com/guillefdezq/guillefdezq.github.io";
 export function safePath(p){return typeof p==="string"&&/\.md$/i.test(p)&&!p.includes("\\")&&p.split("/").every(x=>x&&x!=="."&&x!=="..")}
 export function pending(text){
@@ -38,7 +38,7 @@ export function diffLines(before,after){
 export async function editor(){
   const body=frame("F4 / EDITOR MARKDOWN"),path=data().path;
   if(!safePath(path)){body.append(el("p","Esta página no corresponde a una nota Markdown pública editable."));return}
-  body.append(el("p","~/"+path));const status=el("p","Cargando original de GitHub…","lucid-tool-hint");body.append(status);
+  body.append(el("p","~/"+path));const status=el("p","Cargando original de GitHub…","workspace-tool-hint");body.append(status);
   const key="workspace-draft:v1:"+path,editURL=repo+"/edit/v5/content/"+encodePath(path);
   const controller=new AbortController();onClose(()=>controller.abort());
   let base;
@@ -51,7 +51,7 @@ export async function editor(){
   let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||"null")}catch{}
   const area=el("textarea");area.value=typeof saved?.text==="string"?saved.text:base;area.setAttribute("aria-label","Markdown de "+path);area.spellcheck=false;area.rows=16;
   let conflict=!!saved&&typeof saved.base==="string"&&saved.base!==base&&saved.text!==base,draftBase=conflict?saved.base:base;
-  const warning=el("p","","lucid-tool-warning"),panel=el("div",undefined,"lucid-tool-preview"),tabs=el("div",undefined,"lucid-tool-actions");let mode="edit";body.append(warning);
+  const warning=el("p","","workspace-tool-warning"),panel=el("div",undefined,"workspace-tool-preview"),tabs=el("div",undefined,"workspace-tool-actions");let mode="edit";body.append(warning);
   const changed=()=>area.value!==base,output=()=>changed()?pending(area.value):base;
   function persist(){
     try{
@@ -66,13 +66,13 @@ export async function editor(){
     if(mode==="diff"){
       panel.replaceChildren();const diff=diffLines(base,output());
       if(!diff.length)panel.append(el("p","Sin modificaciones."));
-      else for(const [sign,line] of diff)panel.append(el("div",sign+" "+line,sign==="+"?"lucid-add":sign==="-"?"lucid-remove":""));
+      else for(const [sign,line] of diff)panel.append(el("div",sign+" "+line,sign==="+"?"workspace-add":sign==="-"?"workspace-remove":""));
     }
     copyPR.disabled=!changed()||conflict;gitEdit.hidden=!changed()||conflict
   }
   for(const [name,label] of [["edit","Editar"],["preview","Vista previa básica"],["diff","Cambios"]])tabs.append(btn(label,()=>{mode=name;display()}));
   body.append(tabs,area,panel);
-  const actions=el("div",undefined,"lucid-tool-actions");
+  const actions=el("div",undefined,"workspace-tool-actions");
   async function copy(value){
     try{await navigator.clipboard.writeText(value);status.textContent="Copiado al portapapeles."}
     catch{status.textContent="Portapapeles no disponible. Descarga el archivo o copia manualmente el borrador.";mode="edit";display();area.focus();area.select()}
@@ -83,14 +83,14 @@ export async function editor(){
   actions.append(btn("Copiar borrador",()=>copy(area.value)));
   actions.append(btn("Descargar .md",()=>{const u=URL.createObjectURL(new Blob([output()],{type:"text/markdown;charset=utf-8"}));const a=link("",u);a.download=path.split("/").pop();a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}));
   actions.append(copyPR,gitEdit);
-  body.append(actions,el("p","Para un PR: copia la propuesta, abre GitHub, pega el texto y confirma la contribución. La propuesta restablece reviewed: false en el frontmatter existente.","lucid-tool-hint"));
+  body.append(actions,el("p","Para un PR: copia la propuesta, abre GitHub, pega el texto y confirma la contribución. La propuesta restablece reviewed: false en el frontmatter existente.","workspace-tool-hint"));
   const issueText=el("textarea");issueText.rows=3;issueText.placeholder="Describe el error o sugerencia (sin datos privados)";issueText.setAttribute("aria-label","Descripción del issue");
   body.append(el("h3","Reportar un error / sugerencia"),issueText);
   body.append(btn("Abrir issue público en GitHub ↗",()=>{
     const params=new URLSearchParams({title:"Corrección: "+path,body:"Nota: "+location.origin+noteURL(document.body.dataset.slug||"index")+"\nArchivo: content/"+path+"\n\n"+issueText.value.slice(0,1200)+"\n\nSi procede, adjunta el Markdown modificado o un diff."});
     window.open(repo+"/issues/new?"+params.toString(),"_blank","noopener,noreferrer");
   }));
-  body.append(el("p","Vista previa básica: títulos, listas, párrafos y código. Los wikilinks, tablas y bloques especiales se conservan como texto. No se ejecuta HTML ni código del visitante.","lucid-tool-hint"));
+  body.append(el("p","Vista previa básica: títulos, listas, párrafos y código. Los wikilinks, tablas y bloques especiales se conservan como texto. No se ejecuta HTML ni código del visitante.","workspace-tool-hint"));
   let timer;area.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(persist,250);display()});
   const saveOnExit=()=>{clearTimeout(timer);persist()};window.addEventListener("pagehide",saveOnExit);
   onClose(()=>{window.removeEventListener("pagehide",saveOnExit);saveOnExit()});

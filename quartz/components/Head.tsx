@@ -111,8 +111,8 @@ export default (() => {
 
         <link rel="icon" type="image/png" href={iconPath} />
         <link rel="preload" href={joinSegments(baseDir, "static/fonts/IBM-VGA-8x16.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
-        <script src={joinSegments(baseDir, "static/lucid-theme.js")} data-persist="" />
-        <script src={joinSegments(baseDir, "static/lucid-navigation.js")} defer data-persist="" />
+        <script src={joinSegments(baseDir, "static/workspace-theme.js")} data-persist="" />
+        <script src={joinSegments(baseDir, "static/workspace-navigation.js")} defer data-persist="" />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 

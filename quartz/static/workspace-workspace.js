@@ -8,16 +8,16 @@ export const btn=(label,fn)=>{const n=el("button",label);n.type="button";n.addEv
 export const link=(label,url)=>{const n=el("a",label);n.href=url;return n};
 let dialog,dispose=()=>{};
 function close(){dispose();dispose=()=>{};if(dialog){const d=dialog;dialog=null;d.close();d.remove()}}
-window.lucidWorkspace={close};
+window.workspaceTools={close};
 document.addEventListener("nav",close);
 document.addEventListener("render",close);
 export function frame(title){
-  close();dialog=el("dialog",undefined,"lucid-tool");const node=dialog;
-  const h=el("header",undefined,"lucid-tool-title"),heading=el("h2",title);
-  heading.id="lucid-tool-heading";node.setAttribute("aria-labelledby",heading.id);
-  h.append(heading,btn("Cerrar [Esc]",close));const body=el("section",undefined,"lucid-tool-body");
+  close();dialog=el("dialog",undefined,"workspace-tool");const node=dialog;
+  const h=el("header",undefined,"workspace-tool-title"),heading=el("h2",title);
+  heading.id="workspace-tool-heading";node.setAttribute("aria-labelledby",heading.id);
+  h.append(heading,btn("Cerrar [Esc]",close));const body=el("section",undefined,"workspace-tool-body");
   node.append(h,body);
-  const dock=document.querySelector(".lucid-bottom > .lucid-keys")?.cloneNode(true);
+  const dock=document.querySelector(".workspace-bottom > .workspace-keys")?.cloneNode(true);
   if(dock){dock.setAttribute("aria-label","Atajos de funciones de la ventana");node.append(dock);}
   document.body.append(node);
   node.addEventListener("cancel",e=>{e.preventDefault();close()});
@@ -32,21 +32,21 @@ function relations(){
     else for(const item of [...items].sort((a,b)=>a.title.localeCompare(b.title,"es"))){const li=el("li");li.append(link(item.title,noteURL(item.slug)));list.append(li)}
     body.append(list)
   }
-  body.append(el("p","Relaciones internas de Quartz. No incluye enlaces externos ni notas privadas.","lucid-tool-hint"))
+  body.append(el("p","Relaciones internas de Quartz. No incluye enlaces externos ni notas privadas.","workspace-tool-hint"))
 }
 function random(){close();const notes=data().random||[];if(notes.length)location.assign(noteURL(notes[Math.floor(Math.random()*notes.length)]));else frame("F7 / ALEATORIO").append(el("p","No hay otras notas públicas."))}
 const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Aero — interfaz luminosa"]];
 function themePicker(){
-  const body=frame("F8 / TEMAS"),status=el("p","","lucid-tool-hint");body.append(el("p","La preferencia se conserva en este navegador."));
+  const body=frame("F8 / TEMAS"),status=el("p","","workspace-tool-hint");body.append(el("p","La preferencia se conserva en este navegador."));
   for(const [id,title] of themes){
-    const label=el("label",undefined,"lucid-theme-option"),input=el("input");input.type="radio";input.name="workspace-theme";input.value=id;input.checked=(document.documentElement.dataset.workspaceTheme||"vga")===id;
+    const label=el("label",undefined,"workspace-theme-option"),input=el("input");input.type="radio";input.name="workspace-theme";input.value=id;input.checked=(document.documentElement.dataset.workspaceTheme||"vga")===id;
     input.addEventListener("change",()=>{document.documentElement.dataset.workspaceTheme=id;try{localStorage.setItem("workspace-theme",id)}catch{status.textContent="No se ha podido guardar la preferencia."}});
     label.append(input,document.createTextNode(title));body.append(label)
   }
   body.append(status)
 }
 export async function open(action){
-  if(action==="editor"){const module=await import("./lucid-editor.js");return module.editor()}
+  if(action==="editor"){const module=await import("./workspace-editor.js");return module.editor()}
   if(action==="links")return relations();
   if(action==="random")return random();
   if(action==="themes")return themePicker()
