@@ -51,7 +51,8 @@ button, input, select, textarea { font: inherit; }
 .page #quartz-body .sidebar { gap: 10px; padding: 0; height: auto; position: static; min-width: 0; }
 .page #quartz-body .page-header { margin: 0; padding: 12px; border: 1px solid var(--workspace-border); background: var(--workspace-panel); }
 .page #quartz-body .center { min-width: 0; }
-.page #quartz-body .center > article { background: var(--workspace-panel); border: 1px solid var(--workspace-border); padding: clamp(16px,2vw,24px); box-sizing: border-box; min-height: 220px; overflow-wrap: anywhere; }
+/* Folder/tag plugins can render a wrapper instead of a direct article. Style the page-body root in either case. */
+.page #quartz-body .center > :is(article, .popover-hint, .page-listing), .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style) { background: var(--workspace-panel); border: 1px solid var(--workspace-border); padding: clamp(16px,2vw,24px); box-sizing: border-box; min-height: 220px; overflow-wrap: anywhere; }
 @media (min-width:1201px) {
   .page > #quartz-body { grid-template-columns: minmax(190px, 240px) minmax(0, 1fr) minmax(230px, 290px); }
 }
@@ -286,7 +287,7 @@ html:root[data-workspace-theme="edit"] {
   .workspace-menu a[aria-current="page"], .workspace-menu a:hover, .workspace-menu button:hover,
   .workspace-keys a:hover, .workspace-keys button:hover, a.internal:hover,
   .workspace-tool button:hover, .workspace-tool-actions a:hover { background: var(--vga-1); color: var(--vga-15); }
-  .page #quartz-body .page-header, .page #quartz-body .center > article,
+  .page #quartz-body .page-header, .page #quartz-body .center > :is(article, .popover-hint, .page-listing), .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style),
   .explorer, .graph, .backlinks, .toc, .recent-notes, .workspace-review, .workspace-review-policy,
   .workspace-review-index, .page-footer, footer, .popover-inner { background: var(--vga-7); color: var(--vga-0); }
   .page-footer, footer { padding-inline: 8px; }
@@ -371,11 +372,11 @@ html:root[data-workspace-theme="aero"] {
   }
   .workspace-hero { background: linear-gradient(155deg,#ffffffed,#d4f1ff 45%,#a8e6e1); }
   .workspace-header,.workspace-bottom,.workspace-tool,.explorer,.graph,.backlinks,.toc,.recent-notes,
-  .page #quartz-body .page-header,.page #quartz-body .center > article {
+  .page #quartz-body .page-header,.page #quartz-body .center > :is(article, .popover-hint, .page-listing), .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style) {
     border: 1px solid #70a5cb; border-radius: 10px;
     box-shadow: inset 0 1px 0 #fff,0 3px 12px #146a9e25;
   }
-  .page #quartz-body .page-header,.page #quartz-body .center > article,.explorer,.graph,.backlinks,.toc,.recent-notes {
+  .page #quartz-body .page-header,.page #quartz-body .center > :is(article, .popover-hint, .page-listing), .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style),.explorer,.graph,.backlinks,.toc,.recent-notes {
     background: linear-gradient(155deg,#fffffffa,#f3fbfff2);
   }
   .workspace-path,.workspace-panel-title,.explorer h2,.graph h3,.backlinks h3,.toc h3,.recent-notes > h3,.workspace-tool-title,.workspace-review-index h3 {
