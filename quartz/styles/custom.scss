@@ -413,3 +413,122 @@ html:root[data-workspace-theme="aero"] {
   .workspace-graph-svg { height:360px; }
   .workspace-graph-customize { max-width:48vw; }
 }
+
+/* Pixel-art section icons (32×32 cells, 4×4 atlas, transparent PNG).
+   Decorative only: keep link labels, Markdown, focus order and the native graph unchanged. */
+/* ferrocarril */
+article li a.internal:is([data-slug="ferrocarril"], [href="ferrocarril"], [href$="/ferrocarril"], [data-slug="ferrocarril/"], [href="ferrocarril/"], [href$="/ferrocarril/"], [data-slug="ferrocarril/index"], [href="ferrocarril/index"], [href$="/ferrocarril/index"])::before,
+body:is([data-slug="ferrocarril"], [data-slug^="ferrocarril/"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 0% 0% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* laboratorio */
+article li a.internal:is([data-slug="laboratorio"], [href="laboratorio"], [href$="/laboratorio"])::before,
+body:is([data-slug="laboratorio"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 33.333333% 0% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* formacion */
+article li a.internal:is([data-slug="formacion"], [href="formacion"], [href$="/formacion"], [data-slug="formacion/"], [href="formacion/"], [href$="/formacion/"], [data-slug="formacion/index"], [href="formacion/index"], [href$="/formacion/index"])::before,
+body:is([data-slug="formacion"], [data-slug^="formacion/"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 66.666667% 0% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* productividad */
+article li a.internal:is([data-slug="productividad"], [href="productividad"], [href$="/productividad"], [data-slug="productividad/"], [href="productividad/"], [href$="/productividad/"], [data-slug="productividad/index"], [href="productividad/index"], [href$="/productividad/index"])::before,
+body:is([data-slug="productividad"], [data-slug^="productividad/"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 100% 0% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* proyectos */
+article li a.internal:is([data-slug="proyectos"], [href="proyectos"], [href$="/proyectos"])::before,
+body:is([data-slug="proyectos"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 0% 33.333333% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* roadmap */
+article li a.internal:is([data-slug="roadmap"], [href="roadmap"], [href$="/roadmap"])::before,
+body:is([data-slug="roadmap"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 33.333333% 33.333333% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* curriculum */
+article li a.internal:is([data-slug="curriculum"], [href="curriculum"], [href$="/curriculum"])::before,
+body:is([data-slug="curriculum"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 66.666667% 33.333333% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* revision-editorial */
+article li a.internal:is([data-slug="revision-editorial"], [href="revision-editorial"], [href$="/revision-editorial"])::before,
+body:is([data-slug="revision-editorial"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 100% 33.333333% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* hobbies */
+article li a.internal:is([data-slug="hobbies"], [href="hobbies"], [href$="/hobbies"])::before,
+body:is([data-slug="hobbies"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 0% 66.666667% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* tecnologia */
+article li a.internal:is([data-slug="tecnologia"], [href="tecnologia"], [href$="/tecnologia"])::before,
+body:is([data-slug="tecnologia"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 33.333333% 66.666667% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* fotografia */
+article li a.internal:is([data-slug="fotografia"], [href="fotografia"], [href$="/fotografia"], [data-slug="fotografia/"], [href="fotografia/"], [href$="/fotografia/"], [data-slug="fotografia/index"], [href="fotografia/index"], [href$="/fotografia/index"])::before,
+body:is([data-slug="fotografia"], [data-slug^="fotografia/"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 66.666667% 66.666667% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* idiomas/lengua-de-signos-espanola */
+article li a.internal:is([data-slug="idiomas/lengua-de-signos-espanola"], [href="idiomas/lengua-de-signos-espanola"], [href$="/idiomas/lengua-de-signos-espanola"])::before,
+body:is([data-slug="idiomas/lengua-de-signos-espanola"]) .article-title::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 100% 66.666667% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+.workspace-pending > strong::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 0% 100% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+.workspace-reviewed > strong::before {
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 32px); height: var(--workspace-icon-size, 32px);
+  vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
+  background: url("/static/workspace-icons.png") 100% 33.333333% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
+/* Keep Quartz's native fold control; replace only the decorative warning glyph. */
+.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="danger"]) > .callout-title > .callout-icon,
+body[data-slug="index"] .callout[data-callout="note"] > .callout-title > .callout-icon {
+  width: 32px; height: 32px; flex: 0 0 32px;
+  mask: none; -webkit-mask: none;
+  background: url("/static/workspace-icons.png") 0% 100% / 400% 400% no-repeat;
+  image-rendering: pixelated;
+}
