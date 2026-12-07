@@ -607,3 +607,29 @@ body[data-slug="index"] article li a.internal:is([data-slug="formacion/grado-ing
 body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) a.internal::before {
   margin: 0; display: block;
 }
+
+/* Hidden retro landscapes at the end of the document, above the fixed function bar.
+   Decorative only; no script, animation, or download for the other themes. */
+html:is(:not([data-workspace-theme]), [data-workspace-theme="vga"], [data-workspace-theme="edit"]) body::after {
+  content: "";
+  display: block;
+  width: min(calc(100% - 24px), 900px);
+  aspect-ratio: 3 / 1;
+  margin: 20px auto 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+html[data-workspace-theme="edit"] body::after {
+  background-image: url("/static/easter-eggs/edit-beach.webp");
+}
+html:is(:not([data-workspace-theme]), [data-workspace-theme="vga"]) body::after {
+  background-image: url("/static/easter-eggs/vga-stars.webp");
+}
+@media print {
+  html:is(:not([data-workspace-theme]), [data-workspace-theme="vga"], [data-workspace-theme="edit"]) body::after {
+    display: none;
+  }
+}
