@@ -1,5 +1,5 @@
 import {data,encodePath,noteURL,el,btn,link,frame,onClose} from "./workspace-workspace.js";
-const repo="https://github.com/guillefdezq/guillefdezq.github.io";
+const repo="https://github.com/vorator-scientiae/vorator-scientiae.github.io";
 export function safePath(p){return typeof p==="string"&&/\.md$/i.test(p)&&!p.includes("\\")&&p.split("/").every(x=>x&&x!=="."&&x!=="..")}
 export function pending(text){
   const m=text.match(/^---\r?\n([\s\S]*?)\r?\n---(?=\r?\n|$)/);if(!m)return text;
@@ -43,7 +43,7 @@ export async function editor(){
   const controller=new AbortController();onClose(()=>controller.abort());
   let base;
   try{
-    const r=await fetch("https://raw.githubusercontent.com/guillefdezq/guillefdezq.github.io/v5/content/"+encodePath(path),{cache:"no-store",credentials:"omit",signal:controller.signal});
+    const r=await fetch("https://raw.githubusercontent.com/vorator-scientiae/vorator-scientiae.github.io/v5/content/"+encodePath(path),{cache:"no-store",credentials:"omit",signal:controller.signal});
     if(!r.ok)throw Error("HTTP "+r.status);
     base=await r.text();
   }catch(e){if(body.isConnected)status.textContent="No se pudo cargar el archivo: "+e.message+". Vuelve a abrir el editor.";return}

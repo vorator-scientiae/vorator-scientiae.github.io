@@ -1,7 +1,7 @@
 ---
 graphParent: "proyectos"
 reviewed: false
-title: Hoja de ruta de guillefdezq.github.io
+title: Hoja de ruta de Vorator Scientiae
 description: Visión, líneas futuras y experimentos previstos para el portfolio y jardín digital.
 tags:
   - jardin-digital
@@ -9,14 +9,14 @@ tags:
   - proyectos
 ---
 
-# guillefdezq.github.io — Next steps
+# Vorator Scientiae — Next steps
 
 > [!note] Proyecto vivo
 > Esta hoja de ruta recoge ideas y líneas de exploración, no funcionalidades ya terminadas ni compromisos con fechas de entrega.
 
 ## Visión
 
-Quiero que guillefdezq.github.io evolucione desde un portfolio y jardín digital hacia un espacio personal interactivo inspirado en los sistemas operativos, donde convivan mis conocimientos técnicos, proyectos, experimentos, música y aficiones. La interfaz debe invitar a explorar y descubrir conexiones, sin renunciar a la velocidad, la accesibilidad ni la independencia del contenido Markdown.
+Quiero que Vorator Scientiae evolucione desde un portfolio y jardín digital hacia un espacio personal interactivo inspirado en los sistemas operativos, donde convivan mis conocimientos técnicos, proyectos, experimentos, música y aficiones. La interfaz debe invitar a explorar y descubrir conexiones, sin renunciar a la velocidad, la accesibilidad ni la independencia del contenido Markdown.
 
 ## Líneas que quiero explorar
 
@@ -26,7 +26,7 @@ Quiero que guillefdezq.github.io evolucione desde un portfolio y jardín digital
 - **Chicago / Windows 95 y 98:** ventanas biseladas, escritorio clásico, menús y barras de tareas.
 - **Frutiger Aero / Windows Vista y 7:** cristal, transparencias, degradados y naturaleza vectorial.
 - Selector de temas persistente, sin recargar la página y sin alterar las notas.
-- Logotipos, iconos y fondos realizados mediante SVG y CSS, respetando la identidad de guillefdezq.github.io.
+- Logotipos, iconos y fondos realizados mediante SVG y CSS, respetando la identidad de Vorator Scientiae.
 
 ### Música y cultura
 
@@ -63,7 +63,7 @@ Si algún experimento necesita un backend, se evaluará aparte; no quiero que el
 
 - [ ] Implementar bloques de código ejecutable y componentes web nativos dentro de las notas Markdown.
 
-Quiero que las notas técnicas no sean únicamente documentación estática. Cuando explique cómo implementar un algoritmo, una herramienta, una interfaz o un procedimiento, me gustaría integrar su implementación real en la propia página: controles, formularios, botones, gráficos y resultados que respondan a la interacción del visitante. No se trata de mostrar una captura ni de simular la ejecución mediante la terminal de guillefdezq.github.io.
+Quiero que las notas técnicas no sean únicamente documentación estática. Cuando explique cómo implementar un algoritmo, una herramienta, una interfaz o un procedimiento, me gustaría integrar su implementación real en la propia página: controles, formularios, botones, gráficos y resultados que respondan a la interacción del visitante. No se trata de mostrar una captura ni de simular la ejecución mediante la terminal de Vorator Scientiae.
 
 #### Ejemplos previstos
 

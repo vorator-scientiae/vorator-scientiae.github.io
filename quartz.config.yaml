@@ -1,8 +1,8 @@
 extends: default
 configuration:
-  pageTitle: "Guille, el ingeniero"
-  pageTitleSuffix: " | guillefdezq.github.io"
-  baseUrl: guillefdezq.github.io
+  pageTitle: "Vorator Scientiae"
+  pageTitleSuffix: " | vorator-scientiae.github.io"
+  baseUrl: vorator-scientiae.github.io
   locale: es-ES
   analytics: null
   prefetch: hover
@@ -75,7 +75,7 @@ plugins:
   - source: "@quartz-community/footer"
     options:
       links:
-        GitHub: https://github.com/guillefdezq
+        GitHub: https://github.com/vorator-scientiae/vorator-scientiae.github.io
         Discord Community: null
 
 layout:

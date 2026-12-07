@@ -48,7 +48,7 @@ function Icon({name}: {name: string}) {
 export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: string}) {
   const root = basePath.replace(/\/$/, "")
   return <header class="workspace-header">
-    <div class="workspace-top"><span>◆ guillefdezq.github.io / WORKSPACE</span><span>v0.3.1</span></div>
+    <div class="workspace-top"><span>◆ vorator-scientiae.github.io / WORKSPACE</span><span>v0.3.1</span></div>
     <nav class="workspace-menu" aria-label="Navegación principal">
       {sections.map(([key, href, label, icon]) => <a key={key} href={root + href} data-workspace-page={key} aria-current={slug === key ? "page" : undefined}><Icon name={icon}/>{label}</a>)}
       <button type="button" data-workspace-action="graph" aria-expanded="false"><Icon name="graph"/>Grafo global</button>
@@ -57,8 +57,7 @@ export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: strin
     <div class="workspace-hero">
       <div class="workspace-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guille" width={160} height={160} decoding="async" /></div>
       <div><div class="workspace-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>
-      <a class="workspace-brand" href={root + "/"}>guillefdezq.github.io</a>
-      <div class="workspace-kicker">(ya se me ocurrirá algo)</div>
+      <a class="workspace-brand" href={root + "/"}>Vorator Scientiae</a>
       <div class="workspace-name">Guille, el ingeniero</div>
       <div class="workspace-kicker" lang="la">Vorator scientiae · Semper discens · Numquam satis scio</div>
       <div class="workspace-kicker" lang="es">Devorador de conocimiento. Siempre aprendiendo. Nunca sé lo suficiente.</div></div>
