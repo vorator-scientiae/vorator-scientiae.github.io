@@ -1,7 +1,6 @@
 ---
 graphColor: "#a0adc0"
 graphIcon: "home"
-reviewed: false
 title: Inicio
 description: Portfolio profesional y jardín digital.
 ---
@@ -22,5 +21,5 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[idiomas/lengua-de-signos-espanola|Lengua de signos española (LSE)]]
 - [[revision-editorial|Revisión editorial y transparencia]]
 
-> [!note] Sitio en construcción
-> Sitio en construcción. Las secciones se ampliarán progresivamente.
+> [!note] Sitio en constante desarrollo (como su dueño).
+> Las secciones y contenidos se ampliarán progresivamente.
