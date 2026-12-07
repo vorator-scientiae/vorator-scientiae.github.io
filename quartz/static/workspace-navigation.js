@@ -54,7 +54,18 @@
     if(action==="search"){toggleSearch();return;}
     if(action==="native-graph"){toggleGraph();return;}
     if(action==="reload"){location.reload();return;}
-    if(!["editor","links","random","themes","graph"].includes(action))return;
+    if(action==="editor"){
+      let path;
+      try{path=JSON.parse(document.body.dataset.workspace||"{}").path}catch{}
+      if(typeof path!=="string"||!/\.md$/i.test(path)||path.includes("\\")||!path.split("/").every(x=>x&&x!=="."&&x!=="..")){
+        alert("Esta página no corresponde a una nota Markdown pública editable.");
+        return;
+      }
+      const url="https://github.com/vorator-scientiae/vorator-scientiae.github.io/edit/v5/content/"+path.split("/").map(encodeURIComponent).join("/");
+      window.open(url,"_blank","noopener,noreferrer");
+      return;
+    }
+    if(!["links","random","themes","graph"].includes(action))return;
     if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
     if(document.querySelector(".global-graph-outer.active")) toggle();
     const url = new URL("workspace-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
