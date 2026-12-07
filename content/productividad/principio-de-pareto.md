@@ -1,5 +1,5 @@
 ---
-reviewed: false
+reviewed: true
 aliases:
   - Regla del 80/20
   - Pareto
