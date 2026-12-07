@@ -4,8 +4,10 @@ graphParent: "index"
 graphIcon: "check"
 title: Revisión editorial y transparencia
 description: Política de uso de IA y estado de revisión humana de los contenidos de Vorator Scientiae.
-reviewed: false
+reviewed: true
 ---
+
+TL;DR: esto es una wiki con mis conocimientos recopilados a lo largo de mucho tiempo. Para acelerar el proceso de recuperación de dichos contenidos, se han utilizado recursos de inteligencia artificial de manera controlada.
 
 ## Política editorial
 
