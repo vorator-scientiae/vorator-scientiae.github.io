@@ -2,13 +2,13 @@
 graphParent: "identidad"
 reviewed: false
 title: Currículum
-description: Formación, competencias técnicas y proyectos académicos de Guillermo Fernández Quesada, ingeniero informático.
+description: Formación, competencias técnicas y proyectos académicos de Guille, el ingeniero.
 tags:
   - portfolio
   - ingenieria-informatica
 ---
 
-# Guillermo Fernández Quesada
+# Guille, el ingeniero
 
 **Ingeniero informático · Graduado por la UNED (2026)**
 

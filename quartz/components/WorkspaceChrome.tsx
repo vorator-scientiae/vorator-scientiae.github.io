@@ -55,11 +55,11 @@ export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: strin
       <button type="button" data-workspace-action="editor">Editar nota</button>
     </nav>
     <div class="workspace-hero">
-      <div class="workspace-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guillermo" width={160} height={160} decoding="async" /></div>
+      <div class="workspace-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guille" width={160} height={160} decoding="async" /></div>
       <div><div class="workspace-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>
       <a class="workspace-brand" href={root + "/"}>guillefdezq.github.io</a>
       <div class="workspace-kicker">(ya se me ocurrirá algo)</div>
-      <div class="workspace-name">Guillermo Fernández Quesada</div>
+      <div class="workspace-name">Guille, el ingeniero</div>
       <div class="workspace-kicker" lang="la">Vorator scientiae · Semper discens · Numquam satis scio</div>
       <div class="workspace-kicker" lang="es">Devorador de conocimiento. Siempre aprendiendo. Nunca sé lo suficiente.</div></div>
     </div>

@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: "Guillermo Fernández Quesada"
+  pageTitle: "Guille, el ingeniero"
   pageTitleSuffix: " | guillefdezq.github.io"
   baseUrl: guillefdezq.github.io
   locale: es-ES

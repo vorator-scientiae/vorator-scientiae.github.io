@@ -463,7 +463,7 @@ export function renderPage(
       <body data-slug={slug} data-basepath={basePath} data-workspace={JSON.stringify(workspaceData(componentData, slug))}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
-          <WorkspaceHeader slug={slug} basePath={basePath} />
+          {slug === "index" && <WorkspaceHeader slug={slug} basePath={basePath} />}
           <WorkspaceReviewBanner file={componentData.fileData} basePath={basePath} />
           <Body {...componentData}>
             {[
