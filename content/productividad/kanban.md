@@ -1,5 +1,5 @@
 ---
-reviewed: false
+reviewed: true
 aliases:
   - kanban
 title: Kanban
@@ -9,7 +9,7 @@ tags: [productividad, ingenieria-del-software, gestion-de-proyectos, agile]
 
 ## Concepto
 
-Kanban es un enfoque de gestión del flujo de trabajo basado en visualizar las actividades, controlar el trabajo en curso (WIP) y mejorar continuamente la entrega de valor. Un tablero por sí solo no constituye un sistema Kanban completo. Su origen se relaciona con los sistemas de producción de Toyota; su aplicación al trabajo del conocimiento adapta esos principios.
+Kanban es un enfoque de gestión del flujo de trabajo basado en visualizar las actividades, controlar el trabajo en curso (WIP) y mejorar continuamente la entrega de valor. Un tablero por sí solo no constituye un sistema Kanban completo. Su origen se relaciona con los sistemas de producción de Toyota; su aplicación al trabajo del conocimiento adapta esos principios. Este método de organización lo utilicé en mi TFG y me ayudó a ver de manera visual en qué fase se encontraba cada característica a implementar.
 
 ## Tablero de ejemplo
 
@@ -33,7 +33,7 @@ La interpretación requiere considerar la variabilidad, el tamaño de las tareas
 
 ## Gestión de Proyectos Informáticos — UNED
 
-Esta nota corresponde principalmente a la asignatura [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]] (71014052), cuarto curso, segundo semestre, del [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]]. Según mi experiencia académica, Kanban se estudia en este contexto. Se relaciona temáticamente con desarrollo ágil, gestión y mejora del proceso; la guía pública no enumera Kanban expresamente como epígrafe.
+Esta nota corresponde principalmente a la asignatura [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]] (71014052), cuarto curso, segundo semestre, del [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]]. Según mi experiencia académica, Kanban se estudia en este contexto. Se relaciona temáticamente con desarrollo ágil, gestión y mejora del proceso.
 
 Bibliografía docente 2026/2027:
 
