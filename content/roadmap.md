@@ -34,26 +34,9 @@ Crear una sección dedicada a la música: descubrimientos, álbumes, géneros, a
 
 Me gustaría explorar un reproductor inspirado en Winamp o en las interfaces multimedia clásicas, con controles de reproducción y volumen, sin reproducción automática. Utilizaría audio propio o autorizado y enlaces a plataformas externas para música de terceros, evitando redistribuir contenido protegido sin permiso.
 
-### Terminal y herramientas Linux
-
-La terminal simulada se ha retirado de la interfaz. Como línea futura, quiero explorar una terminal funcional opcional que permita explorar el sitio, ejecutar scripts de Bash o herramientas de Linux en un entorno adecuado y consultar información actualizada.
-
-Comandos propuestos:
-
-| Comando | Función prevista |
-| --- | --- |
-| `help`, `ls`, `cd`, `pwd`, `cat` | Navegar y consultar notas |
-| `grep docker`, `find linux` | Buscar contenido dentro del jardín digital |
-| `search <consulta>` | Buscar información en fuentes externas compatibles |
-| `github <repositorio>` | Consultar datos públicos de repositorios |
-| `man <comando>` | Consultar referencias y ejemplos de Linux |
-| `run <script>` | Ejecutar ejemplos autorizados en un entorno aislado, si es viable |
-
 #### Arquitectura y límites
 
 GitHub Pages sirve archivos estáticos: no puede ejecutar Bash en el servidor al recibir una petición. La primera vía será JavaScript en el navegador, con comandos de navegación, búsqueda local y consultas a APIs públicas que admitan CORS. Las respuestas externas dependerán de disponibilidad, límites de uso y actualización de las fuentes.
-
-Como línea experimental, me gustaría investigar la ejecución de herramientas compiladas a WebAssembly o de un sistema Linux emulado en el navegador, cargado únicamente bajo demanda y aislado del sitio. No equivale a disponer de una shell del servidor y puede resultar demasiado pesado en móviles modestos.
 
 GitHub Actions podrá ejecutar scripts reales de Bash en tareas programadas o al publicar cambios, generando archivos JSON y otros datos que la web pueda leer. Estas tareas no constituyen una API interactiva en tiempo real.
 
@@ -65,9 +48,8 @@ Si algún experimento necesita un backend, se evaluará aparte; no quiero que el
 
 Quiero que las notas técnicas no sean únicamente documentación estática. Cuando explique cómo implementar un algoritmo, una herramienta, una interfaz o un procedimiento, me gustaría integrar su implementación real en la propia página: controles, formularios, botones, gráficos y resultados que respondan a la interacción del visitante. No se trata de mostrar una captura ni de simular la ejecución mediante la terminal de Vorator Scientiae.
 
-#### Ejemplos previstos
+#### Posibles ejemplos (nah, en realidad es para cosas más sencillas, y ya veremos)
 
-- Una nota sobre redes que incluya una calculadora de subredes IPv4 funcional.
 - Una explicación de algoritmos que permita modificar los datos de entrada y visualizar los pasos y el resultado del algoritmo real.
 - Un tutorial de JavaScript o CSS que incluya la demostración funcional de la interfaz descrita.
 - Una nota sobre APIs que permita introducir una consulta, solicitar datos a una fuente pública compatible y mostrar los resultados reales con su procedencia y fecha de consulta.
