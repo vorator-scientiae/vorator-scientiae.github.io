@@ -7,6 +7,9 @@ description: Asignaturas y bibliografía docente de la materia de ingeniería de
 tags: [uned, ingenieria-del-software, formacion]
 ---
 
+> [!note] Página/Nodo a eliminar
+> Está página se generó por accidente por datos de entrada incorrectos.
+
 ## Asignaturas relacionadas
 
 | Asignatura | Curso / semestre | ECTS |
