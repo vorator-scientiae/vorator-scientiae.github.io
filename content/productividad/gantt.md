@@ -8,7 +8,7 @@ tags: [productividad, ingenieria-del-software, gestion-de-proyectos, planificaci
 
 ## Concepto
 
-El diagrama de Gantt representa actividades de un proyecto mediante barras horizontales sobre una escala temporal. Permite comunicar fechas de inicio y fin, duración, solapamientos, hitos y, cuando se incorporan, dependencias y progreso.
+El diagrama de Gantt representa actividades de un proyecto mediante barras horizontales sobre una escala temporal. Permite comunicar fechas de inicio y fin, duración, solapamientos, hitos y, cuando se incorporan, dependencias y progreso. Cabe destacar que esta metodología de planificación existe dentro de las herramientas de Github Proyectos, la cual utilicé durante el desarrollo de mi TFG.
 
 ## Ejemplo: planificación de un proyecto de software
 
