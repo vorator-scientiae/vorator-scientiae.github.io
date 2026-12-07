@@ -202,6 +202,9 @@ html:root[data-workspace-theme="amber"] {
   --workspace-warning:#ffe2aa; --workspace-success:#ffbf55; --workspace-error:#ffe2aa;
 }
 html:root[data-workspace-theme="chicago"] {
+  /* Classic desktop background, independent of the grey window palette. */
+  background: #00AAAA;
+  body { background: #00AAAA; }
   color-scheme:light; --light:#c0c0c0; --lightgray:#808080; --gray:#404040; --darkgray:#000000; --dark:#000000;
   --secondary:#000080; --tertiary:#800080; --highlight:#dfdfdf; --textHighlight:#dfdfdf;
   --workspace-panel:#ffffff; --workspace-border:#808080; --workspace-bar:#000080; --workspace-chrome:#c0c0c0;
