@@ -76,6 +76,7 @@ plugins:
     options:
       links:
         GitHub: https://github.com/vorator-scientiae/vorator-scientiae.github.io
+        Licencias: https://vorator-scientiae.github.io/licencias
         Discord Community: null
 
 layout:

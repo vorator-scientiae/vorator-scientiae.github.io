@@ -41,7 +41,7 @@ export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: strin
 }
 export function WorkspaceFooter({basePath}: {basePath: string}) {
   const root = basePath.replace(/\/$/, "")
-  return <section class="workspace-bottom" aria-label="Atajos y estado del sistema">
+  return <div class="workspace-bottom">
     <nav class="workspace-keys" aria-label="Atajos de funciones">
       <a href={root + "/"} data-workspace-key="F1">F1 Inicio</a>
       <button type="button" data-workspace-action="search" data-workspace-key="F2" aria-keyshortcuts="F2">F2 Buscar</button>
@@ -52,7 +52,5 @@ export function WorkspaceFooter({basePath}: {basePath: string}) {
       <button type="button" data-workspace-action="random" data-workspace-key="F7" aria-keyshortcuts="F7">F7 Aleatorio</button>
       <button type="button" data-workspace-action="themes" data-workspace-key="F8" aria-keyshortcuts="F8">F8 Temas</button>
     </nav>
-    <div class="workspace-status"><span>● SYSTEM ONLINE</span><span>UTF-8 | STATIC | VGA</span></div>
-    <div class="workspace-credit">IBM VGA 8×16 — <a href="https://int10h.org/oldschool-pc-fonts/">VileR / The Ultimate Oldschool PC Font Pack</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Sin modificaciones</div>
-  </section>
+  </div>
 }

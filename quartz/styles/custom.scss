@@ -286,7 +286,7 @@ html:root[data-workspace-theme="edit"] {
   .recent-notes > h3, .workspace-review-index h3 { background: var(--workspace-panel); color: var(--vga-0); border-bottom: 1px solid var(--vga-0); }
   .workspace-menu a[aria-current="page"], .workspace-menu a:hover, .workspace-menu button:hover,
   .workspace-keys a:hover, .workspace-keys button:hover, a.internal:hover,
-  .workspace-tool button:hover, .workspace-tool-actions a:hover { background: var(--vga-1); color: var(--vga-15); }
+  .workspace-tool button:hover, .workspace-tool-actions a:hover { background: var(--vga-0); color: var(--vga-7); }
   .page #quartz-body .page-header, .page #quartz-body .center > :is(article, .popover-hint, .page-listing), .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style),
   .explorer, .graph, .backlinks, .toc, .recent-notes, .workspace-review, .workspace-review-policy,
   .workspace-review-index, .page-footer, footer, .popover-inner { background: var(--workspace-panel); color: var(--vga-0); }
@@ -344,7 +344,7 @@ body { padding-bottom: var(--workspace-keys-height); }
 html:root[data-workspace-theme="edit"] {
   .workspace-keys { background: var(--workspace-panel); border-color: var(--vga-0); }
   .workspace-keys a, .workspace-keys button { color: var(--vga-0); background: var(--workspace-panel); border: 1px solid var(--vga-0); }
-  .workspace-keys a:hover, .workspace-keys button:hover { color: var(--vga-15); background: var(--vga-1); }
+  .workspace-keys a:hover, .workspace-keys button:hover { color: var(--vga-7); background: var(--vga-0); }
 }
 
 /* WIN95FA: Alina Sava, SIL Open Font License, distributed by Fontsource.
@@ -632,4 +632,21 @@ html:is(:not([data-workspace-theme]), [data-workspace-theme="vga"]) body::after 
   html:is(:not([data-workspace-theme]), [data-workspace-theme="vga"], [data-workspace-theme="edit"]) body::after {
     display: none;
   }
+}
+
+/* The dock stays fixed; its wrapper no longer paints an empty status panel. */
+.workspace-bottom { display: contents; }
+
+/* EDIT.EXE: inverse-video controls, as in the original DOS menu. */
+html:root[data-workspace-theme="edit"] {
+  .workspace-menu :is(a, button):is(:hover, :focus-visible, :active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"]),
+  .workspace-keys :is(a, button):is(:hover, :focus-visible, :active, [aria-current="page"], [aria-pressed="true"], [aria-expanded="true"]),
+  .workspace-tool button:not(:disabled):is(:hover, :focus-visible, :active, [aria-pressed="true"], [aria-expanded="true"]),
+  .workspace-tool-actions a:is(:hover, :focus-visible, :active),
+  .workspace-native-graph-close:is(:hover, :focus-visible, :active) {
+    background: var(--vga-0); color: var(--vga-7);
+  }
+  .workspace-tool button:disabled { background: var(--workspace-panel); color: var(--vga-8); }
+  .workspace-theme-option:has(input:checked) { background: var(--vga-0); color: var(--vga-7); }
+  .workspace-theme-option:has(input:checked) :is(span, strong, small) { color: inherit; }
 }
