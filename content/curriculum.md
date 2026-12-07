@@ -10,7 +10,7 @@ tags:
 
 # Guille, el ingeniero
 
-**Ingeniero informático · Graduado por la UNED (2026)**
+**Ingeniero informático · Graduado por la [UNED](https://www.uned.es/) (2026)**
 
 ## Perfil profesional
 
@@ -32,12 +32,12 @@ Trabajo con un enfoque analítico, metódico y orientado a la calidad, combinand
 
 | Área | Conocimientos y herramientas |
 | --- | --- |
-| Programación | Python, Java, C++, SQL, Bash, JavaScript y ensamblador |
-| Desarrollo web | Django, Django REST Framework, APIs REST, JWT, React, Vite y Axios |
-| Datos e IA | PostgreSQL, MySQL, MinIO/S3, scikit-learn, sistemas de recomendación y Hadoop |
-| Sistemas y herramientas | Linux, Git, GitHub, Docker y Docker Compose |
-| Testing y calidad | Pruebas Django/DRF, Vitest, Testing Library, Pytest (conocimiento general), casos de prueba, simulación de usuarios y pruebas básicas de carga |
-| Redes y seguridad | Nmap, Wireshark, análisis de tráfico, vulnerabilidades en entornos controlados y fundamentos de redes y criptografía |
+| Programación | [Python](https://es.wikipedia.org/wiki/Python), [Java](https://es.wikipedia.org/wiki/Java_(lenguaje_de_programaci%C3%B3n)), [C++](https://es.wikipedia.org/wiki/C%2B%2B), [SQL](https://es.wikipedia.org/wiki/SQL), [Bash](https://www.gnu.org/software/bash/), [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript) y ensamblador |
+| Desarrollo web | [Django](https://www.djangoproject.com/), [Django REST Framework](https://www.django-rest-framework.org/), [APIs REST](https://es.wikipedia.org/wiki/Transferencia_de_Estado_Representacional), [JWT](https://jwt.io/), [React](https://es.react.dev/), [Vite](https://vite.dev/) y [Axios](https://axios-http.com/) |
+| Datos e IA | [PostgreSQL](https://www.postgresql.org/), [MySQL](https://www.mysql.com/), [MinIO/S3](https://min.io/), [scikit-learn](https://scikit-learn.org/), sistemas de recomendación y [Hadoop](https://hadoop.apache.org/) |
+| Sistemas y herramientas | [Linux](https://es.wikipedia.org/wiki/GNU/Linux), [Git](https://git-scm.com/), [GitHub](https://github.com/), [Docker](https://www.docker.com/) y [Docker Compose](https://docs.docker.com/compose/) |
+| Testing y calidad | Pruebas Django/DRF, [Vitest](https://vitest.dev/), [Testing Library](https://testing-library.com/), [Pytest](https://docs.pytest.org/) (conocimiento general), casos de prueba, simulación de usuarios y pruebas básicas de carga |
+| Redes y seguridad | [Nmap](https://nmap.org/), [Wireshark](https://www.wireshark.org/), análisis de tráfico, vulnerabilidades en entornos controlados y fundamentos de redes y criptografía |
 | Fundamentos de ingeniería | Algoritmos y estructuras de datos, concurrencia, sistemas operativos, compiladores y arquitectura de computadores |
 
 ## Proyectos y experiencia práctica
@@ -46,7 +46,7 @@ Trabajo con un enfoque analítico, metódico y orientado a la calidad, combinand
 
 **UNED · 2026 · Trabajo de Fin de Grado individual · 9/10**
 
-Diseño y desarrollo integral de una plataforma para gestionar cursos, usuarios, matrículas, actividades, evaluaciones, estadísticas y recomendaciones personalizadas.
+Diseño y desarrollo integral de una [plataforma](https://github.com/guillefdezq/PFG-UNED-2026-LSI-DACOR) para gestionar cursos, usuarios, matrículas, actividades, evaluaciones, estadísticas y recomendaciones personalizadas.
 
 - Backend con Python, Django y Django REST Framework, APIs REST y autenticación JWT; frontend con React, Vite y Axios.
 - Persistencia con PostgreSQL y almacenamiento de objetos compatible con S3 mediante MinIO.
@@ -115,3 +115,36 @@ Pensamiento analítico, resolución de problemas, aprendizaje autónomo, adaptab
 - [[proyectos|Proyectos]]
 - [[laboratorio|Laboratorio]]
 - [[index|Inicio]]
+
+## Referencias
+
+- [UNED](https://www.uned.es/)
+- [Python](https://es.wikipedia.org/wiki/Python)
+- [Java](https://es.wikipedia.org/wiki/Java_(lenguaje_de_programaci%C3%B3n))
+- [C++](https://es.wikipedia.org/wiki/C%2B%2B)
+- [SQL](https://es.wikipedia.org/wiki/SQL)
+- [Bash](https://www.gnu.org/software/bash/)
+- [JavaScript](https://developer.mozilla.org/es/docs/Web/JavaScript)
+- [Django](https://www.djangoproject.com/)
+- [Django REST Framework](https://www.django-rest-framework.org/)
+- [APIs REST](https://es.wikipedia.org/wiki/Transferencia_de_Estado_Representacional)
+- [JWT](https://jwt.io/)
+- [React](https://es.react.dev/)
+- [Vite](https://vite.dev/)
+- [Axios](https://axios-http.com/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [MySQL](https://www.mysql.com/)
+- [MinIO/S3](https://min.io/)
+- [scikit-learn](https://scikit-learn.org/)
+- [Hadoop](https://hadoop.apache.org/)
+- [Linux](https://es.wikipedia.org/wiki/GNU/Linux)
+- [Git](https://git-scm.com/)
+- [GitHub](https://github.com/)
+- [Docker](https://www.docker.com/)
+- [Docker Compose](https://docs.docker.com/compose/)
+- [Vitest](https://vitest.dev/)
+- [Testing Library](https://testing-library.com/)
+- [Pytest](https://docs.pytest.org/)
+- [Consultar código fuente del TFG](https://github.com/guillefdezq/PFG-UNED-2026-LSI-DACOR)
+- [Nmap](https://nmap.org/)
+- [Wireshark](https://www.wireshark.org/)

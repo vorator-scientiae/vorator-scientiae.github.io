@@ -7,7 +7,7 @@ tags: [ferrocarril, metro-madrid, material-rodante, transporte]
 
 ## Introducción
 
-La red pesada de Metro de Madrid utiliza familias de material rodante de gálibo estrecho y ancho. El gálibo describe la envolvente física compatible con la infraestructura: no es lo mismo que el ancho de vía. Las composiciones, tensiones de alimentación y equipos de señalización dependen de la subserie y de la infraestructura.
+La red pesada de [Metro de Madrid](https://www.metromadrid.es/) utiliza familias de material rodante de gálibo estrecho y ancho. El gálibo describe la envolvente física compatible con la infraestructura: no es lo mismo que el ancho de vía. Las composiciones, tensiones de alimentación y equipos de señalización dependen de la subserie y de la infraestructura.
 
 La denominación informal 2K, 3K, etc. identifica la familia numérica, no necesariamente todos sus coches o configuraciones. Las líneas mencionadas abajo son ejemplos de utilización histórica o habitual, no un inventario operativo diario. Fecha de referencia: 6 de diciembre de 2026.
 
@@ -40,7 +40,7 @@ Trenes de AnsaldoBreda de gálibo ancho, con composiciones de seis coches utiliz
 
 ### Serie 8000 (8K)
 
-Familia de gálibo ancho desarrollada por CAF y, en los primeros lotes, Alstom. Está asociada a MetroSur (línea 12), la línea 8 y otros servicios de gálibo ancho. Los trenes de MetroSur se documentan con alimentación a 1.500 V en corriente continua. La denominación 8400 identifica una evolución posterior de la familia; las composiciones varían por lote y servicio.
+Familia de gálibo ancho desarrollada por CAF y, en los primeros lotes, Alstom. Está asociada a [MetroSur (línea 12)](https://www.comunidad.madrid/transporte/linea-12-metrosur-metro-madrid), la línea 8 y otros servicios de gálibo ancho. Los trenes de MetroSur se documentan con alimentación a 1.500 V en corriente continua. La denominación 8400 identifica una evolución posterior de la familia; las composiciones varían por lote y servicio.
 
 ### Serie 9000 (9K)
 
@@ -57,7 +57,7 @@ Evolución de la familia de AnsaldoBreda de gálibo ancho, introducida a partir 
 | Serie 10000 (10K) | Nueva generación CAF para automatizar la línea 6; pruebas en 2026 y servicio previsto en 2027 |
 | Alstom Citadis 302 | Metro Ligero; tranvía de piso bajo, distinto de la red pesada |
 
-El primer tren automático de los 48 destinados a la línea 6 fue presentado el 13 de julio de 2026. En noviembre de 2026 se completó la primera fase de pruebas nocturnas con cinco unidades. La previsión oficial de entrada en servicio es 2027; no equivale a afirmar que ya transporta pasajeros. La renovación también contempla material para la línea 1.
+El [primer tren automático](https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/13072026-diaz-ayuso-presenta-el-primero-de-los-48-nuevos-trenes-autonomos-que-circularan-por-la-l6-en-2027-metro-crece-al-compas-de-esta-region-trepidante/) de los 48 destinados a la línea 6 fue presentado el 13 de julio de 2026. En noviembre de 2026 se completó la [primera fase de pruebas nocturnas](https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/11112026-la-comunidad-de-madrid-completa-la-primera-fase-de-las-pruebas-nocturnas-con-trenes-automaticos-en-la-linea-6-de-metro/?lang=es) con cinco unidades. La previsión oficial de entrada en servicio es 2027; no equivale a afirmar que ya transporta pasajeros. La renovación también contempla material para la línea 1.
 
 ## Perspectiva de ingeniería
 
@@ -67,6 +67,8 @@ El primer tren automático de los 48 destinados a la línea 6 fue presentado el 
 - Mantenimiento, accesibilidad, capacidad y eficiencia energética.
 
 La familia del tren no determina por sí sola el sistema de protección ni su grado de automatización. Véase [[ferrocarril/senalizacion-ferroviaria|ASFA, PATO y sistemas ferroviarios]].
+
+[[ferrocarril/index|Ferrocarril y Metro]]
 
 ## Referencias
 
@@ -79,4 +81,4 @@ La familia del tren no determina por sí sola el sistema de protección ni su gr
 - [Trenvista — Pruebas de la serie 10000](https://www.trenvista.net/noticias/comienzan-pruebas-serie-10000-metro-de-madrid/)
 - [CRTM — Presentación de los nuevos trenes automáticos (13/07/2026)](https://www.crtm.es/comunicacion/sala-de-prensa/noticias/noticias/13072026-diaz-ayuso-presenta-el-primero-de-los-48-nuevos-trenes-autonomos-que-circularan-por-la-l6-en-2027-metro-crece-al-compas-de-esta-region-trepidante/)
 
-[[ferrocarril/index|Ferrocarril y Metro]]
+- [Metro de Madrid](https://www.metromadrid.es/)

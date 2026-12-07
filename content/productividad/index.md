@@ -21,7 +21,7 @@ tags:
 
 ## Cómo combinarlos
 
-Seleccionar prioridades con Eisenhower, evitar la expansión innecesaria del trabajo con Parkinson y Timeboxing, gestionar el flujo diario mediante Kanban y planificar hitos y dependencias con Gantt.
+Seleccionar prioridades con [[productividad/matriz-de-eisenhower|Eisenhower]], evitar la expansión innecesaria del trabajo con [[productividad/ley-de-parkinson|Parkinson]] y [[productividad/timeboxing|Timeboxing]], gestionar el flujo diario mediante [[productividad/kanban|Kanban]] y planificar hitos y dependencias con [[productividad/gantt|Gantt]].
 
 El objetivo no es estar ocupado más tiempo, sino obtener resultados útiles con un esfuerzo proporcionado y sostenible.
 

@@ -9,7 +9,7 @@ tags: [uned, ingenieria-informatica, formacion]
 
 ## Plan de estudios
 
-Universidad Nacional de Educación a Distancia (UNED), titulación 7101, vía ordinaria. Referencia: plan publicado para el curso 2026/2027, consultado el 6 de diciembre de 2026. El grado comprende 240 ECTS en cuatro cursos de 60 ECTS. Finalicé el grado el 26 de octubre de 2026. El listado recoge únicamente las asignaturas que superé, organizadas por curso y semestre del plan de estudios, no por el año efectivo en que las cursé. Las guías enlazadas corresponden a la oferta de referencia y pueden variar respecto a las de mis años de matrícula.
+Universidad Nacional de Educación a Distancia ([UNED](https://www.uned.es/)), titulación 7101, vía ordinaria. Referencia: plan publicado para el curso 2026/2027, consultado el 6 de diciembre de 2026. El grado comprende 240 ECTS en cuatro cursos de 60 ECTS. Finalicé el grado el 26 de octubre de 2026. El listado recoge únicamente las asignaturas que superé, organizadas por curso y semestre del plan de estudios, no por el año efectivo en que las cursé. Las guías enlazadas corresponden a la oferta de referencia y pueden variar respecto a las de mis años de matrícula.
 
 [Plan de estudios oficial y oferta de asignaturas](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica.html?idContenido=2)
 
@@ -125,3 +125,46 @@ Universidad Nacional de Educación a Distancia (UNED), titulación 7101, vía or
 - [[curriculum|Currículum]]
 
 Este índice personal será el punto de partida para desarrollar notas de estudio por asignatura, conceptos y bibliografía, sin publicar materiales docentes protegidos ni datos personales de expediente.
+
+## Referencias
+
+- [UNED](https://www.uned.es/)
+- [Plan de estudios oficial y oferta de asignaturas](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica.html?idContenido=2)
+- [Fundamentos Físicos de la Informática](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71011013&codTitulacion=7101)
+- [Fundamentos Matemáticos de la Informática](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=7101102-&codTitulacion=7101)
+- [Fundamentos de Sistemas Digitales](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901014&codTitulacion=7101)
+- [Fundamentos de Programación](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901020&codTitulacion=7101)
+- [Lógica y Estructuras Discretas](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901037&codTitulacion=7101)
+- [Estrategias de Programación y Estructuras de Datos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901043&codTitulacion=7101)
+- [Estadística](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=7190105-&codTitulacion=7101)
+- [Ingeniería de Computadores I](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901066&codTitulacion=7101)
+- [Programación Orientada a Objetos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901072&codTitulacion=7101)
+- [Autómatas, Gramáticas y Lenguajes](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71901089&codTitulacion=7101)
+- [Redes de Computadores](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71012030&codTitulacion=7101)
+- [Programación y Estructuras de Datos Avanzadas](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902019&codTitulacion=7101)
+- [Ingeniería de Computadores II](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902025&codTitulacion=7101)
+- [Gestión de Empresas Informáticas](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902031&codTitulacion=7101)
+- [Sistemas Operativos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902048&codTitulacion=7101)
+- [Ingeniería de Computadores III](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71012018&codTitulacion=7101)
+- [Teoría de los Lenguajes de Programación](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71012024&codTitulacion=7101)
+- [Fundamentos de Inteligencia Artificial](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902060&codTitulacion=7101)
+- [Introducción a la Ingeniería de Software](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902077&codTitulacion=7101)
+- [Bases de Datos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902083&codTitulacion=7101)
+- [Diseño y Administración de Sistemas Operativos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013012&codTitulacion=7101)
+- [Sistemas Distribuidos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013029&codTitulacion=7101)
+- [Diseño del Software](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013035&codTitulacion=7101)
+- [Sistemas de Bases de Datos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013041&codTitulacion=7101)
+- [Procesadores del Lenguaje I](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013130&codTitulacion=7101)
+- [Sistemas en Tiempo Real](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013058&codTitulacion=7101)
+- [Procesadores del Lenguaje II](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013118&codTitulacion=7101)
+- [Seguridad](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013124&codTitulacion=7101)
+- [Pruebas de Software](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013147&codTitulacion=7101)
+- [Arquitecturas y Protocolos TCP/IP](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71023111&codTitulacion=7101)
+- [Complejidad y Computabilidad](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014017&codTitulacion=7101)
+- [Aprendizaje Automático](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014023&codTitulacion=7101)
+- [Ampliación de Sistemas Inteligentes](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014069&codTitulacion=7101)
+- [Teoría de la Información y Criptografía Básica](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71024091&codTitulacion=7101)
+- [Técnicas de Compresión de Datos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71024116&codTitulacion=7101)
+- [Proyecto Fin de Grado](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=7101403-&codTitulacion=7101)
+- [Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101)
+- [Ética y Legislación](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71904018&codTitulacion=7101)

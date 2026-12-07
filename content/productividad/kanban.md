@@ -9,7 +9,7 @@ tags: [productividad, ingenieria-del-software, gestion-de-proyectos, agile]
 
 ## Concepto
 
-Kanban es un enfoque de gestión del flujo de trabajo basado en visualizar las actividades, controlar el trabajo en curso (WIP) y mejorar continuamente la entrega de valor. Un tablero por sí solo no constituye un sistema Kanban completo. Su origen se relaciona con los sistemas de producción de Toyota; su aplicación al trabajo del conocimiento adapta esos principios. Este método de organización lo utilicé en mi TFG y me ayudó a ver de manera visual en qué fase se encontraba cada característica a implementar.
+[Kanban](https://kanban.university/kanban-guide/) es un enfoque de gestión del flujo de trabajo basado en visualizar las actividades, controlar el trabajo en curso (WIP) y mejorar continuamente la entrega de valor. Un tablero por sí solo no constituye un sistema Kanban completo. Su origen se relaciona con los sistemas de producción de [Toyota](https://global.toyota/en/company/vision-and-philosophy/production-system/); su aplicación al trabajo del conocimiento adapta esos principios. Este método de organización lo utilicé en mi [TFG](https://github.com/guillefdezq/PFG-UNED-2026-LSI-DACOR) y me ayudó a ver de manera visual en qué fase se encontraba cada característica a implementar.
 
 ## Tablero de ejemplo
 
@@ -45,14 +45,16 @@ Esta referencia contextualiza la asignatura; no se ha consultado el contenido í
 
 En un proyecto de software, separar desarrollo, revisión y pruebas, fijar límites y revisar los bloqueos ayuda a mejorar la entrega sin aumentar el trabajo simultáneo. En mi TFG utilicé Kanban, iteraciones incrementales y refactorización; véase [[curriculum]].
 
-## Referencias
-
-- [Kanban University — The Official Guide to the Kanban Method](https://kanban.university/kanban-guide/)
-- [Kanban Guides](https://kanbanguides.org/)
-- [UNED — Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)
-
 ## Notas relacionadas
 
 - [[productividad/index]]
 - [[productividad/timeboxing]]
 - [[productividad/gantt]]
+
+## Referencias
+
+- [Kanban University — The Official Guide to the Kanban Method](https://kanban.university/kanban-guide/)
+- [Kanban Guides](https://kanbanguides.org/)
+- [UNED — Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)
+- [Toyota](https://global.toyota/en/company/vision-and-philosophy/production-system/)
+- [TFG](https://github.com/guillefdezq/PFG-UNED-2026-LSI-DACOR)

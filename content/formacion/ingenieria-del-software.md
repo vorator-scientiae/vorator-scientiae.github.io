@@ -44,3 +44,9 @@ La bibliografía de Diseño del Software y Pruebas de Software puede consultarse
 - [[productividad/gantt]]
 - [[productividad/timeboxing]]
 - [[tecnologia]]
+
+## Referencias
+- [Introducción a la Ingeniería de Software (71902077)](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71902077&codTitulacion=7101)
+- [Diseño del Software (71013035)](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013035&codTitulacion=7101)
+- [Gestión de Proyectos Informáticos (71014052)](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)
+- [Pruebas de Software (71013147)](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71013147&codTitulacion=7101&idContenido=1)

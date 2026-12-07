@@ -8,7 +8,7 @@ reviewed: false
 tags: [documentacion, desarrollo]
 ---
 
-Esta página documenta cómo se construyen y organizan las páginas de Vorator Scientiae. No pretende explicar el funcionamiento interno de Quartz, sino servir como guía para mantener y ampliar el sitio.
+Esta página documenta cómo se construyen y organizan las páginas de Vorator Scientiae. No pretende explicar el funcionamiento interno de [Quartz](https://quartz.jzhao.xyz/), sino servir como guía para mantener y ampliar el sitio.
 
 ## Organización del contenido
 
@@ -82,13 +82,13 @@ Explicación del tema.
 
 Aplicación práctica.
 
-## Referencias
-
-Fuentes consultadas.
-
 ## Notas relacionadas
 
 [[tecnologia|Tecnología]]
+
+## Referencias
+
+Fuentes consultadas.
 ```
 
 ### Metadatos
@@ -147,7 +147,7 @@ Introducción breve, enlaces a notas existentes y navegación hacia áreas super
 
 ### Notas técnicas
 
-Como estructura orientativa: concepto, funcionamiento, ejemplos, aplicación, referencias y notas relacionadas. No es obligatorio utilizar todos los apartados; deben adaptarse al tema.
+Como estructura orientativa: concepto, funcionamiento, ejemplos, aplicación, notas relacionadas y referencias. No es obligatorio utilizar todos los apartados; deben adaptarse al tema.
 
 ### Proyectos y experimentos
 
@@ -157,11 +157,17 @@ Conviene distinguir objetivo, implementación, estado, resultados comprobados y 
 
 Las imágenes deben acompañarse de texto alternativo y, cuando se conozcan, datos relevantes de captura o procedencia. No atribuir datos desconocidos ni confundir una galería prevista con una ya implementada.
 
+## Convención de enlaces
+
+- Enlazar la primera mención relevante de cada concepto directamente en el texto. Preferir una nota existente del jardín mediante wikilinks; si no existe, usar documentación oficial o una referencia enciclopédica fiable.
+- Enlazar los proyectos y repositorios concretos de los que se habla, sin sustituirlos por enlaces genéricos a GitHub.
+- Reunir al final, bajo `## Referencias`, todos los enlaces externos utilizados en el cuerpo, una sola vez por URL. Mantener también las fuentes bibliográficas existentes. No incluir enlaces internos, ejemplos de código ni recursos decorativos en esta lista.
+
 ## Cómo añadir una página
 
 1. Elegir una ruta coherente dentro de `content/`, con un nombre descriptivo.
 2. Crear el archivo Markdown con su título, descripción y `reviewed: false`.
-3. Redactar el contenido y añadir referencias cuando proceda.
+3. Redactar el contenido, enlazar los conceptos y recopilar las referencias externas al final.
 4. Enlazar la nota desde su índice o sección correspondiente.
 5. Comprobar enlaces, metadatos y resultado de publicación.
 6. Marcarla como revisada únicamente después de la revisión humana.
@@ -175,3 +181,11 @@ No es necesario modificar el código del generador para cada nueva nota. Los cam
 - [Componentes](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/quartz/components)
 
 [[proyectos|Proyectos]] · [[roadmap|Hoja de ruta]] · [[index|Inicio]]
+
+## Referencias
+
+- [Quartz](https://quartz.jzhao.xyz/)
+- [WorkspaceReview.tsx](https://github.com/vorator-scientiae/vorator-scientiae.github.io/blob/v5/quartz/components/WorkspaceReview.tsx)
+- [Directorio de contenidos](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/content)
+- [Configuración del sitio](https://github.com/vorator-scientiae/vorator-scientiae.github.io/blob/v5/quartz.config.yaml)
+- [Componentes](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/quartz/components)

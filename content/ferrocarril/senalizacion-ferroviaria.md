@@ -13,14 +13,14 @@ La seguridad y automatización ferroviaria se construyen mediante subsistemas co
 
 | Sistema | Función principal | Contexto |
 | --- | --- | --- |
-| ASFA / ASFA Digital | Anuncio de señales y frenado automático; supervisión discreta | Red ferroviaria española |
-| ATP | Protección automática del tren | Familia de sistemas de seguridad |
-| ATO | Conducción automática bajo protección | Metro y ferrocarril automatizado |
-| PATO | Apertura automática de puertas | Metro de Madrid |
+| [ASFA](https://es.wikipedia.org/wiki/ASFA) / ASFA Digital | Anuncio de señales y frenado automático; supervisión discreta | Red ferroviaria española |
+| [ATP](https://www.comunidad.madrid/infraestructuras/instalaciones) | Protección automática del tren | Familia de sistemas de seguridad |
+| [ATO](https://es.wikipedia.org/wiki/ATO_%28ferrocarril%29) | Conducción automática bajo protección | Metro y ferrocarril automatizado |
+| [PATO](https://www.comunidad.madrid/noticias/2018/05/26/metro-culmina-implantacion-sistema-apertura-puertas-automatica-linea-1) | Apertura automática de puertas | [[ferrocarril/metro-madrid-material-movil\|Metro de Madrid]] |
 | ATC | Control automático de trenes | Arquitectura de control |
-| CBTC | Control de trenes basado en comunicaciones | Metro y transporte urbano |
+| [CBTC](https://es.wikipedia.org/wiki/CBTC) | Control de trenes basado en comunicaciones | Metro y transporte urbano |
 | ETCS | Sistema europeo de control de trenes | Red ferroviaria interoperable |
-| ERTMS | Marco europeo de gestión del tráfico ferroviario | Ferrocarril convencional y alta velocidad |
+| [ERTMS](https://www.era.europa.eu/domains/infrastructure/european-rail-traffic-management-system-ertms_en) | Marco europeo de gestión del tráfico ferroviario | Ferrocarril convencional y alta velocidad |
 | LZB | Supervisión continua del tren | Determinadas líneas ferroviarias |
 | CTC | Control de tráfico centralizado | Gestión de circulación |
 
@@ -48,7 +48,7 @@ ATS (Automatic Train Supervision) supervisa el servicio, horarios y regulación.
 
 ## ERTMS / ETCS y LZB
 
-ERTMS (European Rail Traffic Management System) promueve la interoperabilidad europea. ETCS es su componente de control y protección; las comunicaciones ferroviarias forman parte de su arquitectura. LZB (Linienzugbeeinflussung) es un sistema de supervisión continua utilizado en determinadas líneas. ASFA, ERTMS y LZB son sistemas diferenciados que aparecen en la documentación de Adif.
+ERTMS (European Rail Traffic Management System) promueve la interoperabilidad europea. ETCS es su componente de control y protección; las comunicaciones ferroviarias forman parte de su arquitectura. LZB (Linienzugbeeinflussung) es un sistema de supervisión continua utilizado en determinadas líneas. ASFA, ERTMS y LZB son sistemas diferenciados que aparecen en la documentación de [Adif](https://www.adif.es/).
 
 ## Grados de automatización (GoA)
 
@@ -66,6 +66,8 @@ La clasificación describe el reparto de funciones entre humanos y sistemas, no 
 
 Los ferrocarriles son un ejemplo de sistemas distribuidos y de tiempo real: control, comunicaciones, redundancia, verificación, gestión de fallos y seguridad funcional. Un mismo tren puede utilizar varios subsistemas coordinados. Esta nota es divulgativa, no un manual de operación ni mantenimiento.
 
+[[ferrocarril/metro-madrid-material-movil|Material móvil de Metro de Madrid]] · [[ferrocarril/index|Ferrocarril y Metro]] · [[formacion/grado-ingenieria-informatica|Ingeniería informática]]
+
 ## Referencias
 
 - [BOE — Reglamento de Circulación Ferroviaria](https://www.boe.es/eli/es/rd/2015/07/17/664/con)
@@ -77,4 +79,8 @@ Los ferrocarriles son un ejemplo de sistemas distribuidos y de tiempo real: cont
 - [Contrato PATO series 8000](https://contratos-publicos.comunidad.madrid/contrato-publico/servicio-instalacion-funcionalidad-pato-trenes-series-8000-1a-8000-lote-2-metro)
 - [Comunidad de Madrid — Renovación de señalización de línea 7](https://www.comunidad.madrid/noticias/2024/11/23/comunidad-madrid-renueva-sistema-senalizacion-linea-7-metro-mejorar-su-frecuencia-seguridad)
 
-[[ferrocarril/metro-madrid-material-movil|Material móvil de Metro de Madrid]] · [[ferrocarril/index|Ferrocarril y Metro]] · [[formacion/grado-ingenieria-informatica|Ingeniería informática]]
+- [ASFA](https://es.wikipedia.org/wiki/ASFA)
+- [ATO](https://es.wikipedia.org/wiki/ATO_%28ferrocarril%29)
+- [CBTC](https://es.wikipedia.org/wiki/CBTC)
+- [ERTMS](https://www.era.europa.eu/domains/infrastructure/european-rail-traffic-management-system-ertms_en)
+- [Adif](https://www.adif.es/)

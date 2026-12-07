@@ -71,17 +71,17 @@ Después de seleccionar una prioridad, conviene definir su alcance, el criterio 
 
 ## Origen y limitaciones
 
-El nombre se inspira en un discurso de Dwight D. Eisenhower del 19 de agosto de 1954, en el que citó a un antiguo presidente universitario al distinguir los problemas urgentes de los importantes. No hay motivo para atribuirle directamente la invención de la matriz de cuatro cuadrantes; la versión moderna fue popularizada por Stephen R. Covey.
+El nombre se inspira en un discurso de [Dwight D. Eisenhower](https://www.presidency.ucsb.edu/documents/address-the-second-assembly-the-world-council-churches-evanston-illinois) del 19 de agosto de 1954, en el que citó a un antiguo presidente universitario al distinguir los problemas urgentes de los importantes. No hay motivo para atribuirle directamente la invención de la matriz de cuatro cuadrantes; la versión moderna fue popularizada por Stephen R. Covey.
 
 La herramienta es una heurística, no un algoritmo que determine objetivamente el valor de una tarea. No sustituye una evaluación de riesgos, dependencias, esfuerzo y obligaciones.
+
+## Notas relacionadas
+
+- [[productividad/index|Productividad y gestión del tiempo]]
+- [[productividad/ley-de-parkinson|Ley de Parkinson]]
 
 ## Referencias
 
 - [Eisenhower, discurso del 19 de agosto de 1954 — The American Presidency Project](https://www.presidency.ucsb.edu/documents/address-the-second-assembly-the-world-council-churches-evanston-illinois)
 - [FranklinCovey — Put First Things First](https://www.franklincovey.com/courses/the-7-habits/habit-3/)
 - Stephen R. Covey, *The 7 Habits of Highly Effective People* (1989).
-
-## Notas relacionadas
-
-- [[productividad/index|Productividad y gestión del tiempo]]
-- [[productividad/ley-de-parkinson|Ley de Parkinson]]

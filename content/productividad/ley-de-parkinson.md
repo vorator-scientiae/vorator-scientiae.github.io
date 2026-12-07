@@ -20,7 +20,7 @@ La formulación se refiere al tiempo **disponible**, no a que cualquier minuto a
 
 ## Origen
 
-Cyril Northcote Parkinson formuló esta observación en un ensayo publicado en *The Economist* el 19 de noviembre de 1955. Su contexto original era una crítica satírica al crecimiento de la burocracia y del trabajo administrativo.
+[Cyril Northcote Parkinson](https://es.wikipedia.org/wiki/Cyril_Northcote_Parkinson) formuló esta observación en un ensayo publicado en *[The Economist](https://scrummaster.dk/lib/AgileLeanLibrary/_Misc/Parkinson%27s%20Law%20_%20The%20Economist.pdf)* el 19 de noviembre de 1955. Su contexto original era una crítica satírica al crecimiento de la burocracia y del trabajo administrativo.
 
 En productividad personal se utiliza como una heurística para gestionar plazos y evitar la expansión innecesaria del trabajo. No es una ley física ni una relación matemática universal.
 
@@ -42,7 +42,7 @@ Los tiempos son hipotéticos. El objetivo no es elegir siempre el plazo más cor
 2. Establecer qué condiciones indican que el trabajo está terminado.
 3. Estimar un plazo razonable, incluyendo margen para imprevistos.
 4. Dividir el trabajo complejo en hitos verificables.
-5. Reservar un bloque temporal (timeboxing).
+5. Reservar un bloque temporal ([[productividad/timeboxing|timeboxing]]).
 6. Al finalizar el bloque, revisar el resultado y decidir si está completo o necesita tiempo adicional justificado.
 7. Registrar el tiempo efectivo para mejorar futuras estimaciones.
 
@@ -65,11 +65,12 @@ Acortar un plazo no garantiza mayor productividad. Algunas actividades necesitan
 
 La finalidad es reducir la expansión innecesaria del trabajo, no sacrificar calidad, seguridad ni bienestar.
 
-## Referencias
-
-- C. Northcote Parkinson, [Parkinson's Law — The Economist, 19 de noviembre de 1955 (copia del archivo)](https://scrummaster.dk/lib/AgileLeanLibrary/_Misc/Parkinson%27s%20Law%20_%20The%20Economist.pdf).
-
 ## Notas relacionadas
 
 - [[productividad/index|Productividad y gestión del tiempo]]
 - [[productividad/matriz-de-eisenhower|Matriz de Eisenhower]]
+
+## Referencias
+
+- C. Northcote Parkinson, [Parkinson's Law — The Economist, 19 de noviembre de 1955 (copia del archivo)](https://scrummaster.dk/lib/AgileLeanLibrary/_Misc/Parkinson%27s%20Law%20_%20The%20Economist.pdf).
+- [Cyril Northcote Parkinson](https://es.wikipedia.org/wiki/Cyril_Northcote_Parkinson)

@@ -8,7 +8,7 @@ tags: [productividad, ingenieria-del-software, gestion-de-proyectos, planificaci
 
 ## Concepto
 
-El diagrama de Gantt representa actividades de un proyecto mediante barras horizontales sobre una escala temporal. Permite comunicar fechas de inicio y fin, duración, solapamientos, hitos y, cuando se incorporan, dependencias y progreso. Cabe destacar que esta metodología de planificación existe dentro de las herramientas de Github Proyectos, la cual utilicé durante el desarrollo de mi TFG.
+El [diagrama de Gantt](https://www.apm.org.uk/resources/find-a-resource/gantt-chart/) representa actividades de un proyecto mediante barras horizontales sobre una escala temporal. Permite comunicar fechas de inicio y fin, duración, solapamientos, hitos y, cuando se incorporan, dependencias y progreso. Cabe destacar que esta metodología de planificación existe dentro de las herramientas de [Github Proyectos](https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects), la cual utilicé durante el desarrollo de mi [TFG](https://github.com/guillefdezq/PFG-UNED-2026-LSI-DACOR).
 
 ## Ejemplo: planificación de un proyecto de software
 
@@ -45,7 +45,7 @@ Los títulos y ediciones proceden de las guías docentes. No se ha revisado el c
 
 ## Gantt frente a Kanban
 
-| Gantt | Kanban |
+| Gantt | [[productividad/kanban\|Kanban]] |
 | --- | --- |
 | Cronograma y previsión temporal | Flujo y estado actual |
 | Hitos y dependencias | Capacidad y WIP |
@@ -53,12 +53,14 @@ Los títulos y ediciones proceden de las guías docentes. No se ha revisado el c
 
 Son complementarios: Gantt para hitos de proyecto, [[productividad/kanban]] para trabajo diario y [[productividad/timeboxing]] para sesiones delimitadas. Un cronograma excesivamente detallado puede producir falsa precisión en proyectos inciertos.
 
-## Referencias
-
-- [Association for Project Management — What is a Gantt chart?](https://www.apm.org.uk/resources/find-a-resource/gantt-chart/)
-- [UNED — Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)
-
 ## Notas relacionadas
 
 - [[productividad/index]]
 - [[formacion/grado-ingenieria-informatica]]
+
+## Referencias
+
+- [Association for Project Management — What is a Gantt chart?](https://www.apm.org.uk/resources/find-a-resource/gantt-chart/)
+- [UNED — Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)
+- [Github Proyectos](https://docs.github.com/es/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects)
+- [TFG](https://github.com/guillefdezq/PFG-UNED-2026-LSI-DACOR)

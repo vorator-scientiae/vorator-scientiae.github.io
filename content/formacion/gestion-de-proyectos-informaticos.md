@@ -23,7 +23,7 @@ Asignatura obligatoria del cuarto curso, segundo semestre, de 6 ECTS. La cursé 
 - [[productividad/gantt|Diagrama de Gantt]] — cronogramas, dependencias e hitos.
 - [[productividad/timeboxing|Timeboxing]] — intervalos de trabajo delimitados.
 
-Kanban y Gantt se vinculan directamente con esta asignatura según mi experiencia académica. La guía pública no los enumera necesariamente como epígrafes individuales; las notas incluyen también referencias especializadas.
+[[productividad/kanban|Kanban]] y [[productividad/gantt|Gantt]] se vinculan directamente con esta asignatura según mi experiencia académica. La guía pública no los enumera necesariamente como epígrafes individuales; las notas incluyen también referencias especializadas.
 
 ## Bibliografía
 
@@ -35,3 +35,7 @@ Guía docente de referencia 2026/2027 (no necesariamente idéntica a la de mi a�
 No se han consultado íntegramente los libros ni se atribuyen capítulos específicos sin comprobación.
 
 [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]] · [[formacion/ingenieria-del-software|Ingeniería del software]] · [[productividad/index|Productividad]]
+
+## Referencias
+
+- [Guía docente oficial de la UNED](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101&idContenido=1)

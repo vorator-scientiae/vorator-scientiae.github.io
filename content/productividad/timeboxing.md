@@ -9,7 +9,7 @@ tags: [productividad, gestion-del-tiempo, planificacion]
 
 ## Concepto
 
-El timeboxing consiste en asignar de antemano un intervalo de duración determinada a una actividad con un objetivo explícito. Al terminar el intervalo se evalúa el resultado y se decide qué hacer con el trabajo pendiente. No obliga a ocupar todo el tiempo si el objetivo ya se ha alcanzado.
+El [timeboxing](https://agilealliance.org/glossary/timebox/) consiste en asignar de antemano un intervalo de duración determinada a una actividad con un objetivo explícito. Al terminar el intervalo se evalúa el resultado y se decide qué hacer con el trabajo pendiente. No obliga a ocupar todo el tiempo si el objetivo ya se ha alcanzado.
 
 ## Método
 
@@ -36,13 +36,13 @@ El time blocking reserva espacio en el calendario; el timeboxing añade un lími
 
 El timeboxing complementa la [[productividad/ley-de-parkinson]]: limita la expansión innecesaria del trabajo. No debe utilizarse para eliminar pruebas esenciales, ignorar riesgos ni convertir toda actividad en una carrera contra el reloj.
 
-## Referencias
-
-- [Agile Alliance — What is a Timebox?](https://agilealliance.org/glossary/timebox/)
-- [PMI — The Objective of Time-Boxing](https://www.pmi.org/disciplined-agile/the-objective-of-time-boxing)
-
 ## Notas relacionadas
 
 - [[productividad/index]]
 - [[productividad/kanban]]
 - [[productividad/gantt]]
+
+## Referencias
+
+- [Agile Alliance — What is a Timebox?](https://agilealliance.org/glossary/timebox/)
+- [PMI — The Objective of Time-Boxing](https://www.pmi.org/disciplined-agile/the-objective-of-time-boxing)

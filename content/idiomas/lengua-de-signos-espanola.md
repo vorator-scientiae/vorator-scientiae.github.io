@@ -10,15 +10,15 @@ aliases: [LSE, lengua-de-signos-espanola]
 
 ## Qué es la LSE
 
-La lengua de signos española (LSE) es una lengua natural de modalidad visual y gestual, con léxico y gramática propios. No es castellano representado con las manos, ni una lengua de signos universal. La lengua de signos catalana (LSC), la ASL estadounidense y otras lenguas de signos son lenguas diferenciadas.
+La lengua de signos española (LSE) es una lengua natural de modalidad visual y gestual, con léxico y gramática propios. No es castellano representado con las manos, ni una lengua de signos universal. La [lengua de signos catalana](https://es.wikipedia.org/wiki/Lengua_de_signos_catalana) (LSC), la [ASL](https://es.wikipedia.org/wiki/Lengua_de_signos_estadounidense) estadounidense y otras lenguas de signos son lenguas diferenciadas.
 
-La Ley 27/2007, de 23 de octubre, reconoce las lenguas de signos españolas y regula los medios de apoyo a la comunicación oral. La LSE forma parte del patrimonio lingüístico y cultural de la comunidad sorda.
+La [Ley 27/2007](https://www.boe.es/eli/es/l/2007/10/23/27/con), de 23 de octubre, reconoce las lenguas de signos españolas y regula los medios de apoyo a la comunicación oral. La LSE forma parte del patrimonio lingüístico y cultural de la comunidad sorda.
 
 ## Gramática
 
 ### Fonología: parámetros de los signos
 
-La GramLSE distingue cinco grupos de parámetros que permiten describir y diferenciar signos:
+La [GramLSE](https://cnlse.es/es/recursos/gramlse) distingue cinco grupos de parámetros que permiten describir y diferenciar signos:
 
 | Parámetro | Descripción |
 | --- | --- |
@@ -40,7 +40,7 @@ En el sintagma nominal, el orden no marcado suele colocar adjetivos, posesivos, 
 
 La partícula NO puede aparecer después del verbo; en las preguntas abiertas los signos interrogativos suelen situarse al final. Los recursos faciales y corporales contribuyen a distinguir los tipos de enunciado.
 
-Ejemplos de glosas tomados de la introducción a la sintaxis de GramLSE (Villameriel García, 2023):
+Ejemplos de glosas tomados de la introducción a la [sintaxis](https://cnlse.es/es/recursos/gramlse/indice/sintaxis) de GramLSE (Villameriel García, 2023):
 
 | Glosa | Traducción al castellano |
 | --- | --- |
@@ -60,7 +60,7 @@ El alfabeto dactilológico representa letras y resulta útil, por ejemplo, para 
 
 ## DILSE: diccionario de la lengua de signos española
 
-**DILSE**, elaborado por la Fundación CNSE, es un diccionario bilingüe de LSE y castellano. Según la ficha del CNLSE, recoge más de 10.000 signos con material fotográfico y audiovisual.
+**[DILSE](https://www.fundacioncnse-dilse.org/)**, elaborado por la Fundación CNSE, es un diccionario bilingüe de LSE y castellano. Según la ficha del CNLSE, recoge más de 10.000 signos con material fotográfico y audiovisual.
 
 - [Acceder al diccionario DILSE](https://www.fundacioncnse-dilse.org/)
 - [Ficha del DILSE en el CNLSE](https://cnlse.es/es/recursos/otros/linguistica/materiales-lexicograficos/dilse-diccionario-de-la-lengua-de-signos-espanola)
@@ -96,3 +96,19 @@ La LSE se relaciona con la accesibilidad de interfaces, los contenidos multimedi
 Esta nota es introductoria y no acredita el dominio de la LSE. Se recomienda contrastarla con formación impartida por profesionales cualificados y con los recursos audiovisuales de la comunidad sorda.
 
 [[hobbies|Aficiones]] · [[tecnologia|Tecnología]] · [[revision-editorial|Revisión editorial]]
+
+## Referencias
+- [lengua de signos catalana](https://es.wikipedia.org/wiki/Lengua_de_signos_catalana)
+- [ASL](https://es.wikipedia.org/wiki/Lengua_de_signos_estadounidense)
+- [Ley 27/2007](https://www.boe.es/eli/es/l/2007/10/23/27/con)
+- [GramLSE](https://cnlse.es/es/recursos/gramlse)
+- [sintaxis](https://cnlse.es/es/recursos/gramlse/indice/sintaxis)
+- [DILSE](https://www.fundacioncnse-dilse.org/)
+- [Ficha del DILSE en el CNLSE](https://cnlse.es/es/recursos/otros/linguistica/materiales-lexicograficos/dilse-diccionario-de-la-lengua-de-signos-espanola)
+- [Presentación del diccionario y entidades colaboradoras](https://www.fundacioncnse-dilse.org/presentacion.php)
+- [GramLSE — Fonología y estructura subléxica](https://cnlse.es/es/recursos/gramlse/indice/fonologia/estructura-sublexica)
+- [GramLSE — Morfología](https://cnlse.es/es/recursos/gramlse/indice/morfologia)
+- [GramLSE — Sintagma nominal](https://cnlse.es/es/recursos/gramlse/indice/sintaxis/capitulo-4-el-sintagma-nominal)
+- [Estudio sobre el orden de constituyentes en LSE](https://cnlse.es/es/recursos/biblioteca/el-orden-de-los-constituyentes-en-los-enunciados-declarativos-de-la-lengua-de-signos)
+- [CORLSE — Corpus de la Lengua de Signos Española](https://corpuslse.es/)
+- [Gramática visual de la LSE](https://cnlse.es/es/recursos/otros/linguistica/gramatica/gramatica-visual-de-la-lengua-de-signos-espanola)

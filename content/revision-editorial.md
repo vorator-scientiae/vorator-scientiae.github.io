@@ -7,7 +7,7 @@ description: Política de uso de IA y estado de revisión humana de los contenid
 reviewed: true
 ---
 
-TL;DR: esto es una wiki con mis conocimientos recopilados a lo largo de mucho tiempo. Para acelerar el proceso de recuperación de dichos contenidos, se han utilizado recursos de inteligencia artificial de manera controlada.
+TL;DR: esto es una wiki con mis conocimientos recopilados a lo largo de mucho tiempo. Para acelerar el proceso de recuperación de dichos contenidos, se han utilizado recursos de [inteligencia artificial](https://es.wikipedia.org/wiki/Inteligencia_artificial) de manera controlada.
 
 ## Política editorial
 
@@ -30,3 +30,6 @@ Si una nota revisada se modifica de manera sustancial con ayuda de IA, deberá v
 El registro de páginas revisadas y pendientes se genera automáticamente a partir del campo `reviewed` del frontmatter de cada nota. Solo `reviewed: true` (booleano) significa revisión humana realizada. Con `reviewed: false` (booleano) se muestra el aviso de revisión pendiente. Si la propiedad no existe o contiene otro valor, no se muestra el aviso y el registro clasifica la nota como sin estado declarado. La ausencia del aviso no implica que la página haya sido revisada.
 
 [[/index|Inicio]]
+
+## Referencias
+- [inteligencia artificial](https://es.wikipedia.org/wiki/Inteligencia_artificial)
