@@ -59,7 +59,7 @@ plugins:
     enabled: true
     options:
       title: "06 / MODIFICADOS RECIENTEMENTE"
-      limit: 6
+      limit: 15
       showTags: false
       hideTagPages: true
       hideFolderPages: true
