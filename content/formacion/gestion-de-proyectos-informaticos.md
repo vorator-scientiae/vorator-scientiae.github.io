@@ -32,7 +32,7 @@ Guía docente de referencia 2026/2027 (no necesariamente idéntica a la de mi a�
 - Texto básico: Roger S. Pressman y Bruce R. Maxim, *Ingeniería de software. Un enfoque práctico*, 9.ª edición, McGraw-Hill Interamericana. ISBN 9781456287726.
 - Bibliografía complementaria: Capers Jones, *Estimación de costos y administración de proyectos de software*, 2.ª edición, 2008. ISBN 9789701067055.
 
-[[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]] · [[formacion/ingenieria-del-software|Ingeniería del software]] · [[productividad/index|Productividad]]
+[[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]] · [[productividad/index|Productividad]]
 
 ## Referencias
 
