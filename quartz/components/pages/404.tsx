@@ -8,11 +8,12 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
   return (
     <article class="bsod-404">
       <style>{`
-        .bsod-404 { --bsod-bg: #0000aa; --bsod-fg: #ffffff; --bsod-label: #c0c0c0; position: fixed; inset: 0; z-index: 2147483647; overflow: auto; box-sizing: border-box; background: var(--bsod-bg) !important; color: var(--bsod-fg); font: 18px/1.5 "IBM VGA 8x16", "Courier New", monospace; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+        @font-face { font-family: "BSOD IBM VGA"; src: url("${baseDir.replace(/\/?$/, "/")}static/fonts/IBM-VGA-8x16.woff") format("woff"); font-style: normal; font-weight: normal; font-display: block; }
+        .bsod-404 { --bsod-bg: #0000aa; --bsod-fg: #ffffff; --bsod-label: #c0c0c0; position: fixed; inset: 0; z-index: 2147483647; overflow: auto; box-sizing: border-box; background: var(--bsod-bg) !important; color: var(--bsod-fg); font: 18px/1.5 "BSOD IBM VGA", "Courier New", monospace; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
         html:has(.bsod-404), html:has(.bsod-404) body { background: #0000aa !important; }
         html[data-workspace-theme="green"]:has(.bsod-404), html[data-workspace-theme="green"]:has(.bsod-404) body { background: #000000 !important; }
         html[data-workspace-theme="amber"]:has(.bsod-404), html[data-workspace-theme="amber"]:has(.bsod-404) body { background: #000000 !important; }
-        .bsod-404, .bsod-404 * { font-family: "IBM VGA 8x16", "Courier New", monospace !important; }
+        .bsod-404, .bsod-404 * { font-family: "BSOD IBM VGA", "Courier New", monospace !important; }
         .bsod-404 .bsod-content { width: min(100%, 760px); margin: auto; }
         .bsod-404 h1 { font: inherit; font-weight: bold; text-align: center; color: var(--bsod-fg); margin: 0 0 24px; }
         .bsod-404 h1 span { background: var(--bsod-label); color: var(--bsod-bg); padding: 2px 12px; }
@@ -34,6 +35,7 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
         <p>Esa página que has solicitado no existe... todavía.</p>
         <p>Si crees que debería existir, <a id="bsod-issue" href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">crea una incidencia en el repositorio</a> y la investigaré.</p>
         <img src={baseDir.replace(/\/?$/, "/") + "static/Pixel-Art-Figur%20mit%20Kapuze%20und%20Ordnern.png"} alt="Personaje con capucha y mascarilla encogiéndose de hombros entre hojas y carpetas" />
+        <p>* <a href={baseDir} id="bsod-back">Pulsa ESC para volver a la página anterior.</a></p>
         <p>* <a href={baseDir} id="bsod-home">Pulsa cualquier otra tecla para volver al inicio.</a></p>
         <p>* <a id="bsod-issue-key" href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">Pulsa ENTER para crear una incidencia.</a></p>
         <p class="bsod-end">Presiona cualquier tecla para continuar _</p>
@@ -56,11 +58,26 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
             issueUrl.searchParams.set("body", "Página solicitada: " + requestedPage + "\\n\\nMotivo por el que debería existir:\\n");
             issue.href = issueKey.href = issueUrl.href;
           }
+          function goBack() {
+            var home = document.getElementById("bsod-home");
+            if (window.history.length > 1) window.history.back();
+            else if (home) window.location.replace(home.href);
+          }
+          var back = document.getElementById("bsod-back");
+          if (back) back.addEventListener("click", function(event) {
+            event.preventDefault();
+            goBack();
+          });
           document.addEventListener("keydown", function(event) {
             var home = document.getElementById("bsod-home");
             var report = document.getElementById("bsod-issue");
             if (!home || !report || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (["Tab", "Shift", "Control", "Alt", "Meta", "CapsLock", "NumLock", "ScrollLock", "AltGraph", "Fn", "ContextMenu"].includes(event.key) || /^F[0-9]+$/.test(event.key)) return;
+            if (event.key === "Escape") {
+              event.preventDefault();
+              goBack();
+              return;
+            }
             if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
             event.preventDefault();
             window.location.assign(event.key === "Enter" ? report.href : home.href);
