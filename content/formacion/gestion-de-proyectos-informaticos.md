@@ -1,5 +1,5 @@
 ---
-reviewed: false
+reviewed: true
 title: Gestión de Proyectos Informáticos — UNED
 description: Asignatura 71014052 y notas sobre planificación, estimación, seguimiento y gestión del flujo de trabajo.
 tags: [uned, gestion-de-proyectos, ingenieria-del-software]
@@ -31,8 +31,6 @@ Guía docente de referencia 2026/2027 (no necesariamente idéntica a la de mi a�
 
 - Texto básico: Roger S. Pressman y Bruce R. Maxim, *Ingeniería de software. Un enfoque práctico*, 9.ª edición, McGraw-Hill Interamericana. ISBN 9781456287726.
 - Bibliografía complementaria: Capers Jones, *Estimación de costos y administración de proyectos de software*, 2.ª edición, 2008. ISBN 9789701067055.
-
-No se han consultado íntegramente los libros ni se atribuyen capítulos específicos sin comprobación.
 
 [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática]] · [[formacion/ingenieria-del-software|Ingeniería del software]] · [[productividad/index|Productividad]]
 
