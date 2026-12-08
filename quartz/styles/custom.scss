@@ -539,7 +539,9 @@ body[data-slug="index"] .callout[data-callout="note"] > .callout-title > .callou
 html:root[data-workspace-theme="chicago"] {
   .workspace-keys, .workspace-bottom, .workspace-hero, .workspace-tool,
   .workspace-top, .workspace-status { background: #c0c0c0; }
-  .page #quartz-body .center > article { background: #ffffff; }
+  /* Folder and tag pages can wrap their document body instead of rendering a direct article. */
+  .page #quartz-body .center > :is(article, .popover-hint, .page-listing),
+  .page #quartz-body .center > :not(.page-header, .page-footer, .recent-notes):has(article, .page-listing) { background: #ffffff; }
   .page #quartz-body .page-header, .explorer, .graph, .backlinks, .toc,
   .recent-notes, .workspace-review, .workspace-review-index,
   .page-footer, footer { background: #c0c0c0; color: #000000; }
