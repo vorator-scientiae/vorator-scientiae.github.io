@@ -92,7 +92,20 @@ footer { border-top: 1px solid var(--workspace-border); padding-top: 8px; }
 /* Recent notes — visual consistency with jardín digital panels. */
 .recent-notes { border: 1px solid var(--workspace-border); background: var(--workspace-panel); padding: 8px; margin-top: 12px; min-width: 0; box-sizing: border-box; }
 .recent-notes > h3 { background: var(--workspace-bar); color: #ffffff; padding: 4px 8px; margin: 0 0 8px; font-size: 18px; }
-.recent-notes ul { padding-inline-start: 1.25rem; }
+.recent-notes ul { padding-inline-start: 0; margin: 0; list-style: none; }
+.recent-notes > ul, .recent-notes > .recent-ul {
+  max-height: min(420px, 55vh);
+  overflow-y: auto;
+  scrollbar-color: var(--workspace-border) var(--workspace-panel);
+  padding-inline-end: 6px;
+}
+.recent-notes li { margin: 0; padding: 3px 4px; line-height: 1.25; border-bottom: 1px solid var(--lightgray); }
+.recent-notes li:last-child { border-bottom: 0; }
+.recent-notes li .section { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.recent-notes li :is(h3, h4, h5, p) { margin: 0; font-size: 0.9rem; line-height: 1.25; }
+.recent-notes li :is(.meta, time, .date) { margin: 0; font-size: 0.8rem; line-height: 1.25; color: var(--gray); }
+.recent-notes li a { overflow-wrap: anywhere; }
+.recent-notes li .desc { flex: 1 1 180px; min-width: 0; }
 
 /* Editorial review: a single human-controlled state, rendered at build time. */
 .workspace-review, .workspace-review-policy { border: 1px solid var(--workspace-border); padding: 10px 12px; margin: 10px 0; background: var(--workspace-panel); }
