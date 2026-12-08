@@ -13,7 +13,7 @@ La fotografía me interesa como medio de expresión y experimentación. He pract
 
 ## Captura y exposición
 
-La exposición del sensor depende de la luz de la escena, la [apertura](https://es.wikipedia.org/wiki/Apertura) y el [tiempo de exposición](https://es.wikipedia.org/wiki/Velocidad_de_obturaci%C3%B3n). Junto con el [ISO](https://es.wikipedia.org/wiki/Sensibilidad_fotogr%C3%A1fica), estos ajustes forman el denominado triángulo de exposición, aunque el ISO no aumenta la cantidad de luz captada.
+La exposición del sensor depende de la luz de la escena, la [apertura](https://es.wikipedia.org/wiki/Apertura) y el [tiempo de exposición](https://es.wikipedia.org/wiki/Velocidad_de_obturaci%C3%B3n). Junto con el [ISO](https://es.wikipedia.org/wiki/Escala_de_sensibilidad_fotogr%C3%A1fica), estos ajustes forman el denominado triángulo de exposición, aunque el ISO no aumenta la cantidad de luz captada.
 
 ### Tiempo de exposición
 
@@ -92,7 +92,7 @@ Cada fotografía podrá acompañarse de una ficha con título, imagen, tiempo de
 ## Referencias
 - [apertura](https://es.wikipedia.org/wiki/Apertura)
 - [tiempo de exposición](https://es.wikipedia.org/wiki/Velocidad_de_obturaci%C3%B3n)
-- [ISO](https://es.wikipedia.org/wiki/Sensibilidad_fotogr%C3%A1fica)
+- [ISO](https://es.wikipedia.org/wiki/Escala_de_sensibilidad_fotogr%C3%A1fica)
 - [Larga exposición](https://es.wikipedia.org/wiki/Fotograf%C3%ADa_de_larga_exposici%C3%B3n)
 - [profundidad de campo](https://es.wikipedia.org/wiki/Profundidad_de_campo)
 - [Balance de blancos](https://es.wikipedia.org/wiki/Balance_de_blancos)
