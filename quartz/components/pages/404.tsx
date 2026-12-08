@@ -8,14 +8,19 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
   return (
     <article class="bsod-404">
       <style>{`
-        .bsod-404 { position: fixed; inset: 0; z-index: 2147483647; overflow: auto; box-sizing: border-box; background: #0000aa; color: white; font: 18px/1.5 "Lucida Console", "Courier New", monospace; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+        .bsod-404 { --bsod-bg: #0000aa; --bsod-fg: #ffffff; --bsod-label: #c0c0c0; position: fixed; inset: 0; z-index: 2147483647; overflow: auto; box-sizing: border-box; background: var(--bsod-bg); color: var(--bsod-fg); font: 18px/1.5 "Lucida Console", "Courier New", monospace; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
         .bsod-404 .bsod-content { width: min(100%, 760px); margin: auto; }
-        .bsod-404 h1 { font: inherit; font-weight: bold; text-align: center; color: white; margin: 0 0 24px; }
-        .bsod-404 h1 span { background: #c0c0c0; color: #0000aa; padding: 2px 12px; }
-        .bsod-404 p { color: white; font: inherit; }
-        .bsod-404 a, .bsod-404 a:visited { color: white; text-decoration: underline; background: transparent; font: inherit; }
-        .bsod-404 a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+        .bsod-404 h1 { font: inherit; font-weight: bold; text-align: center; color: var(--bsod-fg); margin: 0 0 24px; }
+        .bsod-404 h1 span { background: var(--bsod-label); color: var(--bsod-bg); padding: 2px 12px; }
+        .bsod-404 p { color: var(--bsod-fg); font: inherit; }
+        .bsod-404 a, .bsod-404 a:visited { color: var(--bsod-fg); text-decoration: underline; background: transparent; font: inherit; }
+        .bsod-404 a:focus-visible { outline: 2px solid var(--bsod-fg); outline-offset: 4px; }
         .bsod-404 img { display: block; width: min(256px, 70vw); height: auto; margin: 20px auto; image-rendering: pixelated; }
+        html[data-workspace-theme="green"] .bsod-404 { --bsod-bg: #000000; --bsod-fg: #55ff55; --bsod-label: #55ff55; }
+        html[data-workspace-theme="amber"] .bsod-404 { --bsod-bg: #000000; --bsod-fg: #ffbf55; --bsod-label: #ffbf55; }
+        html[data-workspace-theme="green"] .bsod-404 img,
+        html[data-workspace-theme="amber"] .bsod-404 img { filter: grayscale(1) brightness(.8) sepia(1) saturate(4); }
+        html[data-workspace-theme="green"] .bsod-404 img { filter: grayscale(1) brightness(.8) sepia(1) saturate(4) hue-rotate(65deg); }
         .bsod-404 .bsod-end { text-align: center; }
         @media (max-width: 480px) { .bsod-404 { font-size: 15px; padding: 20px 16px; } }
       `}</style>
