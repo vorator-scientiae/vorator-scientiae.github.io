@@ -94,7 +94,33 @@
   }
   window.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    const key = /^F[1-8]$/.test(e.key) ? e.key : e.code;
+    const key = /^F[1-9]$/.test(e.key) ? e.key : e.code;
+    if(key==="F9" && !document.querySelector(".bsod-404")){
+      e.preventDefault(); e.stopImmediatePropagation();
+      if(e.repeat)return;
+      const root=(document.body.dataset.basepath||"").replace(/\/$/,"");
+      const target=new URL(root+"/__workspace-404-test__",location.origin);
+      audio()?.unlock();
+      audio()?.suppressWindows();
+      if(typeof window.spaNavigate==="function") {
+        // Fetch the real missing URL through Quartz so AudioContext survives.
+        window.spaNavigate(target);
+      } else if(audio()) audio().navigate(target,"error");
+      else location.assign(target);
+      return;
+    }
+    // A 404 fetched by the SPA may not execute its inline keyboard handler.
+    if(document.querySelector(".bsod-404")){
+      if(e.defaultPrevented||e.repeat||e.isComposing||e.target!==document.body&&e.target!==document.documentElement)return;
+      if(["Tab","Shift","Control","Alt","Meta","CapsLock","NumLock","ScrollLock","AltGraph","Fn","ContextMenu"].includes(e.key)||/^F[0-9]+$/.test(e.key))return;
+      const home=document.getElementById("bsod-home"), report=document.getElementById("bsod-issue");
+      if(!home||!report)return;
+      e.preventDefault();e.stopImmediatePropagation();
+      if(e.key==="Enter")location.assign(report.href);
+      else if(audio())audio().navigate(home.href,"home");
+      else location.assign(home.href);
+      return;
+    }
     const action = {F2:"search",F3:"graph",F4:"editor",F6:"links",F7:"random",F8:"themes"}[key];
     if(action){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)dispatch(action);return;}
     // F5 remains the browser\u0027s native reload, including Ctrl+F5.
@@ -121,7 +147,22 @@
       previousWindow = current;
     }
     const errorPage = !!document.querySelector(".bsod-404");
-    if (errorPage && !previous404) { audio()?.suppressWindows(); audio()?.play("error"); }
+    if (errorPage && !previous404) {
+      audio()?.suppressWindows();
+      audio()?.play("error");
+    }
+    if (errorPage) {
+      // The script inside the fetched HTML may not run during DOM morphing.
+      // Keep the 404 issue link pointing to the actual requested URL.
+      for (const id of ["bsod-issue","bsod-issue-key"]) {
+        const link=document.getElementById(id);
+        if(!link)continue;
+        const url=new URL(link.href);
+        url.searchParams.set("title","Página no encontrada: "+location.pathname);
+        url.searchParams.set("body","Página solicitada: "+location.origin+location.pathname+"\n\nMotivo por el que debería existir:\n");
+        link.href=url.href;
+      }
+    }
     previous404 = errorPage;
     audio()?.syncControls();
   }

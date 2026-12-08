@@ -20,6 +20,8 @@
   };
   let context, output, serial = 0, errorUntil = 0, suppressedUntil = 0;
   let active = [];
+  let previousRoute = location.pathname + location.search;
+  let explicitRoute = null;
   function stop() {
     serial++;
     for (const oscillator of active) {
@@ -102,12 +104,29 @@
   function windowEffect(event) {
     if (Date.now() >= suppressedUntil) play(event);
   }
+  function routeChanged() {
+    const route = location.pathname + location.search;
+    if (route === previousRoute) return;
+    previousRoute = route;
+    const special = explicitRoute && Date.now() <= explicitRoute.until;
+    explicitRoute = null;
+    suppressWindows();
+    // The error page owns its own effect; F1 and F7 already played theirs.
+    if (!special && !document.querySelector(".bsod-404")) play("tab");
+  }
   function navigate(url, event) {
+    const target = new URL(url, location.href);
+    const changed = target.pathname + target.search !== previousRoute;
+    explicitRoute = changed ? { until: Date.now() + 15000 } : null;
     suppressWindows();
     const duration = play(event);
-    if (typeof window.spaNavigate === "function") window.spaNavigate(new URL(url, location.href));
-    else if (duration) setTimeout(() => location.assign(url), duration + 15);
-    else location.assign(url);
+    if (typeof window.spaNavigate === "function") {
+      const token = explicitRoute;
+      Promise.resolve(window.spaNavigate(target)).finally(() => {
+        if (explicitRoute === token) explicitRoute = null;
+      });
+    } else if (duration) setTimeout(() => location.assign(target), duration + 15);
+    else location.assign(target);
   }
   function report(message) {
     suppressWindows();
@@ -119,5 +138,7 @@
   document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
   document.addEventListener("keydown", unlock, true);
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  window.workspaceAudio = { play, toggle, syncControls, suppressWindows, windowEffect, navigate, report };
+  document.addEventListener("prenav", () => suppressWindows());
+  document.addEventListener("nav", routeChanged);
+  window.workspaceAudio = { play, toggle, unlock, syncControls, suppressWindows, windowEffect, navigate, report };
 })();
