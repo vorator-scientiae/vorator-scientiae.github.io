@@ -7,3 +7,9 @@ F4 abre directamente el archivo Markdown público de la nota en el editor de Git
 F6 reutiliza los enlaces de Quartz disponibles en la compilación, filtrando páginas ocultas/cifradas. F7 elige otra nota pública. F8 conserva la preferencia en localStorage: VGA predeterminado, EDIT.EXE (escritorio azul, panel gris y texto negro con colores VGA), CGA, verde, ámbar y primeras aproximaciones Chicago/Aero. Los temas alternativos no están limitados a VGA.
 
 No hay automatización issue → PR: requiere diseño de permisos y revisión explícita del propietario.
+
+## Sonidos de interfaz
+
+El botón «Sonido» de la barra inferior activa o desactiva los efectos. Están desactivados inicialmente; la elección se guarda localmente. El navegador puede requerir interacción previa para habilitar Web Audio. No se descargan grabaciones ni se usa un servidor.
+
+`quartz/static/workspace-audio.js` define las secuencias y los timbres de cada tema. Inicio: 880 → 440 Hz; abrir: 880 Hz; cerrar: 440 Hz; cambiar de ventana/pestaña: 660 Hz; aleatorio: 440 → 880 Hz; error: tres pulsos de 330 Hz. Se conserva la secuencia entre temas, con timbres distintos. Inicio y aleatorio tienen prioridad sobre el cierre de ventana; los errores interrumpen otros efectos. No se reproducen sonidos al mover el cursor, escribir o cambiar de pestaña del navegador. La pestaña oculta detiene los efectos. Un 404 puede sonar en navegación interna si el audio ya está habilitado; la reproducción automática en carga directa depende del navegador.

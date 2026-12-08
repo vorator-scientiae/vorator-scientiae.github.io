@@ -46,7 +46,7 @@ export async function editor(){
     const r=await fetch("https://raw.githubusercontent.com/vorator-scientiae/vorator-scientiae.github.io/v5/content/"+encodePath(path),{cache:"no-store",credentials:"omit",signal:controller.signal});
     if(!r.ok)throw Error("HTTP "+r.status);
     base=await r.text();
-  }catch(e){if(body.isConnected)status.textContent="No se pudo cargar el archivo: "+e.message+". Vuelve a abrir el editor.";return}
+  }catch(e){if(body.isConnected){status.textContent="No se pudo cargar el archivo: "+e.message+". Vuelve a abrir el editor.";window.workspaceAudio?.play("error");}return}
   if(!body.isConnected)return;
   let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||"null")}catch{}
   const area=el("textarea");area.value=typeof saved?.text==="string"?saved.text:base;area.setAttribute("aria-label","Markdown de "+path);area.spellcheck=false;area.rows=16;
@@ -70,7 +70,7 @@ export async function editor(){
     }
     copyPR.disabled=!changed()||conflict;gitEdit.hidden=!changed()||conflict
   }
-  for(const [name,label] of [["edit","Editar"],["preview","Vista previa básica"],["diff","Cambios"]])tabs.append(btn(label,()=>{mode=name;display()}));
+  for(const [name,label] of [["edit","Editar"],["preview","Vista previa básica"],["diff","Cambios"]])tabs.append(btn(label,()=>{if(mode!==name)window.workspaceAudio?.play("tab");mode=name;display()}));
   body.append(tabs,area,panel);
   const actions=el("div",undefined,"workspace-tool-actions");
   async function copy(value){

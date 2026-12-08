@@ -2,6 +2,7 @@
 (() => {
   if (window.__workspaceNavigation) return;
   window.__workspaceNavigation = true;
+  const audio = () => window.workspaceAudio;
   const icon = () => document.querySelector(".graph .global-graph-icon");
   function toggle() {
     const control = icon();
@@ -45,12 +46,24 @@
   // a jardín digital menu button immediately closes the freshly opened native overlay.
   document.addEventListener("click", e=>{
     const action = e.target.closest?.('[data-workspace-action]');
-    if (!action) return;
+    if (!action) {
+      const home = e.target.closest?.('a[data-workspace-key="F1"], a.workspace-brand, a#bsod-home');
+      if (home && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && audio()) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        closeWorkspace();
+        audio().navigate(home.href, "home");
+        return;
+      }
+      const tab = e.target.closest?.('[role="tab"]');
+      if (tab && tab.getAttribute("aria-selected") !== "true" && !tab.disabled) audio()?.play("tab");
+      return;
+    }
     e.preventDefault(); e.stopImmediatePropagation();
     dispatch(action.dataset.workspaceAction);
   },true);
   let loading;
   function dispatch(action) {
+    if(action==="audio"){audio()?.toggle();return;}
     if(action==="search"){toggleSearch();return;}
     if(action==="native-graph"){toggleGraph();return;}
     if(action==="reload"){location.reload();return;}
@@ -58,19 +71,26 @@
       let path;
       try{path=JSON.parse(document.body.dataset.workspace||"{}").path}catch{}
       if(typeof path!=="string"||!/\.md$/i.test(path)||path.includes("\\")||!path.split("/").every(x=>x&&x!=="."&&x!=="..")){
-        alert("Esta página no corresponde a una nota Markdown pública editable.");
+        if(audio()) audio().report("Esta página no corresponde a una nota Markdown pública editable.");
+        else alert("Esta página no corresponde a una nota Markdown pública editable.");
         return;
       }
       const url="https://github.com/vorator-scientiae/vorator-scientiae.github.io/edit/v5/content/"+path.split("/").map(encodeURIComponent).join("/");
+      audio()?.play("open");
       window.open(url,"_blank","noopener,noreferrer");
       return;
     }
     if(!["links","random","themes","graph"].includes(action))return;
-    if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
-    if(document.querySelector(".global-graph-outer.active")) toggle();
     const url = new URL("workspace-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
-    loading.then(module=>module.open(action)).catch(()=>alert("No se pudo cargar la herramienta. Recarga la página e inténtalo de nuevo."));
+    loading.then(module=>module.open(action,()=>{
+      if(action==="random") audio()?.suppressWindows();
+      if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
+      if(document.querySelector(".global-graph-outer.active")) toggle();
+    })).catch(()=>{
+      const message="No se pudo cargar la herramienta. Recarga la página e inténtalo de nuevo.";
+      if(audio()) audio().report(message); else alert(message);
+    });
   }
   window.addEventListener("keydown",e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
@@ -84,6 +104,34 @@
     }
   },true);
   const observer = new MutationObserver(sync);
+  // Compare actual visible windows, not clicks: this covers Esc, backdrop, native
+  // Quartz shortcuts and a tool being replaced by another without double tones.
+  function visibleWindow() {
+    const dialog = document.querySelector("dialog.workspace-tool[open]");
+    if (dialog) return "dialog:" + (dialog.querySelector("h2")?.textContent || "");
+    if (document.querySelector(".global-graph-outer.active")) return "graph";
+    if (document.querySelector(".search-container.active")) return "search";
+    return "";
+  }
+  let previousWindow = "", previous404 = false;
+  function syncAudio() {
+    const current = visibleWindow();
+    if (current !== previousWindow) {
+      audio()?.windowEffect(current ? (previousWindow ? "tab" : "open") : "close");
+      previousWindow = current;
+    }
+    const errorPage = !!document.querySelector(".bsod-404");
+    if (errorPage && !previous404) { audio()?.suppressWindows(); audio()?.play("error"); }
+    previous404 = errorPage;
+    audio()?.syncControls();
+  }
+  const audioObserver = new MutationObserver(records => {
+    const selector = "dialog.workspace-tool, .search-container, .global-graph-outer, .bsod-404";
+    if(records.some(record => record.type === "attributes"
+      ? record.target.matches?.(selector)
+      : [...record.addedNodes, ...record.removedNodes].some(node =>
+          node.nodeType === 1 && (node.matches(selector) || node.querySelector(selector))))) syncAudio();
+  });
   const measureDock = () => {
     const dock = document.querySelector(".workspace-bottom > .workspace-keys");
     if(dock) document.documentElement.style.setProperty("--workspace-keys-height", Math.ceil(dock.getBoundingClientRect().height)+"px");
@@ -92,12 +140,15 @@
   window.addEventListener("resize",measureDock);
   function watch(){
     observer.disconnect();
+    audioObserver.disconnect();
     dockObserver?.disconnect();
     const dock = document.querySelector(".workspace-bottom > .workspace-keys");
     if(dock) dockObserver?.observe(dock);
     measureDock();
     document.querySelectorAll(".global-graph-outer").forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["class"]}));
     sync();
+    if(document.body) audioObserver.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:["class","open"]});
+    syncAudio();
   }
   document.addEventListener("nav",watch);
   document.addEventListener("render",watch);

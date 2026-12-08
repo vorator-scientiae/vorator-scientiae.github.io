@@ -51,6 +51,7 @@ export function WorkspaceFooter({basePath}: {basePath: string}) {
       <button type="button" data-workspace-action="links" data-workspace-key="F6" aria-keyshortcuts="F6">F6 Enlaces</button>
       <button type="button" data-workspace-action="random" data-workspace-key="F7" aria-keyshortcuts="F7">F7 Aleatorio</button>
       <button type="button" data-workspace-action="themes" data-workspace-key="F8" aria-keyshortcuts="F8">F8 Temas</button>
+      <button type="button" data-workspace-action="audio" aria-pressed="false" aria-label="Activar sonidos de interfaz">♫ Sonido: OFF</button>
     </nav>
   </div>
 }

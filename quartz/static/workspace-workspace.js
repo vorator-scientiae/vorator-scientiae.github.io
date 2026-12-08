@@ -21,7 +21,7 @@ export function frame(title){
   if(dock){dock.setAttribute("aria-label","Atajos de funciones de la ventana");node.append(dock);}
   document.body.append(node);
   node.addEventListener("cancel",e=>{e.preventDefault();close()});
-  node.showModal();return body
+  node.showModal();window.workspaceAudio?.syncControls();return body
 }
 export function onClose(fn){dispose=fn}
 function relations(){
@@ -35,20 +35,37 @@ function relations(){
   }
   body.append(el("p","Relaciones internas de Quartz. No incluye enlaces externos ni notas privadas.","workspace-tool-hint"))
 }
-function random(){close();const notes=data().random||[];if(notes.length)location.assign(noteURL(notes[Math.floor(Math.random()*notes.length)]));else frame("F7 / ALEATORIO").append(el("p","No hay otras notas públicas."))}
+function random(){
+  const audio=window.workspaceAudio;
+  audio?.suppressWindows();
+  close();
+  const notes=data().random||[];
+  if(notes.length){
+    const url=noteURL(notes[Math.floor(Math.random()*notes.length)]);
+    if(audio)audio.navigate(url,"random");else location.assign(url);
+  }else{
+    frame("F7 / ALEATORIO").append(el("p","No hay otras notas públicas."));
+    audio?.play("error");
+  }
+}
 const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Frutiger Aero — cristal, cielo y naturaleza"]];
 function themePicker(){
   const body=frame("F8 / TEMAS"),status=el("p","","workspace-tool-hint");body.append(el("p","La preferencia se conserva en este navegador."));
   for(const [id,title] of themes){
     const label=el("label",undefined,"workspace-theme-option"),input=el("input");input.type="radio";input.name="workspace-theme";input.value=id;input.checked=(document.documentElement.dataset.workspaceTheme||"vga")===id;
-    input.addEventListener("change",()=>{document.documentElement.dataset.workspaceTheme=id;try{localStorage.setItem("workspace-theme",id)}catch{status.textContent="No se ha podido guardar la preferencia."}});
+    input.addEventListener("change",()=>{document.documentElement.dataset.workspaceTheme=id;window.workspaceAudio?.play("tab");try{localStorage.setItem("workspace-theme",id)}catch{status.textContent="No se ha podido guardar la preferencia.";window.workspaceAudio?.play("error")}});
     label.append(input,document.createTextNode(title));body.append(label)
   }
   body.append(status)
 }
-export async function open(action){
-  if(action==="graph"){if(dialog?.classList.contains("workspace-graph-dialog")){close();return;}const module=await import("./workspace-graph.js");return module.openGraph()}
-  if(action==="editor"){const module=await import("./workspace-editor.js");return module.editor()}
+export async function open(action,beforeOpen=()=>{}){
+  if(action==="graph"){
+    if(dialog?.classList.contains("workspace-graph-dialog")){beforeOpen();close();return;}
+    const module=await import("./workspace-graph.js");
+    beforeOpen();return module.openGraph()
+  }
+  if(action==="editor"){const module=await import("./workspace-editor.js");beforeOpen();return module.editor()}
+  beforeOpen();
   if(action==="links")return relations();
   if(action==="random")return random();
   if(action==="themes")return themePicker()

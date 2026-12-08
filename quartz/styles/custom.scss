@@ -319,7 +319,7 @@ body { padding-bottom: var(--workspace-keys-height); }
   border-top: 1px solid var(--workspace-border); border-bottom: 0; margin: 0;
 }
 .workspace-keys {
-  display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px;
+  display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px;
   box-sizing: border-box;
 }
 .workspace-keys a, .workspace-keys button {
@@ -330,6 +330,7 @@ body { padding-bottom: var(--workspace-keys-height); }
 @media (max-width: 900px) {
   :root { --workspace-keys-height: 110px; }
   .workspace-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .workspace-keys [data-workspace-action="audio"] { grid-column: 1 / -1; }
   .workspace-keys a, .workspace-keys button { font-size: 15px; }
 }
 /* Reserve screen space for the dock in native full-screen tools. */
