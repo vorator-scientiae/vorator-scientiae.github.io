@@ -22,25 +22,30 @@
   let active = [];
   let aeroSample, chicagoSample;
   function makeChicagoSample(context) {
-    // Original FM electric-piano/mallet patch, evoking mid-1990s PC sound cards.
-    // Mono PCM at 22.05 kHz with mild 12-bit quantization; no third-party sample.
-    const rate = 22050, length = Math.ceil(rate * .28), root = 660;
+    // Original 1990s-style electric piano / mallet PCM instrument.
+    // Bright hammer transient, warm sustained body, detuned tine and dry release.
+    const rate = 22050, length = Math.ceil(rate * .44), root = 660;
     const buffer = context.createBuffer(1, length, rate);
     const data = buffer.getChannelData(0);
     const tau = 2 * Math.PI;
-    let peak = 0, filtered = 0;
-    const lowpass = 1 - Math.exp(-tau * 4800 / rate);
+    let peak = 0, filtered = 0, seed = 19395, prevNoise = 0;
+    const lowpass = 1 - Math.exp(-tau * 4500 / rate);
     for (let i = 0; i < length; i++) {
       const t = i / rate, phase = tau * root * t;
-      const attack = 1 - Math.exp(-t / .0018);
-      const index = .22 + 1.65 * Math.exp(-t / .024);
-      const body = .74 * Math.exp(-t / .091) *
+      const attack = 1 - Math.exp(-t / .0016);
+      const index = .43 + 2.45 * Math.exp(-t / .044);
+      const body = .68 * Math.exp(-t / .19) *
         Math.sin(phase + index * Math.sin(phase * 2));
-      const tine = .19 * Math.exp(-t / .047) *
-        Math.sin(phase * 2.003 + .48 * Math.exp(-t / .026) * Math.sin(phase));
-      const strike = .075 * Math.exp(-t / .008) * Math.sin(phase * 4.12);
-      const fade = Math.min(1, (length - 1 - i) / (rate * .018));
-      filtered += lowpass * (attack * (body + tine + strike) - filtered);
+      const tine = .27 * Math.exp(-t / .11) *
+        Math.sin(phase * 1.006 + .9 * Math.exp(-t / .052) * Math.sin(phase * 3.01));
+      const octave = .18 * Math.exp(-t / .07) * Math.sin(phase * 2);
+      const hammer = .13 * Math.exp(-t / .018) * Math.sin(phase * 3.76);
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const noise = seed / 2147483648 - 1;
+      const click = .04 * (noise - prevNoise) * Math.exp(-t / .006);
+      prevNoise = noise;
+      const fade = Math.min(1, (length - 1 - i) / (rate * .025));
+      filtered += lowpass * (attack * (body + tine + octave + hammer + click) - filtered);
       data[i] = filtered * fade;
       peak = Math.max(peak, Math.abs(data[i]));
     }
@@ -57,10 +62,10 @@
     const ratio = frequency / 660;
     source.buffer = chicagoSample;
     source.playbackRate.value = ratio;
-    const tail = event === "error" ? .015 : .045;
+    const tail = event === "error" ? .022 : .115;
     const duration = Math.min(chicagoSample.duration / ratio, ms / 1000 + tail);
     const end = start + duration;
-    const level = event === "error" ? .105 : .115;
+    const level = event === "error" ? .12 : .15;
     envelope.gain.setValueAtTime(0, start);
     envelope.gain.linearRampToValueAtTime(level, start + .002);
     envelope.gain.setValueAtTime(level, end - tail);
@@ -182,7 +187,8 @@
     const theme = document.documentElement.dataset.workspaceTheme;
     const aero = theme === "aero", chicago = theme === "chicago";
     const duration = notes.reduce((sum, note) => sum + note[1], 0) + (notes.length - 1) * 20
-      + (aero ? (event === "error" ? 45 : 120) : chicago ? (event === "error" ? 15 : 45) : 0);
+      + (aero ? (event === "error" ? 45 : 120) : chicago ? (event === "error" ? 22 : 115) : 0)
+      + (chicago && event !== "error" ? (notes.length - 1) * 55 : 0);
     if (event === "error") errorUntil = Date.now() + duration;
     const schedule = () => {
       if (!enabled || id !== serial || context.state !== "running" || document.hidden) return;
@@ -192,7 +198,7 @@
         if (aero || chicago) {
           if (aero) playAeroNote(frequency, ms, start, event);
           else playChicagoNote(frequency, ms, start, event);
-          start += ms / 1000 + .02;
+          start += ms / 1000 + (chicago && event !== "error" ? .075 : .02);
           continue;
         }
         const oscillator = context.createOscillator(), envelope = context.createGain(), filter = context.createBiquadFilter();
@@ -276,5 +282,5 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   document.addEventListener("prenav", () => suppressWindows());
   document.addEventListener("nav", routeChanged);
-  window.workspaceAudio = { play, toggle, unlock, syncControls, suppressWindows, windowEffect, navigate, report };
+  window.workspaceAudio = { play, toggle, unlock, syncControls, suppressWindows, windowEffect, navigate, report, get enabled() { return enabled; }, revision: "chicago-2" };
 })();

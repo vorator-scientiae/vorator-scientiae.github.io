@@ -1,4 +1,4 @@
-import {data,el,btn,link,noteURL,frame} from "./workspace-workspace.js";
+import {data,el,btn,link,noteURL,frame} from "./workspace-workspace.js?v=chicago-2";
 const NS="http://www.w3.org/2000/svg";
 const svg=(name,attrs={})=>{const n=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n};
 const normalize=s=>String(s).replace(/^\/+|\/+$/g,"").replace(/(^|\/)index$/,"$1").replace(/\/$/,"");

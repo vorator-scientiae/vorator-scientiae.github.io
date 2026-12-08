@@ -56,15 +56,21 @@ function themePicker(){
     input.addEventListener("change",()=>{document.documentElement.dataset.workspaceTheme=id;window.workspaceAudio?.play("tab");try{localStorage.setItem("workspace-theme",id)}catch{status.textContent="No se ha podido guardar la preferencia.";window.workspaceAudio?.play("error")}});
     label.append(input,document.createTextNode(title));body.append(label)
   }
-  body.append(status)
+  const preview=btn("Probar sonido",()=>{
+    const audio=window.workspaceAudio;
+    if(!audio?.enabled){status.textContent="Activa el sonido en la barra inferior para escuchar la prueba.";return}
+    status.textContent="Prueba de sonido del tema seleccionado.";
+    audio.play("random");
+  });
+  body.append(preview,status)
 }
 export async function open(action,beforeOpen=()=>{}){
   if(action==="graph"){
     if(dialog?.classList.contains("workspace-graph-dialog")){beforeOpen();close();return;}
-    const module=await import("./workspace-graph.js");
+    const module=await import("./workspace-graph.js?v=chicago-2");
     beforeOpen();return module.openGraph()
   }
-  if(action==="editor"){const module=await import("./workspace-editor.js");beforeOpen();return module.editor()}
+  if(action==="editor"){const module=await import("./workspace-editor.js?v=chicago-2");beforeOpen();return module.editor()}
   beforeOpen();
   if(action==="links")return relations();
   if(action==="random")return random();

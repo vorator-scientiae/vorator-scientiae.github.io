@@ -81,7 +81,7 @@
       return;
     }
     if(!["links","random","themes","graph"].includes(action))return;
-    const url = new URL("workspace-workspace.js", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
+    const url = new URL("workspace-workspace.js?v=chicago-2", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
     loading.then(module=>module.open(action,()=>{
       if(action==="random") audio()?.suppressWindows();

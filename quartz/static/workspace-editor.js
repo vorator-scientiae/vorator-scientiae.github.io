@@ -1,4 +1,4 @@
-import {data,encodePath,noteURL,el,btn,link,frame,onClose} from "./workspace-workspace.js";
+import {data,encodePath,noteURL,el,btn,link,frame,onClose} from "./workspace-workspace.js?v=chicago-2";
 const repo="https://github.com/vorator-scientiae/vorator-scientiae.github.io";
 export function safePath(p){return typeof p==="string"&&/\.md$/i.test(p)&&!p.includes("\\")&&p.split("/").every(x=>x&&x!=="."&&x!=="..")}
 export function pending(text){
