@@ -854,3 +854,96 @@ html:root, html:root * {
     background: revert; border: revert; box-shadow: none;
   }
 }
+
+
+/* Chicago-only Windows 98 HTML Help. Kept separate from native Quartz search. */
+html[data-workspace-theme="chicago"] .workspace-chicago-help {
+  font: 13px "MS Sans Serif","WIN95FA",Tahoma,Arial,sans-serif;
+  color:#000; background:#c0c0c0; padding:3px;
+  width:min(1040px,calc(100vw - 18px)); max-width:none;
+  height:min(730px,calc(100dvh - var(--workspace-keys-height) - 16px));
+  max-height:calc(100dvh - var(--workspace-keys-height) - 16px);
+  border:1px solid #808080; box-shadow:inset 1px 1px #fff,inset -1px -1px #000;
+  overflow:hidden; border-radius:0;
+}
+.workspace-chicago-help::backdrop {background:#0008}
+.workspace-chicago-help .ch-help-shell {display:flex;flex-direction:column;height:100%;min-height:0}
+.workspace-chicago-help .ch-help-title {
+  color:#fff;background:#000080;display:flex;align-items:center;justify-content:space-between;
+  padding:3px 4px;gap:8px;min-height:28px;font-weight:bold
+}
+.workspace-chicago-help .ch-help-title-text {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.workspace-chicago-help button,.workspace-chicago-help .ch-help-open {
+  font:inherit; min-width:0; color:#000; background:#c0c0c0;
+  border:1px solid #808080;box-shadow:inset 1px 1px #fff,inset -1px -1px #404040;
+  border-radius:0; padding:5px 9px;min-height:32px;cursor:pointer;text-decoration:none;
+}
+.workspace-chicago-help button:active,.workspace-chicago-help .ch-help-open:active {
+  box-shadow:inset 1px 1px #808080,inset -1px -1px #fff
+}
+.workspace-chicago-help button:focus-visible,.workspace-chicago-help a:focus-visible,
+.workspace-chicago-help input:focus-visible {outline:1px dotted #000;outline-offset:-3px}
+.workspace-chicago-help button:disabled {color:#707070;cursor:default}
+.workspace-chicago-help .ch-help-close {font:bold 20px/1 Arial,sans-serif;min-height:23px;width:26px;padding:0}
+.workspace-chicago-help .ch-help-toolbar {display:flex;flex-wrap:wrap;gap:4px;padding:7px 4px;border-bottom:1px solid #808080}
+.workspace-chicago-help .ch-help-layout {display:grid;grid-template-columns:minmax(210px,35%) minmax(0,1fr);gap:5px;flex:1;min-height:0;padding:5px 2px 2px}
+.workspace-chicago-help .ch-help-sidebar,.workspace-chicago-help .ch-help-reader {
+  display:flex;flex-direction:column;min-width:0;min-height:0
+}
+.workspace-chicago-help .ch-help-sidebar {
+  background:#fff;border:1px solid #808080;box-shadow:inset 1px 1px #404040,inset -1px -1px #fff
+}
+.workspace-chicago-help .ch-help-tabs {display:flex;gap:2px;background:#c0c0c0;padding:3px 3px 0}
+.workspace-chicago-help .ch-help-tabs button {padding:6px 7px;min-height:32px}
+.workspace-chicago-help .ch-help-tabs button[aria-selected="true"] {background:#fff;box-shadow:inset 1px 1px #fff;border-bottom-color:#fff;font-weight:bold}
+.workspace-chicago-help .ch-help-query {background:#fff;padding:8px;border-bottom:1px solid #c0c0c0}
+.workspace-chicago-help .ch-help-query[hidden] {display:none}
+.workspace-chicago-help .ch-help-query label {display:flex;flex-direction:column;gap:5px}
+.workspace-chicago-help .ch-help-query input {
+  font:inherit;width:100%;color:#000;background:#fff;border:1px solid #808080;
+  box-shadow:inset 1px 1px #404040;min-height:30px;padding:4px
+}
+.workspace-chicago-help .ch-help-tree-heading {font-weight:bold;padding:7px 8px;border-bottom:1px solid #ddd}
+.workspace-chicago-help .ch-help-tree {flex:1;overflow:auto;list-style:none;padding:6px 4px;margin:0}
+.workspace-chicago-help .ch-help-tree ul {list-style:none;padding:0 0 0 15px;margin:0}
+.workspace-chicago-help .ch-help-tree li {margin:0;padding:0}
+.workspace-chicago-help .ch-help-tree summary {cursor:pointer;padding:7px 3px;overflow-wrap:anywhere}
+.workspace-chicago-help .ch-help-item {
+  display:block;width:100%;text-align:left;background:#fff;color:#000;box-shadow:none;
+  border:0;padding:6px 4px;min-height:30px;overflow-wrap:anywhere
+}
+.workspace-chicago-help .ch-help-item:hover {background:#e5e5e5}
+.workspace-chicago-help .ch-help-item.selected,
+.workspace-chicago-help .ch-help-item:focus-visible {background:#000080;color:#fff;outline:1px dotted #fff}
+.workspace-chicago-help .ch-help-count {padding:5px 8px;background:#c0c0c0;border-top:1px solid #808080}
+.workspace-chicago-help .ch-help-empty {padding:8px}
+.workspace-chicago-help .ch-help-reader {
+  background:#fff;border:1px solid #808080;box-shadow:inset 1px 1px #404040;
+  padding:0 12px;color:#000
+}
+.workspace-chicago-help .ch-help-path {padding:10px 0 2px;color:#555;overflow-wrap:anywhere}
+.workspace-chicago-help .ch-help-document-title {font:bold 21px/1.3 Georgia,serif;color:#000;margin:8px 0;border-bottom:1px solid #b0b0b0;padding-bottom:8px}
+.workspace-chicago-help .ch-help-document {flex:1;overflow:auto;min-height:0;line-height:1.55;font:15px/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.workspace-chicago-help .ch-help-document :is(h1,h2,h3,h4) {color:#000;font-family:Georgia,serif;margin:1em 0 .45em}
+.workspace-chicago-help .ch-help-document a {color:#000080;text-decoration:underline}
+.workspace-chicago-help .ch-help-document pre {white-space:pre-wrap;overflow-wrap:anywhere;background:#eee;color:#000;padding:8px}
+.workspace-chicago-help .ch-help-document table {display:block;max-width:100%;overflow:auto}
+.workspace-chicago-help .ch-help-status {background:#c0c0c0;border-top:1px solid #808080;padding:6px 8px;margin:0 -12px;font:12px Tahoma,Arial,sans-serif}
+.workspace-chicago-help .ch-help-mobile-topics {display:none}
+.workspace-chicago-help.ch-help-sidebar-hidden .ch-help-layout {grid-template-columns:minmax(0,1fr)}
+.workspace-chicago-help.ch-help-sidebar-hidden .ch-help-sidebar {display:none}
+@media (max-width:720px) {
+  html[data-workspace-theme="chicago"] .workspace-chicago-help {
+    width:calc(100vw - 8px);height:calc(100dvh - var(--workspace-keys-height) - 8px);
+    max-height:calc(100dvh - var(--workspace-keys-height) - 8px);margin:4px
+  }
+  .workspace-chicago-help .ch-help-toolbar {gap:2px;padding:4px}
+  .workspace-chicago-help .ch-help-toolbar button,.workspace-chicago-help .ch-help-open {padding:5px 6px}
+  .workspace-chicago-help .ch-help-layout {display:flex;flex-direction:column}
+  .workspace-chicago-help .ch-help-sidebar {flex:1}
+  .workspace-chicago-help .ch-help-reader {display:none;flex:1}
+  .workspace-chicago-help.ch-help-reading .ch-help-sidebar {display:none}
+  .workspace-chicago-help.ch-help-reading .ch-help-reader {display:flex}
+  .workspace-chicago-help .ch-help-mobile-topics {display:block;align-self:flex-start;margin-top:8px}
+  .workspace-chicago-help .ch-help-document-title {font-size:19px}
+}
