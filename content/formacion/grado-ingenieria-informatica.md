@@ -119,7 +119,6 @@ Universidad Nacional de Educación a Distancia ([UNED](https://www.uned.es/)), t
 
 - [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]]
 
-- [[formacion/ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
 - [[productividad/kanban|Kanban]]
 - [[productividad/gantt|Diagrama de Gantt]]
 - [[productividad/timeboxing|Timeboxing]]
@@ -130,6 +129,15 @@ Este índice personal será el punto de partida para desarrollar notas de estudi
 
 -->
 
+
+## Bibliografía docente de Introducción a la Ingeniería de Software
+
+Según la guía pública 2026/2027 (no se han consultado los manuales íntegros):
+
+- Texto base: Sebastián Rubén Gómez Palomo y Eduardo Antonio Moraleda Gil, *Aproximación a la ingeniería del software*, 2.ª edición, CERASA, 2019. ISBN 9788499613291.
+- Bibliografía complementaria: Roger S. Pressman, *Ingeniería del software: un enfoque práctico*, 7.ª edición, 2010 (ISBN 9786071503145); Ian Sommerville, *Ingeniería del software*, 7.ª edición (ISBN 9788478290741).
+
+La bibliografía de Diseño del Software y Pruebas de Software puede consultarse en sus guías enlazadas arriba. La de Gestión de Proyectos Informáticos se recoge en [[formacion/gestion-de-proyectos-informaticos|su nota específica]].
 
 ## Referencias
 
