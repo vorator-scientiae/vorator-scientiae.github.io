@@ -2,7 +2,7 @@
 graphColor: "#c19bed"
 graphParent: "index"
 graphIcon: "book"
-reviewed: false
+reviewed: true
 title: Aficiones
 ---
 ## Aficiones y áreas de interés
