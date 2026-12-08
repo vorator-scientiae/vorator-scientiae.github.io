@@ -177,6 +177,18 @@
   },true);
   let loading;
   function dispatch(action) {
+    if(action==="test-404"){
+      if(document.querySelector(".bsod-404"))return;
+      audio()?.unlock();audio()?.suppressWindows();closeWorkspace();
+      const root=(document.body.dataset.basepath||"").replace(/\/$/,"");
+      const target=new URL(root+"/__workspace-404-test__",location.origin);
+      if(typeof window.spaNavigate==="function") {
+        // Fetch the real missing URL through Quartz so AudioContext survives.
+        window.spaNavigate(target);
+      } else if(audio()) audio().navigate(target,"error");
+      else location.assign(target);
+      return;
+    }
     if(action==="audio"){audio()?.toggle();return;}
     if(action==="search"){toggleSearch();return;}
     if(action==="native-graph"||action==="graph"){toggleGraph();return;}
@@ -197,7 +209,7 @@
     }
     if(!["links","random","themes"].includes(action))return;
     closeGraphSettings();
-    const url = new URL("workspace-workspace.js?v=native-graph-1", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
+    const url = new URL("workspace-workspace.js?v=theme-controls-2", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
     loading.then(module=>module.open(action,()=>{
       if(action==="random") audio()?.suppressWindows();
@@ -215,15 +227,7 @@
     if(key==="F9" && !document.querySelector(".bsod-404")){
       e.preventDefault(); e.stopImmediatePropagation();
       if(e.repeat)return;
-      const root=(document.body.dataset.basepath||"").replace(/\/$/,"");
-      const target=new URL(root+"/__workspace-404-test__",location.origin);
-      audio()?.unlock();
-      audio()?.suppressWindows();
-      if(typeof window.spaNavigate==="function") {
-        // Fetch the real missing URL through Quartz so AudioContext survives.
-        window.spaNavigate(target);
-      } else if(audio()) audio().navigate(target,"error");
-      else location.assign(target);
+      dispatch("test-404");
       return;
     }
     // A 404 fetched by the SPA may not execute its inline keyboard handler.

@@ -2,8 +2,8 @@
 (() => {
   if (window.workspaceAudio) return;
   const key = "workspace-audio:v1";
-  let enabled = false;
-  try { enabled = localStorage.getItem(key) === "on"; } catch {}
+  let enabled = true;
+  try { enabled = localStorage.getItem(key) !== "off"; } catch {}
   const sequences = {
     home: [[880, 70], [440, 70]],
     open: [[880, 80]],

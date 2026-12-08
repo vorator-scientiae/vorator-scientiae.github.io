@@ -58,11 +58,14 @@ function themePicker(){
   }
   const preview=btn("Probar sonido",()=>{
     const audio=window.workspaceAudio;
-    if(!audio?.enabled){status.textContent="Activa el sonido en la barra inferior para escuchar la prueba.";return}
+    if(!audio?.enabled){status.textContent="Activa el sonido en esta ventana para escuchar la prueba.";return}
     status.textContent="Prueba de sonido del tema seleccionado.";
     audio.play("random");
   });
-  body.append(preview,status)
+  const toggle=el("button","♫ Sonido: ON");toggle.type="button";toggle.dataset.workspaceAction="audio";
+  const test404=el("button","F9 Probar error 404");test404.type="button";test404.dataset.workspaceAction="test-404";
+  const actions=el("div",undefined,"workspace-tool-actions");actions.append(toggle,preview,test404);
+  body.append(actions,status);window.workspaceAudio?.syncControls();
 }
 export async function open(action,beforeOpen=()=>{}){
   if(action==="editor"){const module=await import("./workspace-editor.js?v=chicago-2");beforeOpen();return module.editor()}
