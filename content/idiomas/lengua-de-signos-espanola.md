@@ -1,6 +1,6 @@
 ---
 graphColor: "#c19bed"
-graphParent: "hobbies"
+graphParent: "index"
 title: Lengua de signos española (LSE)
 description: Introducción a la gramática, el léxico y los recursos de aprendizaje de la LSE.
 reviewed: false
@@ -95,7 +95,7 @@ La LSE se relaciona con la accesibilidad de interfaces, los contenidos multimedi
 
 Esta nota es introductoria y no acredita el dominio de la LSE. Se recomienda contrastarla con formación impartida por profesionales cualificados y con los recursos audiovisuales de la comunidad sorda.
 
-[[hobbies|Aficiones]] · [[tecnologia|Tecnología]] · [[revision-editorial|Revisión editorial]]
+[[revision-editorial|Revisión editorial]]
 
 ## Referencias
 - [lengua de signos catalana](https://es.wikipedia.org/wiki/Lengua_de_signos_catalana)

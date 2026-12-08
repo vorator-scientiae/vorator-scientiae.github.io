@@ -19,10 +19,8 @@ Ejemplo parcial de la estructura existente:
 ```text
 content/
 ├── index.md
-├── tecnologia.md
 ├── proyectos.md
 ├── laboratorio.md
-├── hobbies.md
 ├── identidad.md
 ├── curriculum.md
 ├── roadmap.md
@@ -48,7 +46,7 @@ Estas categorías describen la función editorial de cada página. No constituye
 | Tipo | Función | Ejemplo |
 | --- | --- | --- |
 | Inicio | Punto de entrada y directorio de secciones | [[index|Inicio]] |
-| Sección principal | Agrupar grandes áreas temáticas | [[tecnologia]], [[hobbies]] |
+| Sección principal | Agrupar grandes áreas temáticas | [[proyectos]], [[ferrocarril/index|Ferrocarril y Metro]] |
 | Índice temático | Presentar un área y enlazar sus notas | [[productividad/index|Productividad y gestión del tiempo]] |
 | Nota de conocimiento | Desarrollar un concepto con ejemplos y referencias | [[productividad/kanban|Kanban]] |
 | Portfolio | Presentar trayectoria y proyectos | [[curriculum]], [[proyectos]] |
@@ -67,7 +65,7 @@ Un archivo contiene dos partes: el frontmatter YAML, delimitado por tres guiones
 title: Ejemplo de nota
 description: Descripción breve del contenido.
 reviewed: false
-graphParent: tecnologia
+graphParent: proyectos
 graphColor: "#6aa9ff"
 graphIcon: code
 tags:
@@ -84,7 +82,7 @@ Aplicación práctica.
 
 ## Notas relacionadas
 
-[[tecnologia|Tecnología]]
+[[proyectos|Proyectos]]
 
 ## Referencias
 

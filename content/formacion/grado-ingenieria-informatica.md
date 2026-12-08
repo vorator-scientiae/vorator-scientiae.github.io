@@ -1,7 +1,7 @@
 ---
 reviewed: true
 graphColor: "#73bc8c"
-graphParent: "tecnologia"
+graphParent: "index"
 graphIcon: "book"
 aliases:
   - grado-ingenieria-informatica
@@ -126,7 +126,6 @@ Universidad Nacional de Educación a Distancia ([UNED](https://www.uned.es/)), t
 - [[productividad/kanban|Kanban]]
 - [[productividad/gantt|Diagrama de Gantt]]
 - [[productividad/timeboxing|Timeboxing]]
-- [[tecnologia|Tecnología]]
 - [[curriculum|Currículum]]
 
 Este índice personal será el punto de partida para desarrollar notas de estudio por asignatura, conceptos y bibliografía, sin publicar materiales docentes protegidos ni datos personales de expediente.

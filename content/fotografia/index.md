@@ -1,7 +1,7 @@
 ---
 title: Fotografía
 description: Experimentación con la luz, el tiempo de exposición, la composición y el revelado digital.
-graphParent: hobbies
+graphParent: "index"
 graphColor: "#c19bed"
 graphIcon: camera
 reviewed: false
@@ -160,7 +160,7 @@ En preparación. Aquí incorporaré fotografías propias y, cuando disponga de l
 
 Cada fotografía podrá acompañarse de una ficha con título, imagen, tiempo de exposición, apertura, ISO, focal, intención compositiva y ajustes de edición relevantes. Los datos desconocidos se omitirán. Para publicar en la web conviene utilizar copias optimizadas, texto alternativo descriptivo y revisar los metadatos EXIF, especialmente la geolocalización.
 
-[[hobbies|Aficiones]] · [[index|Inicio]]
+[[index|Inicio]]
 
 ## Referencias
 - [apertura](https://es.wikipedia.org/wiki/Apertura)

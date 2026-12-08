@@ -111,7 +111,6 @@ Pensamiento analítico, resolución de problemas, aprendizaje autónomo, adaptab
 ## Explorar el jardín digital
 
 - [[identidad|Sobre mí]]
-- [[tecnologia|Tecnología]]
 - [[proyectos|Proyectos]]
 - [[laboratorio|Laboratorio]]
 - [[index|Inicio]]

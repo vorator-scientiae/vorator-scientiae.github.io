@@ -1,6 +1,6 @@
 ---
 graphColor: "#e68279"
-graphParent: "hobbies"
+graphParent: "index"
 graphIcon: "train"
 reviewed: false
 title: Ferrocarril y Metro
@@ -21,4 +21,4 @@ tags: [ferrocarril, transporte, aficiones]
 - [ ] Historia del material rodante de Madrid.
 - [ ] Diferencias entre Metro, Cercanías, alta velocidad y metro ligero.
 
-[[hobbies|Aficiones]] · [[tecnologia|Tecnología]] · [[/index|Inicio]]
+[[/index|Inicio]]

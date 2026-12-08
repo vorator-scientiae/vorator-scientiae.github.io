@@ -111,8 +111,6 @@ Las siguientes son propuestas abiertas, no decisiones definitivas.
 - [[index|Inicio]]
 - [[proyectos|Proyectos]]
 - [[laboratorio|Laboratorio]]
-- [[tecnologia|Tecnología]]
-- [[hobbies|Aficiones]]
 
 ## Referencias técnicas
 
