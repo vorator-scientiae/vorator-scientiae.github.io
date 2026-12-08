@@ -7,6 +7,9 @@ title: Tecnología
 ---
 ## Formación y conocimientos técnicos
 
+> [!warn] Emmmm...
+> Esta página está mal generada. Y no la borro porque inicialmente consideraba este nodo como interesante...
+
 - [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 - [[formacion/ingenieria-del-software|Ingeniería del software: asignaturas y bibliografía]]
 - [[productividad/kanban|Kanban]]
