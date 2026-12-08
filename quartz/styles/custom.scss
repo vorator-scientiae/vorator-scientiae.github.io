@@ -764,9 +764,93 @@ html:root[data-workspace-theme="chicago"] {
   button.search-button:active, .explorer button:active, .graph button:active, .toc button:active {
     box-shadow: var(--chicago-sunken);
   }
-  * { scrollbar-color: auto; }
-  ::-webkit-scrollbar { width: 16px; height: 16px; }
-  ::-webkit-scrollbar-track { background: #dfdfdf; }
-  ::-webkit-scrollbar-thumb { background: #c0c0c0; box-shadow: var(--chicago-raised); }
-  ::-webkit-scrollbar-corner { background: #c0c0c0; }
+
+}
+
+
+/* Theme-specific scrollbars: native scrolling, shared tokens for every scroll container. */
+html:root {
+  --scroll-track: #0000aa;
+  --scroll-thumb: #aaaaaa;
+  --scroll-hover: #ffffff;
+  --scroll-edge: #000000;
+  --scroll-track-art: repeating-linear-gradient(0deg, #0000aa 0 2px, #000000 2px 4px);
+  --scroll-thumb-art: linear-gradient(#aaaaaa, #aaaaaa);
+  --scroll-shadow: inset 1px 1px #ffffff, inset -1px -1px #555555;
+  --scroll-radius: 0px;
+  --scroll-size: 16px;
+}
+html:root[data-workspace-theme="edit"] {
+  --scroll-track: #c0c0c0; --scroll-thumb: #0000aa; --scroll-hover: #5555ff;
+  --scroll-edge: #000000;
+  --scroll-track-art: repeating-linear-gradient(0deg, #c0c0c0 0 2px, #aaaaaa 2px 4px);
+  --scroll-thumb-art: linear-gradient(#0000aa, #0000aa);
+  --scroll-shadow: none;
+}
+html:root[data-workspace-theme="cga"] {
+  --scroll-track: #000000; --scroll-thumb: #55ffff; --scroll-hover: #ffffff;
+  --scroll-edge: #ff55ff;
+  --scroll-track-art: repeating-linear-gradient(0deg, #000000 0 3px, #aa00aa 3px 4px);
+  --scroll-thumb-art: linear-gradient(#55ffff, #55ffff);
+  --scroll-shadow: none;
+}
+html:root[data-workspace-theme="green"] {
+  --scroll-track: #000000; --scroll-thumb: #55ff55; --scroll-hover: #c6ffc6;
+  --scroll-edge: #003b00; --scroll-size: 12px;
+  --scroll-track-art: repeating-linear-gradient(0deg, #000000 0 3px, #003b00 3px 4px);
+  --scroll-thumb-art: linear-gradient(#55ff55, #55ff55);
+  --scroll-shadow: inset 0 0 0 1px #00aa00;
+}
+html:root[data-workspace-theme="amber"] {
+  --scroll-track: #000000; --scroll-thumb: #ffbf55; --scroll-hover: #ffe2aa;
+  --scroll-edge: #442900; --scroll-size: 12px;
+  --scroll-track-art: repeating-linear-gradient(0deg, #000000 0 3px, #442900 3px 4px);
+  --scroll-thumb-art: linear-gradient(#ffbf55, #ffbf55);
+  --scroll-shadow: inset 0 0 0 1px #aa5500;
+}
+html:root[data-workspace-theme="chicago"] {
+  --scroll-track: #dfdfdf; --scroll-thumb: #808080; --scroll-hover: #dfdfdf;
+  --scroll-edge: #808080;
+  --scroll-track-art: repeating-conic-gradient(#ffffff 0% 25%, #c0c0c0 0% 50%) 0 0 / 4px 4px;
+  --scroll-thumb-art: linear-gradient(#c0c0c0, #c0c0c0);
+  --scroll-shadow: var(--chicago-raised);
+}
+html:root[data-workspace-theme="aero"] {
+  --scroll-track: #e8f4ff; --scroll-thumb: #397cb4; --scroll-hover: #8ed8f5;
+  --scroll-edge: #739cc3; --scroll-radius: 8px; --scroll-size: 14px;
+  --scroll-track-art: linear-gradient(90deg, #d4e9fa, #ffffff, #d4e9fa);
+  --scroll-thumb-art: linear-gradient(90deg, #d5f4ff, #78c4eb 48%, #397cb4 52%, #8ed8f5);
+  --scroll-shadow: inset 0 0 0 1px #ffffffaa;
+}
+/* Standard fallback (Firefox); reset in WebKit so custom geometry is not suppressed. */
+html:root, html:root * {
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  scrollbar-width: auto;
+}
+@supports selector(::-webkit-scrollbar) {
+  html:root, html:root * { scrollbar-color: auto; scrollbar-width: auto; }
+  html:root ::-webkit-scrollbar, html:root::-webkit-scrollbar {
+    width: var(--scroll-size); height: var(--scroll-size);
+  }
+  html:root ::-webkit-scrollbar-track, html:root::-webkit-scrollbar-track {
+    background: var(--scroll-track-art); border: 1px solid var(--scroll-edge);
+  }
+  html:root ::-webkit-scrollbar-thumb, html:root::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb-art); border: 1px solid var(--scroll-edge);
+    border-radius: var(--scroll-radius); box-shadow: var(--scroll-shadow);
+  }
+  html:root ::-webkit-scrollbar-thumb:hover, html:root::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-hover);
+  }
+  html:root ::-webkit-scrollbar-corner, html:root::-webkit-scrollbar-corner {
+    background: var(--scroll-track);
+  }
+}
+@media (forced-colors: active) {
+  html:root, html:root * { scrollbar-color: auto; scrollbar-width: auto; }
+  html:root ::-webkit-scrollbar, html:root::-webkit-scrollbar { width: auto; height: auto; }
+  html:root ::-webkit-scrollbar-thumb, html:root::-webkit-scrollbar-thumb,
+  html:root ::-webkit-scrollbar-track, html:root::-webkit-scrollbar-track {
+    background: revert; border: revert; box-shadow: none;
+  }
 }
