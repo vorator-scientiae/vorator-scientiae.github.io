@@ -35,7 +35,7 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
         <p>Esa página que has solicitado no existe... todavía.</p>
         <p>Si crees que debería existir, <a id="bsod-issue" href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">crea una incidencia en el repositorio</a> y la investigaré.</p>
         <img src={baseDir.replace(/\/?$/, "/") + "static/Pixel-Art-Figur%20mit%20Kapuze%20und%20Ordnern.png"} alt="Personaje con capucha y mascarilla encogiéndose de hombros entre hojas y carpetas" />
-        <p>* <a href={baseDir} id="bsod-back">Pulsa ESC para volver a la página anterior.</a></p>
+        <p>* <a href="#" id="bsod-back">Pulsa ESC para volver a la página anterior.</a></p>
         <p>* <a href={baseDir} id="bsod-home">Pulsa cualquier otra tecla para volver al inicio.</a></p>
         <p>* <a id="bsod-issue-key" href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">Pulsa ENTER para crear una incidencia.</a></p>
         <p class="bsod-end">Presiona cualquier tecla para continuar _</p>
@@ -59,25 +59,25 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
             issue.href = issueKey.href = issueUrl.href;
           }
           function goBack() {
-            var home = document.getElementById("bsod-home");
-            if (window.history.length > 1) window.history.back();
-            else if (home) window.location.replace(home.href);
+            window.history.back();
           }
           var back = document.getElementById("bsod-back");
           if (back) back.addEventListener("click", function(event) {
             event.preventDefault();
             goBack();
           });
+          window.addEventListener("keydown", function(event) {
+            if (event.key !== "Escape" || !document.querySelector(".bsod-404")) return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (!event.repeat && !event.isComposing) goBack();
+          }, true);
           document.addEventListener("keydown", function(event) {
             var home = document.getElementById("bsod-home");
             var report = document.getElementById("bsod-issue");
             if (!home || !report || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             if (["Tab", "Shift", "Control", "Alt", "Meta", "CapsLock", "NumLock", "ScrollLock", "AltGraph", "Fn", "ContextMenu"].includes(event.key) || /^F[0-9]+$/.test(event.key)) return;
-            if (event.key === "Escape") {
-              event.preventDefault();
-              goBack();
-              return;
-            }
+            if (event.key === "Escape") return;
             if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
             event.preventDefault();
             window.location.assign(event.key === "Enter" ? report.href : home.href);
