@@ -32,10 +32,11 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
         <h1><span>Vorator Scientiae</span></h1>
         <p>Se ha producido un error 404: PAGE_NOT_FOUND.</p>
         <p>Esa página que has solicitado no existe... todavía.</p>
-        <p>Si crees que debería existir, <a href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">crea una incidencia en el repositorio</a> y la investigaré.</p>
+        <p>Si crees que debería existir, <a id="bsod-issue" href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">crea una incidencia en el repositorio</a> y la investigaré.</p>
         <img src={baseDir.replace(/\/?$/, "/") + "static/Pixel-Art-Figur%20mit%20Kapuze%20und%20Ordnern.png"} alt="Personaje con capucha y mascarilla encogiéndose de hombros entre hojas y carpetas" />
-        <p>* <a href={baseDir} id="bsod-home">Pulsa ENTER para volver al inicio.</a></p>
-        <p class="bsod-end">Presiona ENTER para continuar _</p>
+        <p>* <a href={baseDir} id="bsod-home">Pulsa cualquier otra tecla para volver al inicio.</a></p>
+        <p>* <a id="bsod-issue-key" href="https://github.com/vorator-scientiae/vorator-scientiae.github.io/issues/new">Pulsa ENTER para crear una incidencia.</a></p>
+        <p class="bsod-end">Presiona cualquier tecla para continuar _</p>
       </div>
       <script
         dangerouslySetInnerHTML={{
@@ -46,12 +47,23 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
               document.documentElement.dataset.workspaceTheme = storedTheme;
             }
           } catch (_) {}
+          var issue = document.getElementById("bsod-issue");
+          var issueKey = document.getElementById("bsod-issue-key");
+          if (issue && issueKey) {
+            var requestedPage = window.location.origin + window.location.pathname;
+            var issueUrl = new URL(issue.href);
+            issueUrl.searchParams.set("title", "Página no encontrada: " + window.location.pathname);
+            issueUrl.searchParams.set("body", "Página solicitada: " + requestedPage + "\\n\\nMotivo por el que debería existir:\\n");
+            issue.href = issueKey.href = issueUrl.href;
+          }
           document.addEventListener("keydown", function(event) {
             var home = document.getElementById("bsod-home");
-            if (home && event.key === "Enter" && !event.defaultPrevented && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && (document.activeElement === document.body || document.activeElement === document.documentElement)) {
-              event.preventDefault();
-              window.location.assign(home.href);
-            }
+            var report = document.getElementById("bsod-issue");
+            if (!home || !report || event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            if (["Tab", "Shift", "Control", "Alt", "Meta", "CapsLock", "NumLock", "ScrollLock", "AltGraph", "Fn", "ContextMenu"].includes(event.key) || /^F[0-9]+$/.test(event.key)) return;
+            if (document.activeElement !== document.body && document.activeElement !== document.documentElement) return;
+            event.preventDefault();
+            window.location.assign(event.key === "Enter" ? report.href : home.href);
           });
           if (typeof fetchData !== "undefined") {
             fetchData.then(function(index) {
