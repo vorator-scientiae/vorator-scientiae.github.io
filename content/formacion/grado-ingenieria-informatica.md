@@ -1,7 +1,11 @@
 ---
 reviewed: true
+graphColor: "#73bc8c"
+graphParent: "tecnologia"
+graphIcon: "book"
 aliases:
   - grado-ingenieria-informatica
+  - formacion/index
 title: Grado en Ingeniería Informática — UNED
 description: Asignaturas superadas en mi grado de Ingeniería Informática y enlaces a las guías docentes oficiales.
 tags: [uned, ingenieria-informatica, formacion]

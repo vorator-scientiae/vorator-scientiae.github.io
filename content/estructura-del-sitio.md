@@ -30,8 +30,8 @@ content/
 ├── licencias.md
 ├── estructura-del-sitio.md
 ├── formacion/
-│   ├── index.md
-│   └── grado-ingenieria-informatica.md
+│   ├── grado-ingenieria-informatica.md
+│   └── gestion-de-proyectos-informaticos.md
 ├── productividad/
 │   ├── index.md
 │   └── kanban.md
@@ -49,7 +49,7 @@ Estas categorías describen la función editorial de cada página. No constituye
 | --- | --- | --- |
 | Inicio | Punto de entrada y directorio de secciones | [[index|Inicio]] |
 | Sección principal | Agrupar grandes áreas temáticas | [[tecnologia]], [[hobbies]] |
-| Índice temático | Presentar un área y enlazar sus notas | [[formacion/index|Formación académica]] |
+| Índice temático | Presentar un área y enlazar sus notas | [[productividad/index|Productividad y gestión del tiempo]] |
 | Nota de conocimiento | Desarrollar un concepto con ejemplos y referencias | [[productividad/kanban|Kanban]] |
 | Portfolio | Presentar trayectoria y proyectos | [[curriculum]], [[proyectos]] |
 | Laboratorio | Reservar espacio para experimentos | [[laboratorio]] |
@@ -142,6 +142,8 @@ Los bloques de código documentan ejemplos; no implican ejecución automática.
 ## Convenciones según el contenido
 
 ### Índices y secciones
+
+**No crear páginas que únicamente actúen como intermediarias cuando existe otra página que cumple mejor esa función.** Las carpetas pueden organizar archivos sin requerir un índice editorial propio. Los índices deben aportar una organización temática diferenciada.
 
 Introducción breve, enlaces a notas existentes y navegación hacia áreas superiores. Una carpeta puede disponer de un archivo `index.md` propio. La portada general se mantiene en `content/index.md`.
 
