@@ -8,10 +8,11 @@ const NotFound: QuartzComponent = ({ cfg, ctx }: QuartzComponentProps) => {
   return (
     <article class="bsod-404">
       <style>{`
-        .bsod-404 { --bsod-bg: #0000aa; --bsod-fg: #ffffff; --bsod-label: #c0c0c0; position: fixed; inset: 0; z-index: 2147483647; overflow: auto; box-sizing: border-box; background: var(--bsod-bg) !important; color: var(--bsod-fg); font: 18px/1.5 "Lucida Console", "Courier New", monospace; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+        .bsod-404 { --bsod-bg: #0000aa; --bsod-fg: #ffffff; --bsod-label: #c0c0c0; position: fixed; inset: 0; z-index: 2147483647; overflow: auto; box-sizing: border-box; background: var(--bsod-bg) !important; color: var(--bsod-fg); font: 18px/1.5 "IBM VGA 8x16", "Courier New", monospace; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
         html:has(.bsod-404), html:has(.bsod-404) body { background: #0000aa !important; }
         html[data-workspace-theme="green"]:has(.bsod-404), html[data-workspace-theme="green"]:has(.bsod-404) body { background: #000000 !important; }
         html[data-workspace-theme="amber"]:has(.bsod-404), html[data-workspace-theme="amber"]:has(.bsod-404) body { background: #000000 !important; }
+        .bsod-404, .bsod-404 * { font-family: "IBM VGA 8x16", "Courier New", monospace !important; }
         .bsod-404 .bsod-content { width: min(100%, 760px); margin: auto; }
         .bsod-404 h1 { font: inherit; font-weight: bold; text-align: center; color: var(--bsod-fg); margin: 0 0 24px; }
         .bsod-404 h1 span { background: var(--bsod-label); color: var(--bsod-bg); padding: 2px 12px; }
