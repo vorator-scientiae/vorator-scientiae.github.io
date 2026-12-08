@@ -42,18 +42,16 @@ export function WorkspaceReviewIndex(props: QuartzComponentProps) {
     .sort((a,b) => String(metadata(a).title ?? a.slug).localeCompare(String(metadata(b).title ?? b.slug), "es"))
   const reviewed = files.filter(isReviewed)
   const pending = files.filter(isPendingReview)
-  const unspecified = files.filter(f => !isReviewed(f) && !isPendingReview(f))
+  const total = reviewed.length + pending.length
   const list = (items: QuartzPluginData[]) => items.length
     ? <ul>{items.map(f => <li key={f.slug}><a href={root + "/" + simplifySlug(f.slug!)}>{String(metadata(f).title ?? f.slug)}</a></li>)}</ul>
     : <p>No hay páginas en este estado.</p>
   return <section class="workspace-review-index" aria-label="Registro de revisión editorial">
     <h2>Registro de revisión humana</h2>
-    <p>{reviewed.length} de {files.length} notas revisadas ({files.length ? Math.round(reviewed.length / files.length * 100) : 0}%).</p>
+    <p>{reviewed.length} de {total} notas revisadas ({total ? Math.round(reviewed.length / total * 100) : 0}%).</p>
     <h3>[!] Pendientes de revisión ({pending.length})</h3>
     {list(pending)}
     <h3>[✓] Páginas revisadas ({reviewed.length})</h3>
     {list(reviewed)}
-    <h3>Sin estado de revisión declarado ({unspecified.length})</h3>
-    {list(unspecified)}
   </section>
 }
