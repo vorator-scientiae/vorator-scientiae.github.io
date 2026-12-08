@@ -13,7 +13,120 @@
     }
     control.click();
   }
-  function closeWorkspace() { window.workspaceTools?.close(); }
+
+  // Personalize the actual native graph (graph 1.0.10 reads data-cfg and
+  // Obsidian-compatible color classes on every render).
+  const graphKey = "workspace-native-graph:v1";
+  const graphFields = [
+    ["depth","Profundidad",-1,6,1],
+    ["linkDistance","Distancia entre nodos",10,150,5],
+    ["repelForce","Repulsión",0,3,.1],
+    ["centerForce","Atracción al centro",0,1,.05],
+    ["fontSize","Tamaño de etiquetas",.3,1.8,.1],
+    ["opacityScale","Visibilidad de etiquetas al hacer zoom",0,3,.1],
+    ["showTags","Mostrar etiquetas (#tags)"],
+    ["focusOnHover","Resaltar vecinos al señalar"],
+    ["enableRadial","Distribución radial"]
+  ];
+  const colorFields = [
+    ["fill","Nodos","#aaaaaa"],["fill-focused","Nota actual","#55ffff"],
+    ["fill-tag","Etiquetas","#ffff55"],["line","Enlaces","#555555"],
+    ["line-highlight","Enlaces resaltados","#aaaaaa"],["text","Texto","#ffffff"]
+  ];
+  const bases = new WeakMap();
+  let graphSettingsDialog = null;
+  function readGraphPrefs() {
+    try { return JSON.parse(localStorage.getItem(graphKey)||"{}") || {}; } catch { return {}; }
+  }
+  function baseConfig(container) {
+    if (!bases.has(container)) {
+      try { bases.set(container,JSON.parse(container.dataset.cfg||"{}")); } catch { bases.set(container,{}); }
+    }
+    return bases.get(container);
+  }
+  function applyGraphPrefs(prefs=readGraphPrefs()) {
+    document.querySelectorAll(".global-graph-container[data-cfg]").forEach(container=>{
+      const cfg={...baseConfig(container)};
+      for(const [key,,min,max] of graphFields) {
+        const value=prefs[key];
+        if(min===undefined ? typeof value==="boolean" : typeof value==="number"&&Number.isFinite(value)&&value>=min&&value<=max) cfg[key]=value;
+      }
+      container.dataset.cfg=JSON.stringify(cfg);
+    });
+    let style=document.getElementById("workspace-native-graph-colors");
+    if(!style){style=document.createElement("style");style.id="workspace-native-graph-colors";document.head.append(style);}
+    style.textContent=prefs.custom===true ? colorFields.map(([key])=>{
+      const value=prefs.colors?.[key];
+      return typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value) ? ".global-graph-container .graph-view.color-"+key+" {color:"+value+" !important;}" : "";
+    }).join("\n") : "";
+  }
+  function closeGraphSettings() {
+    if(!graphSettingsDialog)return;
+    const dialog=graphSettingsDialog;
+    graphSettingsDialog=null;
+    dialog.close();
+    dialog.remove();
+    document.querySelector(".global-graph-outer.active .workspace-graph-customize")?.focus();
+  }
+  function openGraphSettings() {
+    if(graphSettingsDialog){closeGraphSettings();return;}
+    const container=document.querySelector(".global-graph-outer.active .global-graph-container[data-cfg]");
+    if(!container)return;
+    const original=baseConfig(container), saved=readGraphPrefs();
+    const dialog=document.createElement("dialog");graphSettingsDialog=dialog;
+    dialog.className="workspace-tool";
+    dialog.setAttribute("aria-label","Personalizar grafo clásico");
+    dialog.addEventListener("click",e=>e.stopPropagation());
+    dialog.addEventListener("keydown",e=>{if(e.key==="Escape")e.stopPropagation();});
+    dialog.addEventListener("cancel",e=>{e.preventDefault();closeGraphSettings();});
+    const make=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+    const button=(text,fn)=>{const b=make("button",text);b.type="button";b.addEventListener("click",fn);return b;};
+    const header=make("header");header.className="workspace-tool-title";
+    header.append(make("h2","F3 / PERSONALIZAR GRAFO"),button("Cerrar [Esc]",closeGraphSettings));
+    const body=make("section");body.className="workspace-tool-body";
+    body.append(make("p","Ajusta el grafo clásico. Profundidad -1 muestra todo el jardín; 0 solo la nota actual. Los cambios se guardan en este navegador."));
+    const controls=make("div");controls.className="workspace-graph-controls";
+    const inputs=new Map(),colors=new Map();
+    function field(parent,title,input) {
+      const label=make("label");label.append(make("span",title),input);parent.append(label);
+    }
+    for(const [key,title,min,max,step] of graphFields) {
+      const input=make("input");const v=saved[key]??original[key];
+      if(min===undefined){input.type="checkbox";input.checked=v===true;}
+      else {input.type="number";input.min=String(min);input.max=String(max);input.step=String(step);input.value=String(v??min);input.required=true;}
+      inputs.set(key,input);field(controls,title,input);
+    }
+    body.append(controls,make("h3","Colores"));
+    const custom=make("input");custom.type="checkbox";custom.checked=saved.custom===true;
+    const colorGrid=make("div");colorGrid.className="workspace-graph-controls";
+    field(colorGrid,"Usar colores personalizados",custom);
+    for(const [key,title,def] of colorFields) {
+      const input=make("input");input.type="color";const v=saved.colors?.[key];
+      input.value=typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v)?v:def;
+      colors.set(key,input);field(colorGrid,title,input);
+    }
+    function syncColors(){for(const input of colors.values())input.disabled=!custom.checked;}
+    custom.addEventListener("change",syncColors);syncColors();
+    body.append(colorGrid);
+    const actions=make("div");actions.className="workspace-tool-actions";
+    function save(prefs) {
+      try{localStorage.setItem(graphKey,JSON.stringify(prefs));}catch{}
+      applyGraphPrefs(prefs);
+      closeGraphSettings();
+      // Re-render only the native global graph, preserving its original renderer.
+      if(document.querySelector(".global-graph-outer.active")){toggle();toggle();}
+      sync();
+    }
+    actions.append(button("Aplicar",()=>{
+      for(const input of inputs.values())if(!input.reportValidity())return;
+      const prefs={custom:custom.checked,colors:{}};
+      for(const [key,input] of inputs)prefs[key]=input.type==="checkbox"?input.checked:input.valueAsNumber;
+      for(const [key,input] of colors)prefs.colors[key]=input.value;
+      save(prefs);
+    }),button("Restablecer",()=>save({})));
+    body.append(actions);dialog.append(header,body);document.body.append(dialog);dialog.showModal();
+  }
+  function closeWorkspace() { closeGraphSettings(); window.workspaceTools?.close(); }
   function toggleSearch() {
     closeWorkspace();
     const button = document.querySelector(".search .search-button");
@@ -27,7 +140,7 @@
   function toggleGraph() {
     closeWorkspace();
     if (document.querySelector(".search-container.active")) toggleSearch();
-    toggle(); sync();
+    applyGraphPrefs(); toggle(); sync();
   }
   function sync() {
     const active = document.querySelector(".global-graph-outer.active");
@@ -38,7 +151,7 @@
       button.dataset.workspaceAction="native-graph"; button.textContent="Cerrar [Esc]";
       button.setAttribute("aria-label","Cerrar grafo global");
       const customize = document.createElement("button");
-      customize.type="button"; customize.className="workspace-graph-customize"; customize.dataset.workspaceAction="graph"; customize.textContent="Personalizar grafo";
+      customize.type="button"; customize.className="workspace-graph-customize"; customize.dataset.workspaceAction="graph-settings"; customize.textContent="Personalizar grafo";
       active.append(button,customize);
     }
   }
@@ -47,6 +160,7 @@
   document.addEventListener("click", e=>{
     const action = e.target.closest?.('[data-workspace-action]');
     if (!action) {
+      if(e.target.closest?.(".global-graph-icon"))applyGraphPrefs();
       const home = e.target.closest?.('a[data-workspace-key="F1"], a.workspace-brand, a#bsod-home');
       if (home && e.button === 0 && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && audio()) {
         e.preventDefault(); e.stopImmediatePropagation();
@@ -65,7 +179,8 @@
   function dispatch(action) {
     if(action==="audio"){audio()?.toggle();return;}
     if(action==="search"){toggleSearch();return;}
-    if(action==="native-graph"){toggleGraph();return;}
+    if(action==="native-graph"||action==="graph"){toggleGraph();return;}
+    if(action==="graph-settings"){openGraphSettings();return;}
     if(action==="reload"){location.reload();return;}
     if(action==="editor"){
       let path;
@@ -80,8 +195,9 @@
       window.open(url,"_blank","noopener,noreferrer");
       return;
     }
-    if(!["links","random","themes","graph"].includes(action))return;
-    const url = new URL("workspace-workspace.js?v=chicago-2", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
+    if(!["links","random","themes"].includes(action))return;
+    closeGraphSettings();
+    const url = new URL("workspace-workspace.js?v=native-graph-1", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
     loading.then(module=>module.open(action,()=>{
       if(action==="random") audio()?.suppressWindows();
@@ -93,6 +209,7 @@
     });
   }
   window.addEventListener("keydown",e=>{
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="g"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)toggleGraph();return;}
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     const key = /^F[1-9]$/.test(e.key) ? e.key : e.code;
     if(key==="F9" && !document.querySelector(".bsod-404")){
@@ -180,6 +297,8 @@
   const dockObserver = typeof ResizeObserver === "function" ? new ResizeObserver(measureDock) : null;
   window.addEventListener("resize",measureDock);
   function watch(){
+    closeGraphSettings();
+    applyGraphPrefs();
     observer.disconnect();
     audioObserver.disconnect();
     dockObserver?.disconnect();

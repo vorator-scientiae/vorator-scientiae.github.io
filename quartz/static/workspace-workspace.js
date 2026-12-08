@@ -65,11 +65,6 @@ function themePicker(){
   body.append(preview,status)
 }
 export async function open(action,beforeOpen=()=>{}){
-  if(action==="graph"){
-    if(dialog?.classList.contains("workspace-graph-dialog")){beforeOpen();close();return;}
-    const module=await import("./workspace-graph.js?v=chicago-2");
-    beforeOpen();return module.openGraph()
-  }
   if(action==="editor"){const module=await import("./workspace-editor.js?v=chicago-2");beforeOpen();return module.editor()}
   beforeOpen();
   if(action==="links")return relations();
