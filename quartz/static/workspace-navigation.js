@@ -127,32 +127,18 @@
     body.append(actions);dialog.append(header,body);document.body.append(dialog);dialog.showModal();
   }
   function closeWorkspace() { closeGraphSettings(); window.workspaceTools?.close(); }
-  let helpLoading;
   function toggleSearch() {
-    if (document.documentElement.dataset.workspaceTheme === "chicago") {
-      closeWorkspace();
-      if (document.querySelector(".global-graph-outer.active")) toggle();
-      const nativeSearch = document.querySelector(".search-container.active");
-      if (nativeSearch) nativeSearch.click();
-      const url = new URL("workspace-chicago-help.js?v=win98-help-1", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"") + "/static/",location.href));
-      helpLoading ||= import(url.href).catch(error=>{helpLoading=null;throw error;});
-      helpLoading.then(module=>module.toggle()).catch(()=>{
-        const message="No se pudo abrir la Ayuda de Chicago.";
-        if(audio())audio().report(message);else alert(message);
-      });
-      return;
-    }
-    window.workspaceChicagoHelp?.close();
     closeWorkspace();
     const button = document.querySelector(".search .search-button");
     if (!button) return;
     if (document.querySelector(".global-graph-outer.active")) toggle();
     const active = document.querySelector(".search-container.active");
+    // Open using the native Search button; close using the native backdrop
+    // click handler (verified against search v1.1.5 / utils v1.3.1).
     if (active) active.click(); else button.click();
   }
   function toggleGraph() {
     closeWorkspace();
-    window.workspaceChicagoHelp?.close();
     if (document.querySelector(".search-container.active")) toggleSearch();
     applyGraphPrefs(); toggle(); sync();
   }
@@ -223,7 +209,6 @@
     }
     if(!["links","random","themes"].includes(action))return;
     closeGraphSettings();
-    window.workspaceChicagoHelp?.close();
     const url = new URL("workspace-workspace.js?v=shared-404-1", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
     loading.then(module=>module.open(action,()=>{
@@ -271,7 +256,6 @@
   function visibleWindow() {
     const dialog = document.querySelector("dialog.workspace-tool[open]");
     if (dialog) return "dialog:" + (dialog.querySelector("h2")?.textContent || "");
-    if (document.querySelector("dialog.workspace-chicago-help[open]")) return "chicago-help";
     if (document.querySelector(".global-graph-outer.active")) return "graph";
     if (document.querySelector(".search-container.active")) return "search";
     return "";
@@ -304,7 +288,7 @@
     audio()?.syncControls();
   }
   const audioObserver = new MutationObserver(records => {
-    const selector = "dialog.workspace-tool, dialog.workspace-chicago-help, .search-container, .global-graph-outer, .bsod-404";
+    const selector = "dialog.workspace-tool, .search-container, .global-graph-outer, .bsod-404";
     if(records.some(record => record.type === "attributes"
       ? record.target.matches?.(selector)
       : [...record.addedNodes, ...record.removedNodes].some(node =>
