@@ -49,7 +49,7 @@ function random(){
   }
 }
 const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Frutiger Aero — cristal, cielo y naturaleza"]];
-function themePicker(){
+function themePicker(test404Action){
   const body=frame("F8 / TEMAS"),status=el("p","","workspace-tool-hint");body.append(el("p","La preferencia se conserva en este navegador."));
   for(const [id,title] of themes){
     const label=el("label",undefined,"workspace-theme-option"),input=el("input");input.type="radio";input.name="workspace-theme";input.value=id;input.checked=(document.documentElement.dataset.workspaceTheme||"vga")===id;
@@ -63,14 +63,15 @@ function themePicker(){
     audio.play("random");
   });
   const toggle=el("button","♫ Sonido: ON");toggle.type="button";toggle.dataset.workspaceAction="audio";
-  const test404=el("button","F9 Probar error 404");test404.type="button";test404.dataset.workspaceAction="test-404";
+  // Invoke the same navigation action as F9 directly, including inside the modal.
+  const test404=btn("F9 Probar error 404",test404Action);
   const actions=el("div",undefined,"workspace-tool-actions");actions.append(toggle,preview,test404);
   body.append(actions,status);window.workspaceAudio?.syncControls();
 }
-export async function open(action,beforeOpen=()=>{}){
+export async function open(action,beforeOpen=()=>{},test404Action){
   if(action==="editor"){const module=await import("./workspace-editor.js?v=chicago-2");beforeOpen();return module.editor()}
   beforeOpen();
   if(action==="links")return relations();
   if(action==="random")return random();
-  if(action==="themes")return themePicker()
+  if(action==="themes")return themePicker(test404Action)
 }

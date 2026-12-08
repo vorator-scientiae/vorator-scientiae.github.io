@@ -113,7 +113,7 @@ export default (() => {
         <link rel="preload" href={joinSegments(baseDir, "static/fonts/IBM-VGA-8x16.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
         <script src={joinSegments(baseDir, "static/workspace-theme.js")} data-persist="" />
         <script src={joinSegments(baseDir, "static/workspace-audio.js") + "?v=update-1"} defer data-persist="" />
-        <script src={joinSegments(baseDir, "static/workspace-navigation.js") + "?v=native-graph-1"} defer data-persist="" />
+        <script src={joinSegments(baseDir, "static/workspace-navigation.js") + "?v=shared-404-1"} defer data-persist="" />
         {process.env.GITHUB_SHA && (
           <>
             <meta name="workspace-version" content={process.env.GITHUB_SHA} />

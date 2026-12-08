@@ -209,13 +209,13 @@
     }
     if(!["links","random","themes"].includes(action))return;
     closeGraphSettings();
-    const url = new URL("workspace-workspace.js?v=theme-controls-2", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
+    const url = new URL("workspace-workspace.js?v=shared-404-1", window.quartzStaticUrl || new URL((document.body.dataset.basepath||"")+"/static/",location.href));
     loading ||= import(url.href).catch(error=>{loading=null;throw error;});
     loading.then(module=>module.open(action,()=>{
       if(action==="random") audio()?.suppressWindows();
       if(document.querySelector(".search-container.active")) document.querySelector(".search-container.active").click();
       if(document.querySelector(".global-graph-outer.active")) toggle();
-    })).catch(()=>{
+    },()=>dispatch("test-404"))).catch(()=>{
       const message="No se pudo cargar la herramienta. Recarga la página e inténtalo de nuevo.";
       if(audio()) audio().report(message); else alert(message);
     });
