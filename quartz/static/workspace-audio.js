@@ -15,12 +15,64 @@
   const profiles = {
     vga: ["square", 2100, .045], edit: ["square", 1400, .045],
     cga: ["square", 4500, .035], green: ["triangle", 2600, .065],
-    amber: ["triangle", 1100, .065], chicago: ["triangle", 4000, .065],
-    // Aero uses a sampled virtual instrument instead of a basic oscillator.
+    amber: ["triangle", 1100, .065],
+    // Chicago and Aero use sampled virtual instruments instead of basic oscillators.
   };
   let context, output, serial = 0, errorUntil = 0, suppressedUntil = 0;
   let active = [];
-  let aeroSample;
+  let aeroSample, chicagoSample;
+  function makeChicagoSample(context) {
+    // Original FM electric-piano/mallet patch, evoking mid-1990s PC sound cards.
+    // Mono PCM at 22.05 kHz with mild 12-bit quantization; no third-party sample.
+    const rate = 22050, length = Math.ceil(rate * .28), root = 660;
+    const buffer = context.createBuffer(1, length, rate);
+    const data = buffer.getChannelData(0);
+    const tau = 2 * Math.PI;
+    let peak = 0, filtered = 0;
+    const lowpass = 1 - Math.exp(-tau * 4800 / rate);
+    for (let i = 0; i < length; i++) {
+      const t = i / rate, phase = tau * root * t;
+      const attack = 1 - Math.exp(-t / .0018);
+      const index = .22 + 1.65 * Math.exp(-t / .024);
+      const body = .74 * Math.exp(-t / .091) *
+        Math.sin(phase + index * Math.sin(phase * 2));
+      const tine = .19 * Math.exp(-t / .047) *
+        Math.sin(phase * 2.003 + .48 * Math.exp(-t / .026) * Math.sin(phase));
+      const strike = .075 * Math.exp(-t / .008) * Math.sin(phase * 4.12);
+      const fade = Math.min(1, (length - 1 - i) / (rate * .018));
+      filtered += lowpass * (attack * (body + tine + strike) - filtered);
+      data[i] = filtered * fade;
+      peak = Math.max(peak, Math.abs(data[i]));
+    }
+    if (peak > 0) {
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.round(data[i] * .86 / peak * 2047) / 2047;
+      }
+    }
+    return buffer;
+  }
+  function playChicagoNote(frequency, ms, start, event) {
+    chicagoSample ||= makeChicagoSample(context);
+    const source = context.createBufferSource(), envelope = context.createGain();
+    const ratio = frequency / 660;
+    source.buffer = chicagoSample;
+    source.playbackRate.value = ratio;
+    const tail = event === "error" ? .015 : .045;
+    const duration = Math.min(chicagoSample.duration / ratio, ms / 1000 + tail);
+    const end = start + duration;
+    const level = event === "error" ? .105 : .115;
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(level, start + .002);
+    envelope.gain.setValueAtTime(level, end - tail);
+    envelope.gain.linearRampToValueAtTime(0, end);
+    source.connect(envelope).connect(output);
+    active.push(source);
+    source.onended = () => {
+      active = active.filter(node => node !== source);
+      source.disconnect(); envelope.disconnect();
+    };
+    source.start(start); source.stop(end + .002);
+  }
   function makeAeroSample(context) {
     // Original virtual instrument: resonant glass modes, a short FM water
     // droplet and baked stereo early reflections. Root pitch is 660 Hz.
@@ -128,17 +180,18 @@
     stop();
     const id = serial;
     const theme = document.documentElement.dataset.workspaceTheme;
-    const aero = theme === "aero";
+    const aero = theme === "aero", chicago = theme === "chicago";
     const duration = notes.reduce((sum, note) => sum + note[1], 0) + (notes.length - 1) * 20
-      + (aero ? (event === "error" ? 45 : 120) : 0);
+      + (aero ? (event === "error" ? 45 : 120) : chicago ? (event === "error" ? 15 : 45) : 0);
     if (event === "error") errorUntil = Date.now() + duration;
     const schedule = () => {
       if (!enabled || id !== serial || context.state !== "running" || document.hidden) return;
       const [wave, cutoff, level] = profiles[theme] || profiles.vga;
       let start = context.currentTime + .005;
       for (const [frequency, ms] of notes) {
-        if (aero) {
-          playAeroNote(frequency, ms, start, event);
+        if (aero || chicago) {
+          if (aero) playAeroNote(frequency, ms, start, event);
+          else playChicagoNote(frequency, ms, start, event);
           start += ms / 1000 + .02;
           continue;
         }
