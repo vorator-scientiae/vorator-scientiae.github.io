@@ -1,5 +1,5 @@
 ---
-reviewed: false
+reviewed: true
 aliases:
   - grado-ingenieria-informatica
 title: Grado en Ingeniería Informática — UNED
@@ -113,6 +113,8 @@ Universidad Nacional de Educación a Distancia ([UNED](https://www.uned.es/)), t
 | [Gestión de Proyectos Informáticos](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71014052&codTitulacion=7101) | 71014052 | Obligatoria | 6 |
 | [Ética y Legislación](https://www.uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica/asignaturas.html?codAsignatura=71904018&codTitulacion=7101) | 71904018 | Obligatoria | 6 |
 
+
+<!--
 ## Mapa de conocimientos
 
 - [[formacion/gestion-de-proyectos-informaticos|Gestión de Proyectos Informáticos]]
@@ -125,6 +127,9 @@ Universidad Nacional de Educación a Distancia ([UNED](https://www.uned.es/)), t
 - [[curriculum|Currículum]]
 
 Este índice personal será el punto de partida para desarrollar notas de estudio por asignatura, conceptos y bibliografía, sin publicar materiales docentes protegidos ni datos personales de expediente.
+
+-->
+
 
 ## Referencias
 
