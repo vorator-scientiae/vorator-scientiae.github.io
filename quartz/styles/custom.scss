@@ -651,3 +651,13 @@ html:root[data-workspace-theme="edit"] {
   .workspace-theme-option:has(input:checked) { background: var(--vga-0); color: var(--vga-7); }
   .workspace-theme-option:has(input:checked) :is(span, strong, small) { color: inherit; }
 }
+
+/* Enlarge page-title pixel art independently of navigation icons. */
+body[data-slug] .article-title::before {
+  --workspace-icon-size: 80px;
+}
+@media (max-width: 480px) {
+  body[data-slug] .article-title::before {
+    --workspace-icon-size: 64px;
+  }
+}
