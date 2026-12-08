@@ -16,10 +16,85 @@
     vga: ["square", 2100, .045], edit: ["square", 1400, .045],
     cga: ["square", 4500, .035], green: ["triangle", 2600, .065],
     amber: ["triangle", 1100, .065], chicago: ["triangle", 4000, .065],
-    aero: ["sine", 4500, .075],
+    // Aero uses a sampled virtual instrument instead of a basic oscillator.
   };
   let context, output, serial = 0, errorUntil = 0, suppressedUntil = 0;
   let active = [];
+  let aeroSample;
+  function makeAeroSample(context) {
+    // Original virtual instrument: resonant glass modes, a short FM water
+    // droplet and baked stereo early reflections. Root pitch is 660 Hz.
+    const rate = context.sampleRate;
+    const length = Math.ceil(rate * .46);
+    const buffer = context.createBuffer(2, length, rate);
+    const dry = new Float32Array(length);
+    const modes = [
+      [1, .63, .115], [2.01, .23, .065], [2.76, .13, .045],
+      [4.08, .085, .027], [5.43, .035, .018],
+    ];
+    const tau = 2 * Math.PI, root = 660;
+    const usableModes = modes.filter(([ratio]) => ratio * root * 880 / 660 < rate * .45);
+    for (let i = 0; i < length; i++) {
+      const t = i / rate;
+      const strike = 1 - Math.exp(-t / .0035);
+      let glass = 0;
+      for (const [ratio, level, decay] of usableModes) {
+        const shimmer = .16 * Math.exp(-t / .045) * Math.sin(tau * root * .48 * t);
+        glass += level * Math.exp(-t / decay) * Math.sin(tau * root * ratio * t + shimmer);
+      }
+      const phase = tau * root * (1.45 * t - .55 * .021 * (1 - Math.exp(-t / .021)));
+      const water = .18 * (1 - Math.exp(-t / .005)) * Math.exp(-t / .024)
+        * Math.sin(phase + .75 * Math.exp(-t / .017) * Math.sin(phase * 2.13));
+      dry[i] = strike * glass + water;
+    }
+    const taps = [
+      [[.019, .13], [.043, .085], [.072, .065], [.106, .035], [.143, .024], [.191, .014]],
+      [[.026, .13], [.037, .09], [.083, .06], [.119, .038], [.158, .022], [.205, .014]],
+    ];
+    let peak = 0;
+    for (let channel = 0; channel < 2; channel++) {
+      const data = buffer.getChannelData(channel);
+      const reflections = taps[channel].map(([delay, gain]) => [Math.round(rate * delay), gain]);
+      for (let i = 0; i < length; i++) {
+        let value = dry[i] * .84;
+        for (const [delay, gain] of reflections) {
+          if (i >= delay) value += dry[i - delay] * gain;
+        }
+        const fade = Math.min(1, (length - 1 - i) / (rate * .025));
+        data[i] = value * fade;
+        peak = Math.max(peak, Math.abs(data[i]));
+      }
+    }
+    if (peak > 0) {
+      for (let channel = 0; channel < 2; channel++) {
+        const data = buffer.getChannelData(channel);
+        for (let i = 0; i < length; i++) data[i] *= .88 / peak;
+      }
+    }
+    return buffer;
+  }
+  function playAeroNote(frequency, ms, start, event) {
+    aeroSample ||= makeAeroSample(context);
+    const source = context.createBufferSource(), envelope = context.createGain();
+    const ratio = frequency / 660;
+    source.buffer = aeroSample;
+    source.playbackRate.value = ratio;
+    const tail = event === "error" ? .045 : .12;
+    const duration = Math.min(aeroSample.duration / ratio, ms / 1000 + tail);
+    const end = start + duration;
+    const level = event === "error" ? .105 : .12;
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(level, start + .004);
+    envelope.gain.setValueAtTime(level, end - tail);
+    envelope.gain.linearRampToValueAtTime(0, end);
+    source.connect(envelope).connect(output);
+    active.push(source);
+    source.onended = () => {
+      active = active.filter(node => node !== source);
+      source.disconnect(); envelope.disconnect();
+    };
+    source.start(start); source.stop(end + .002);
+  }
   let previousRoute = location.pathname + location.search;
   let explicitRoute = null;
   function stop() {
@@ -52,13 +127,21 @@
     if (!context || !output) return 0;
     stop();
     const id = serial;
-    const duration = notes.reduce((sum, note) => sum + note[1], 0) + (notes.length - 1) * 20;
+    const theme = document.documentElement.dataset.workspaceTheme;
+    const aero = theme === "aero";
+    const duration = notes.reduce((sum, note) => sum + note[1], 0) + (notes.length - 1) * 20
+      + (aero ? (event === "error" ? 45 : 120) : 0);
     if (event === "error") errorUntil = Date.now() + duration;
     const schedule = () => {
       if (!enabled || id !== serial || context.state !== "running" || document.hidden) return;
-      const [wave, cutoff, level] = profiles[document.documentElement.dataset.workspaceTheme] || profiles.vga;
+      const [wave, cutoff, level] = profiles[theme] || profiles.vga;
       let start = context.currentTime + .005;
       for (const [frequency, ms] of notes) {
+        if (aero) {
+          playAeroNote(frequency, ms, start, event);
+          start += ms / 1000 + .02;
+          continue;
+        }
         const oscillator = context.createOscillator(), envelope = context.createGain(), filter = context.createBiquadFilter();
         oscillator.type = wave;
         oscillator.frequency.value = frequency;
