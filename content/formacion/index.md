@@ -2,7 +2,7 @@
 graphColor: "#73bc8c"
 graphParent: "tecnologia"
 graphIcon: "book"
-reviewed: false
+reviewed: true
 title: Formación académica
 description: Asignaturas y conocimientos universitarios.
 tags: [uned, formacion]
