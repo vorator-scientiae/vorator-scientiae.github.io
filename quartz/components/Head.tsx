@@ -112,8 +112,18 @@ export default (() => {
         <link rel="icon" type="image/png" href={iconPath} />
         <link rel="preload" href={joinSegments(baseDir, "static/fonts/IBM-VGA-8x16.woff")} as="font" type="font/woff" crossOrigin="anonymous" />
         <script src={joinSegments(baseDir, "static/workspace-theme.js")} data-persist="" />
-        <script src={joinSegments(baseDir, "static/workspace-audio.js") + "?v=chicago-2"} defer data-persist="" />
+        <script src={joinSegments(baseDir, "static/workspace-audio.js") + "?v=update-1"} defer data-persist="" />
         <script src={joinSegments(baseDir, "static/workspace-navigation.js") + "?v=chicago-2"} defer data-persist="" />
+        {process.env.GITHUB_SHA && (
+          <>
+            <meta name="workspace-version" content={process.env.GITHUB_SHA} />
+            <script
+              src={joinSegments(baseDir, "static/workspace-update.js") + "?v=1"}
+              defer
+              data-persist=""
+            />
+          </>
+        )}
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 

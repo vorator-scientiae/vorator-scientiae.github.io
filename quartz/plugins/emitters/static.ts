@@ -18,6 +18,15 @@ export const Static: QuartzEmitterPlugin = () => ({
       await fs.promises.copyFile(src, dest)
       yield dest
     }
+    // Only published CI builds have a commit identifier. Keep local previews quiet.
+    if (process.env.GITHUB_SHA) {
+      const versionPath = joinSegments(outputStaticPath, "version.json") as FilePath
+      await fs.promises.writeFile(
+        versionPath,
+        JSON.stringify({ version: process.env.GITHUB_SHA }) + "\n",
+      )
+      yield versionPath
+    }
   },
   async *partialEmit() {},
 })

@@ -11,6 +11,7 @@
     tab: [[660, 60]],
     random: [[440, 70], [880, 70]],
     error: [[330, 65], [330, 65], [330, 70]],
+    "content-updated": [[523.25, 100], [659.25, 100], [783.99, 130], [1046.5, 180]],
   };
   const profiles = {
     vga: ["square", 2100, .045], edit: ["square", 1400, .045],
@@ -282,5 +283,5 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
   document.addEventListener("prenav", () => suppressWindows());
   document.addEventListener("nav", routeChanged);
-  window.workspaceAudio = { play, toggle, unlock, syncControls, suppressWindows, windowEffect, navigate, report, get enabled() { return enabled; }, revision: "chicago-2" };
+  window.workspaceAudio = { play, toggle, unlock, syncControls, suppressWindows, windowEffect, navigate, report, get enabled() { return enabled; }, revision: "update-1" };
 })();
