@@ -729,3 +729,44 @@ html[data-workspace-theme="aero"] .workspace-update-notice {
 @media (prefers-reduced-motion: reduce) {
   .workspace-update-progress::after { animation: none; }
 }
+
+
+/* Chicago: classic raised and recessed two-tone system edges. */
+html:root[data-workspace-theme="chicago"] {
+  --chicago-raised: inset 1px 1px #ffffff, inset -1px -1px #000000, inset 2px 2px #dfdfdf, inset -2px -2px #808080;
+  --chicago-sunken: inset 1px 1px #808080, inset -1px -1px #ffffff, inset 2px 2px #000000, inset -2px -2px #dfdfdf;
+  .workspace-header, .workspace-bottom, .workspace-tool, .workspace-hero,
+  .page #quartz-body .page-header, .explorer, .graph, .backlinks, .toc,
+  .recent-notes, .workspace-review, .workspace-review-index, .workspace-review-policy,
+  .popover-inner, .callout, .page-footer {
+    border: 1px solid #808080;
+    box-shadow: var(--chicago-raised);
+    border-radius: 0;
+  }
+  .page #quartz-body .center > :is(article, .popover-hint, .page-listing),
+  .page #quartz-body .center:not(.minimal) > :not(.page-header, .page-footer, hr, article, .popover-hint, .page-listing, script, style, .recent-notes),
+  .recent-notes > ul, .graph-container, .workspace-status,
+  body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal),
+  input:not([type="checkbox"]):not([type="radio"]), textarea, pre {
+    border: 1px solid #808080;
+    box-shadow: var(--chicago-sunken);
+    border-radius: 0;
+  }
+  .workspace-keys a, .workspace-keys button, .workspace-tool button,
+  .workspace-tool-actions a, .workspace-native-graph-close, select,
+  button.search-button, .explorer button, .graph button, .toc button {
+    border: 1px solid #808080;
+    box-shadow: var(--chicago-raised);
+    border-radius: 0;
+  }
+  .workspace-keys a:active, .workspace-keys button:active, .workspace-tool button:active,
+  .workspace-tool-actions a:active, .workspace-native-graph-close:active,
+  button.search-button:active, .explorer button:active, .graph button:active, .toc button:active {
+    box-shadow: var(--chicago-sunken);
+  }
+  * { scrollbar-color: auto; }
+  ::-webkit-scrollbar { width: 16px; height: 16px; }
+  ::-webkit-scrollbar-track { background: #dfdfdf; }
+  ::-webkit-scrollbar-thumb { background: #c0c0c0; box-shadow: var(--chicago-raised); }
+  ::-webkit-scrollbar-corner { background: #c0c0c0; }
+}
