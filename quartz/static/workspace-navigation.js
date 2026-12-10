@@ -221,6 +221,7 @@
     });
   }
   window.addEventListener("keydown",e=>{
+    if(document.querySelector(".workspace-welcome[open]"))return;
     if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="g"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)toggleGraph();return;}
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     const key = /^F[1-9]$/.test(e.key) ? e.key : e.code;
@@ -300,6 +301,53 @@
   };
   const dockObserver = typeof ResizeObserver === "function" ? new ResizeObserver(measureDock) : null;
   window.addEventListener("resize",measureDock);
+
+  // First-visit setup, independent of the SPA route and existing F8 preferences.
+  let welcomed = false;
+  function welcome() {
+    if(welcomed || !document.querySelector(".workspace-bottom") || document.querySelector(".bsod-404")) return;
+    try { if(localStorage.getItem("workspace-welcome:v1")==="done") return; } catch {}
+    welcomed=true;
+    const audio=window.workspaceAudio;
+    const originalTheme=document.documentElement.dataset.workspaceTheme||"vga";
+    let savedAudio=null;
+    try { savedAudio=localStorage.getItem("workspace-audio:v1"); } catch {}
+    if(savedAudio===null && audio?.enabled) audio.toggle();
+    const d=document.createElement("dialog");d.className="workspace-tool workspace-welcome";
+    const make=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
+    const header=make("header",undefined,"workspace-tool-title");
+    const title=make("h2","Bienvenido a Vorator Scientiae");title.id="workspace-welcome-title";d.setAttribute("aria-labelledby",title.id);header.append(title);
+    const body=make("section",undefined,"workspace-tool-body");
+    body.append(make("p","Un jardín digital para explorar conocimientos, ideas y conexiones. Personaliza tu experiencia antes de empezar."));
+    body.append(make("h3","Elige tu tema"));
+    const themes=[["vga","EGA/VGA — 16 colores"],["edit","EDIT.EXE — azul, gris y negro"],["cga","CGA — cian y magenta"],["green","Terminal de fósforo verde"],["amber","Terminal ámbar"],["chicago","Chicago — interfaz clásica"],["aero","Frutiger Aero — cristal, cielo y naturaleza"]];
+    for(const [id,name] of themes){
+      const label=make("label",undefined,"workspace-theme-option"),input=make("input");
+      input.type="radio";input.name="workspace-welcome-theme";input.value=id;input.checked=id===originalTheme;
+      input.addEventListener("change",()=>{document.documentElement.dataset.workspaceTheme=id;});
+      label.append(input,document.createTextNode(name));body.append(label);
+    }
+    body.append(make("h3","Sonidos de interfaz"));
+    const label=make("label",undefined,"workspace-theme-option"),check=make("input");check.type="checkbox";check.checked=audio?.enabled===true;
+    label.append(check,document.createTextNode("Habilitar sonidos de interfaz"));body.append(label);
+    const actions=make("div",undefined,"workspace-tool-actions");
+    const preview=make("button","Probar sonido");preview.type="button";preview.disabled=!check.checked||!audio;
+    check.addEventListener("change",()=>{if(audio && audio.enabled!==check.checked)audio.toggle();preview.disabled=!check.checked||!audio;});
+    preview.addEventListener("click",()=>audio?.play("random"));
+    const enter=make("button","Entrar al jardín");enter.type="button";
+    function finish(){
+      try {
+        localStorage.setItem("workspace-theme",document.documentElement.dataset.workspaceTheme||"vga");
+        localStorage.setItem("workspace-audio:v1",check.checked?"on":"off");
+        localStorage.setItem("workspace-welcome:v1","done");
+      }catch{}
+      d.close();d.remove();
+    }
+    enter.addEventListener("click",finish);
+    d.addEventListener("cancel",e=>{e.preventDefault();finish();});
+    actions.append(preview,enter);body.append(actions,make("p","Puedes cambiar estas preferencias en cualquier momento desde F8 / Temas.","workspace-tool-hint"));
+    d.append(header,body);document.body.append(d);d.showModal();
+  }
   function watch(){
     closeGraphSettings();
     applyGraphPrefs();
@@ -312,6 +360,7 @@
     document.querySelectorAll(".global-graph-outer").forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["class"]}));
     sync();
     if(document.body) audioObserver.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:["class","open"]});
+    welcome();
     syncAudio();
   }
   document.addEventListener("nav",watch);
