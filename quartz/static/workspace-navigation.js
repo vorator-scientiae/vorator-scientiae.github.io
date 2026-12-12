@@ -176,7 +176,71 @@
     dispatch(action.dataset.workspaceAction);
   },true);
   let loading;
+  let avatarDialog;
+  function closeAvatar(){ if(avatarDialog?.open) avatarDialog.close(); }
+  function openAvatar(){
+    const trigger=document.querySelector(".workspace-logo");
+    const source=trigger?.querySelector("img");
+    if(!source || avatarDialog?.open)return;
+    closeWorkspace();
+    const d=document.createElement("dialog"); avatarDialog=d;
+    d.className="workspace-tool workspace-avatar-viewer";
+    d.setAttribute("aria-label","Avatar ampliado");
+    const header=document.createElement("header");header.className="workspace-tool-title";
+    const title=document.createElement("h2");title.textContent="AVATAR";
+    const close=document.createElement("button");close.type="button";close.textContent="Cerrar [Esc]";
+    close.addEventListener("click",closeAvatar);header.append(title,close);
+    const stage=document.createElement("div");stage.className="workspace-avatar-stage";
+    const img=document.createElement("img");img.src=source.currentSrc||source.src;img.alt=source.alt;
+    function fit(){
+      if(!img.naturalWidth)return;
+      const ratio=Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);
+      const scale=ratio>=1?Math.floor(ratio):1/Math.ceil(1/Math.max(ratio,.001));
+      img.style.width=Math.floor(img.naturalWidth*scale)+"px";
+      img.style.height=Math.floor(img.naturalHeight*scale)+"px";
+    }
+    const resize=new ResizeObserver(fit);img.addEventListener("load",fit);
+    stage.append(img);d.append(header,stage);document.body.append(d);
+    d.addEventListener("close",()=>{resize.disconnect();d.remove();avatarDialog=null;if(trigger.isConnected)trigger.focus();},{once:true});
+    stage.addEventListener("click",e=>{if(e.target===stage)closeAvatar();});
+    d.showModal();resize.observe(stage);fit();close.focus();
+  }
+  const mobileFiles=matchMedia("(max-width: 800px)");
+  function setupFiles(){
+    document.querySelectorAll(".explorer").forEach((explorer,i)=>{
+      let control=explorer.previousElementSibling;
+      if(!control?.classList.contains("workspace-mobile-files")){
+        control=document.createElement("button");control.type="button";control.className="workspace-mobile-files";
+        explorer.before(control);
+        control.addEventListener("click",()=>setFiles(explorer,!explorer.classList.contains("workspace-files-open")));
+      }
+      explorer.id ||= "workspace-explorer-"+i;
+      control.setAttribute("aria-controls",explorer.id);
+      setFiles(explorer,false);
+    });
+  }
+  function setFiles(explorer,open){
+    explorer.classList.toggle("workspace-files-open",open);
+    const control=explorer.previousElementSibling;
+    if(control?.classList.contains("workspace-mobile-files")){
+      control.textContent=open?"Cerrar archivos [×]":"Abrir archivos";
+      control.setAttribute("aria-expanded",String(open));
+    }
+  }
+  mobileFiles.addEventListener("change",setupFiles);
+  document.addEventListener("click",e=>{
+    if(!mobileFiles.matches)return;
+    const link=e.target.closest?.(".explorer a[href]");
+    if(link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey)setFiles(link.closest(".explorer"),false);
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && mobileFiles.matches && !document.querySelector("dialog[open]")){
+      document.querySelectorAll(".explorer.workspace-files-open").forEach(explorer=>{setFiles(explorer,false);explorer.previousElementSibling?.focus();});
+    }
+  });
+
   function dispatch(action) {
+    if(action==="avatar"){openAvatar();return;}
     if(action==="test-404"){
       if(document.querySelector(".bsod-404"))return;
       audio()?.unlock();audio()?.suppressWindows();closeWorkspace();
@@ -221,7 +285,7 @@
     });
   }
   window.addEventListener("keydown",e=>{
-    if(document.querySelector(".workspace-welcome[open]"))return;
+    if(document.querySelector(".workspace-welcome[open], .workspace-avatar-viewer[open]"))return;
     if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="g"){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)toggleGraph();return;}
     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     const key = /^F[1-9]$/.test(e.key) ? e.key : e.code;
@@ -372,6 +436,8 @@
   }
   const fileObserver = new MutationObserver(highlightFiles);
   function watch(){
+    closeAvatar();
+    setupFiles();
     closeGraphSettings();
     highlightFiles();
     fileObserver.disconnect();

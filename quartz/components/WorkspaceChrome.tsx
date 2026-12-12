@@ -32,7 +32,7 @@ export function WorkspaceHeader({slug, basePath}: {slug: string; basePath: strin
   const root = basePath.replace(/\/$/, "")
   return <header class="workspace-header">
     <div class="workspace-hero">
-      <div class="workspace-logo"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guille" width={160} height={160} decoding="async" /></div>
+      <button type="button" class="workspace-logo" data-workspace-action="avatar" aria-label="Ampliar avatar" aria-haspopup="dialog"><img src={root + "/static/avatar-vga.png"} alt="Avatar pixel art de Guille" width={160} height={160} decoding="async" /></button>
       <div><div class="workspace-kicker">PERSONAL KNOWLEDGE SYSTEM / QUARTZ</div>
       <a class="workspace-brand" href={root + "/"}>Vorator Scientiae</a>
       <div class="workspace-name">Guille, el ingeniero</div>

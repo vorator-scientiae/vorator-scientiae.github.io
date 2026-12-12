@@ -935,3 +935,20 @@ body:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="inves
 /* Atlas cells are exactly 40 CSS px at 1x and 80 CSS px at 2x.
    Never shrink an icon to fit a flex row or inherit fractional image sizing. */
 body[data-slug] .article-title::before, article li a.internal::before, .workspace-file-icon, .workspace-pending > strong::before, .workspace-reviewed > strong::before { flex-shrink: 0; image-rendering: pixelated; }
+
+/* Avatar viewer and responsive file browser. */
+button.workspace-logo { padding:0; border:0; background:transparent; cursor:zoom-in; }
+button.workspace-logo:focus-visible { outline:2px solid var(--secondary); outline-offset:3px; }
+dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; width:calc(100vw - 12px); height:calc(100dvh - 12px); max-height:calc(100dvh - 12px); margin:auto; overflow:hidden; }
+.workspace-avatar-stage { flex:1; min-height:0; min-width:0; display:grid; place-items:center; overflow:hidden; background:var(--workspace-panel); }
+.workspace-avatar-stage img { display:block; max-width:none; max-height:none; image-rendering:pixelated; object-fit:contain; }
+.workspace-mobile-files { display:none; }
+@media (max-width:800px) {
+  .page #quartz-body .sidebar.left { position:static; height:auto; max-height:none; overflow:visible; }
+  .page #quartz-body .sidebar .workspace-mobile-files { display:block; position:relative; width:100%; min-height:44px; padding:8px; background:var(--workspace-bar); color:var(--workspace-bar-text,#fff); border:1px solid var(--workspace-border); cursor:pointer; }
+  .page #quartz-body .sidebar .explorer { position:static !important; inset:auto !important; transform:none !important; width:100% !important; height:auto !important; max-height: min(50vh, 360px); max-height:min(50dvh,360px); overflow:auto; visibility:visible; }
+  .page #quartz-body .sidebar .explorer:not(.workspace-files-open) { display:none !important; }
+  .page #quartz-body .sidebar .explorer.workspace-files-open { display:block !important; }
+  .page #quartz-body .sidebar .explorer .explorer-content { position:static !important; inset:auto !important; transform:none !important; height:auto !important; max-height:none !important; visibility:visible !important; opacity:1 !important; display:block !important; overflow:visible; }
+  .page #quartz-body .sidebar .explorer .mobile-explorer, .page #quartz-body .sidebar .explorer .desktop-explorer { display:none !important; }
+}
