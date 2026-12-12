@@ -23,6 +23,7 @@ test("only explicit boolean false displays the human review notice", () => {
     if (pending) {
       assert.ok(banner)
       assert.match(render(banner), /PENDIENTE DE REVISIÓN HUMANA/)
+      assert.doesNotMatch(render(banner), /\[!\]/)
     } else {
       assert.equal(banner, null)
     }

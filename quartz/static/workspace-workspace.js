@@ -33,7 +33,10 @@ function relations(){
     else for(const item of [...items].sort((a,b)=>a.title.localeCompare(b.title,"es"))){const li=el("li");li.append(link(item.title,noteURL(item.slug)));list.append(li)}
     column.append(list)
   }
-  body.append(el("p","Relaciones internas de Quartz. No incluye enlaces externos ni notas privadas.","workspace-tool-hint"))
+  const external=el("section");external.append(el("h3","↗ Referencias externas"));const list=el("ul");
+  for(const item of d.external||[]){if(!/^https?:\/\//i.test(item.url))continue;const li=el("li");li.append(link(item.title,item.url));list.append(li)}
+  if(!list.children.length)list.append(el("li","Sin referencias externas."));
+  external.append(list);body.append(external,el("p","Relaciones públicas de Quartz y enlaces externos del artículo.","workspace-tool-hint"))
 }
 function random(){
   const audio=window.workspaceAudio;

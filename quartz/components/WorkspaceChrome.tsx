@@ -1,4 +1,6 @@
 import type { QuartzComponentProps } from "./types"
+import { siteBasePath } from "../util/basePath"
+import type { Node, Element, Text } from "hast"
 import type { QuartzPluginData } from "../plugins/vfile"
 
 function publicNote(file: QuartzPluginData): boolean {
@@ -17,6 +19,7 @@ export function workspaceData(props: QuartzComponentProps, slug: string) {
   const key = normalize(slug)
   return {
     graph: files.map(f => ({slug: String(f.slug), title: String(f.frontmatter?.title ?? f.slug), tags: f.frontmatter?.tags ?? [], links: [...links(f)].filter(l => notes.some(n => normalize(n.slug) === l))})),
+    external: current ? externalLinks(props.tree) : [],
     path: current?.relativePath ?? null,
     outgoing: notes.filter(n => n.slug !== slug && outgoing.has(normalize(n.slug))),
     incoming: files.filter(f => f.slug !== slug && links(f).has(key)).map(f => ({slug: String(f.slug), title: String(f.frontmatter?.title ?? f.slug)})),
@@ -53,4 +56,35 @@ export function WorkspaceFooter({basePath}: {basePath: string}) {
       <button type="button" data-workspace-action="themes" data-workspace-key="F8" aria-keyshortcuts="F8">F8 Temas</button>
     </nav>
   </div>
+}
+
+function externalLinks(tree: Node) {
+  const links = new Map<string, string>()
+  function label(node: Node): string {
+    if (node.type === "text") return (node as Text).value
+    return "children" in node ? (node as Element).children.map(label).join("") : ""
+  }
+  function walk(node: Node) {
+    if (node.type === "element") {
+      const el = node as Element
+      const href = el.properties.href
+      if (el.tagName === "a" && typeof href === "string" && /^https?:\/\//i.test(href) && !links.has(href)) {
+        links.set(href, label(el).trim() || href)
+      }
+    }
+    if ("children" in node) (node as Element).children.forEach(walk)
+  }
+  walk(tree)
+  return [...links].map(([url, title]) => ({url, title}))
+}
+
+export function WorkspaceOutgoing(props: QuartzComponentProps) {
+  const d = workspaceData(props, String(props.fileData.slug ?? ""))
+  const root = siteBasePath(props.ctx.argv, props.cfg.baseUrl).replace(/\/$/, "")
+  return <section class="backlinks workspace-outgoing">
+    <h3><button type="button" data-workspace-action="links">Enlaces salientes ↗</button></h3>
+    {d.outgoing.length + d.external.length === 0 && <p>Sin enlaces salientes.</p>}
+    {d.outgoing.length > 0 && <ul>{d.outgoing.map(n => <li key={n.slug}><a class="internal" href={root + "/" + n.slug.replace(/(^|\/)index$/, "$1").split("/").map(encodeURIComponent).join("/")}>{n.title}</a></li>)}</ul>}
+    {d.external.length > 0 && <><strong>Referencias externas</strong><ul>{d.external.map(n => <li key={n.url}><a class="external" href={n.url}>{n.title}</a></li>)}</ul></>}
+  </section>
 }

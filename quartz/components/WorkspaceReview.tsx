@@ -29,7 +29,7 @@ export function WorkspaceReviewBanner({file, basePath}: {file: QuartzPluginData;
   if (!isNote(file) || !isPendingReview(file)) return null
   const href = basePath.replace(/\/$/, "") + "/" + editorialSlug
   return <aside class="workspace-review workspace-pending" aria-label="Estado de revisión editorial">
-    <strong>[!] PENDIENTE DE REVISIÓN HUMANA</strong>
+    <strong>PENDIENTE DE REVISIÓN HUMANA</strong>
     <p>Conocimientos y experiencias del autor recopilados y redactados con ayuda de inteligencia artificial.
       {" "}Los datos requieren una segunda revisión humana antes de considerarse verificados.
       {" "}<a href={href}>Política editorial y registro de revisión</a>.</p>

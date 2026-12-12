@@ -1,7 +1,7 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
-import { WorkspaceHeader, WorkspaceFooter, workspaceData } from "./WorkspaceChrome"
+import { WorkspaceHeader, WorkspaceFooter, workspaceData, WorkspaceOutgoing } from "./WorkspaceChrome"
 import { WorkspaceReviewBanner, WorkspaceReviewIndex, editorialSlug } from "./WorkspaceReview"
 import { siteBasePath } from "../util/basePath"
 import {
@@ -475,7 +475,7 @@ export function renderPage(
                 pageBody: Content,
                 afterBody: slug === editorialSlug ? [WorkspaceReviewIndex, ...afterBody] : afterBody,
                 left,
-                right,
+                right: right.length ? [...right, WorkspaceOutgoing] : right,
                 footer,
                 sidebars: { left: sidebars?.left ?? "fit", right: sidebars?.right ?? "fit" },
               }),
