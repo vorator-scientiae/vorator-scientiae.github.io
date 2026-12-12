@@ -952,3 +952,17 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
   .page #quartz-body .sidebar .explorer .explorer-content { position:static !important; inset:auto !important; transform:none !important; height:auto !important; max-height:none !important; visibility:visible !important; opacity:1 !important; display:block !important; overflow:visible; }
   .page #quartz-body .sidebar .explorer .mobile-explorer, .page #quartz-body .sidebar .explorer .desktop-explorer { display:none !important; }
 }
+
+/* Keep the native search DOM available for F2, but remove redundant chrome. */
+.page #quartz-body .sidebar.left .page-title,
+.page #quartz-body .sidebar.left .search-button,
+.page #quartz-body .sidebar.left .mobile-explorer,
+.page #quartz-body .sidebar.left .readermode { display:none !important; }
+.workspace-files-trigger { display:none; }
+@media (max-width:800px) {
+  .page #quartz-body > .workspace-files-trigger { display:block; grid-area:grid-sidebar-left; align-self:start; z-index:2; width:100%; min-height:44px; margin:0; padding:8px; background:var(--workspace-bar); color:var(--workspace-bar-text,#fff); border:1px solid var(--workspace-border); cursor:pointer; }
+  .page #quartz-body > .sidebar.left { grid-area:grid-sidebar-left; display:flex !important; flex-direction:column !important; padding-top:48px; }
+  .page #quartz-body > .sidebar.left:not(:has(.explorer.workspace-files-open)) { padding-top:44px; }
+  .page #quartz-body .sidebar.left .explorer.workspace-files-open { display:block !important; }
+  .page #quartz-body .sidebar.left .explorer-content { display:block !important; }
+}

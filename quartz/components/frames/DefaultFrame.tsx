@@ -24,7 +24,8 @@ export const DefaultFrame: PageFrame = {
   }: PageFrameProps) {
     return (
       <>
-        <aside class="left sidebar" data-sidebar-mode={sidebars?.left ?? "fit"}>
+        <button type="button" class="workspace-files-trigger" data-workspace-action="files" aria-expanded="false" aria-controls="workspace-left-sidebar">Abrir archivos</button>
+        <aside id="workspace-left-sidebar" class="left sidebar" data-sidebar-mode={sidebars?.left ?? "fit"}>
           {left.map((BodyComponent) => (
             <BodyComponent {...componentData} />
           ))}

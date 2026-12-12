@@ -199,30 +199,22 @@
       img.style.width=Math.floor(img.naturalWidth*scale)+"px";
       img.style.height=Math.floor(img.naturalHeight*scale)+"px";
     }
-    const resize=new ResizeObserver(fit);img.addEventListener("load",fit);
+    const resize=typeof ResizeObserver==="function"?new ResizeObserver(fit):null;img.addEventListener("load",fit);
     stage.append(img);d.append(header,stage);document.body.append(d);
-    d.addEventListener("close",()=>{resize.disconnect();d.remove();avatarDialog=null;if(trigger.isConnected)trigger.focus();},{once:true});
+    d.addEventListener("close",()=>{resize?.disconnect();d.remove();avatarDialog=null;if(trigger.isConnected)trigger.focus();},{once:true});
     stage.addEventListener("click",e=>{if(e.target===stage)closeAvatar();});
-    d.showModal();resize.observe(stage);fit();close.focus();
+    d.showModal();resize?.observe(stage);fit();close.focus();
   }
   const mobileFiles=matchMedia("(max-width: 800px)");
   function setupFiles(){
     document.querySelectorAll(".explorer").forEach((explorer,i)=>{
-      let control=explorer.previousElementSibling;
-      if(!control?.classList.contains("workspace-mobile-files")){
-        control=document.createElement("button");control.type="button";control.className="workspace-mobile-files";
-        explorer.before(control);
-        control.addEventListener("click",()=>setFiles(explorer,!explorer.classList.contains("workspace-files-open")));
-      }
-      explorer.id ||= "workspace-explorer-"+i;
-      control.setAttribute("aria-controls",explorer.id);
       setFiles(explorer,false);
     });
   }
   function setFiles(explorer,open){
     explorer.classList.toggle("workspace-files-open",open);
-    const control=explorer.previousElementSibling;
-    if(control?.classList.contains("workspace-mobile-files")){
+    const control=document.querySelector(".workspace-files-trigger");
+    if(control){
       control.textContent=open?"Cerrar archivos [×]":"Abrir archivos";
       control.setAttribute("aria-expanded",String(open));
     }
@@ -235,12 +227,13 @@
   });
   document.addEventListener("keydown",e=>{
     if(e.key==="Escape" && mobileFiles.matches && !document.querySelector("dialog[open]")){
-      document.querySelectorAll(".explorer.workspace-files-open").forEach(explorer=>{setFiles(explorer,false);explorer.previousElementSibling?.focus();});
+      document.querySelectorAll(".explorer.workspace-files-open").forEach(explorer=>{setFiles(explorer,false);document.querySelector(".workspace-files-trigger")?.focus();});
     }
   });
 
   function dispatch(action) {
     if(action==="avatar"){openAvatar();return;}
+    if(action==="files"){const explorer=document.querySelector(".explorer");if(explorer)setFiles(explorer,!explorer.classList.contains("workspace-files-open"));return;}
     if(action==="test-404"){
       if(document.querySelector(".bsod-404"))return;
       audio()?.unlock();audio()?.suppressWindows();closeWorkspace();
