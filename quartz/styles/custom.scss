@@ -539,15 +539,6 @@ body:is([data-slug="idiomas/lengua-de-signos-espanola"]) .article-title::before 
   background: url("/static/workspace-icons.png") 100% 33.333333% / 400% 400% no-repeat;
   image-rendering: pixelated;
 }
-/* Keep Quartz's native fold control; replace only the decorative warning glyph. */
-.callout:is([data-callout="warning"], [data-callout="caution"], [data-callout="danger"]) > .callout-title > .callout-icon,
-body[data-slug="index"] .callout[data-callout="note"] > .callout-title > .callout-icon {
-  width: 40px; height: 40px; flex: 0 0 40px;
-  mask: none; -webkit-mask: none;
-  background: url("/static/workspace-icons.png") 0% 100% / 400% 400% no-repeat;
-  image-rendering: pixelated;
-}
-
 /* Chicago: grey system chrome, blue title bars, white document surface. */
 html:root[data-workspace-theme="chicago"] {
   .workspace-keys, .workspace-bottom, .workspace-hero, .workspace-tool,
@@ -891,3 +882,25 @@ body:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="inves
 .workspace-outgoing h3 button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; text-align: left; }
 .workspace-outgoing h3 button:hover, .workspace-outgoing h3 button:focus-visible { text-decoration: underline; }
 .workspace-outgoing ul { padding-inline-start: 1.2em; overflow-wrap: anywhere; }
+
+/* Callout atlas: 160 × 160, 40px cells, native 1x rendering. Fold controls unchanged. */
+.callout[data-callout] > .callout-title > .callout-icon {
+  width: 40px; height: 40px; flex: 0 0 40px; padding: 0;
+  mask: none; -webkit-mask: none;
+  background: url("/static/callout-icons.png") 0 0 / 160px 160px no-repeat;
+  image-rendering: pixelated;
+}
+.callout[data-callout] > .callout-title { align-items: center; }
+.callout:is([data-callout="note"]) > .callout-title > .callout-icon { background-position: 0px 0px; }
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) > .callout-title > .callout-icon { background-position: -40px 0px; }
+.callout:is([data-callout="info"]) > .callout-title > .callout-icon { background-position: -80px 0px; }
+.callout:is([data-callout="todo"]) > .callout-title > .callout-icon { background-position: -120px 0px; }
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) > .callout-title > .callout-icon { background-position: 0px -40px; }
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) > .callout-title > .callout-icon { background-position: -40px -40px; }
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) > .callout-title > .callout-icon { background-position: -80px -40px; }
+.callout:is([data-callout="warning"], [data-callout="attention"], [data-callout="caution"]) > .callout-title > .callout-icon { background-position: -120px -40px; }
+.callout:is([data-callout="failure"], [data-callout="missing"], [data-callout="fail"]) > .callout-title > .callout-icon { background-position: 0px -80px; }
+.callout:is([data-callout="danger"], [data-callout="error"]) > .callout-title > .callout-icon { background-position: -40px -80px; }
+.callout:is([data-callout="bug"]) > .callout-title > .callout-icon { background-position: -80px -80px; }
+.callout:is([data-callout="example"]) > .callout-title > .callout-icon { background-position: -120px -80px; }
+.callout:is([data-callout="quote"], [data-callout="cite"]) > .callout-title > .callout-icon { background-position: 0px -120px; }

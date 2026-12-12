@@ -142,6 +142,179 @@ Ejemplo de aviso:
 
 Los bloques de código documentan ejemplos; no implican ejecución automática.
 
+
+### Referencia de callouts (avisos)
+
+Los 13 tipos nativos de Quartz tienen iconos pixel art propios. Los alias de cada tipo comparten su icono. La [documentación de Quartz](https://quartz.jzhao.xyz/features/callouts) describe la sintaxis original.
+
+Escribe `> [!tipo] Título` y comienza cada línea del contenido con `>`. El título es opcional. Los identificadores se escriben en inglés.
+
+#### Nota
+
+```markdown
+> [!note] Nota
+> Información complementaria.
+```
+
+> [!note] Nota
+> Información complementaria.
+
+#### Resumen
+
+Alias: `summary`, `tldr`.
+
+```markdown
+> [!abstract] Resumen
+> Síntesis de los puntos principales.
+```
+
+> [!abstract] Resumen
+> Síntesis de los puntos principales.
+
+#### Información
+
+```markdown
+> [!info] Información
+> Dato contextual.
+```
+
+> [!info] Información
+> Dato contextual.
+
+#### Pendiente
+
+```markdown
+> [!todo] Pendiente
+> Tarea por completar.
+```
+
+> [!todo] Pendiente
+> Tarea por completar.
+
+#### Consejo
+
+Alias: `hint`, `important`.
+
+```markdown
+> [!tip] Consejo
+> Recomendación práctica.
+```
+
+> [!tip] Consejo
+> Recomendación práctica.
+
+#### Éxito
+
+Alias: `check`, `done`.
+
+```markdown
+> [!success] Éxito
+> Resultado comprobado.
+```
+
+> [!success] Éxito
+> Resultado comprobado.
+
+#### Pregunta
+
+Alias: `help`, `faq`.
+
+```markdown
+> [!question] Pregunta
+> Cuestión por resolver.
+```
+
+> [!question] Pregunta
+> Cuestión por resolver.
+
+#### Advertencia
+
+Alias: `attention`, `caution`.
+
+```markdown
+> [!warning] Advertencia
+> Precaución antes de continuar.
+```
+
+> [!warning] Advertencia
+> Precaución antes de continuar.
+
+#### Fallo
+
+Alias: `missing`, `fail`.
+
+```markdown
+> [!failure] Fallo
+> Resultado no alcanzado.
+```
+
+> [!failure] Fallo
+> Resultado no alcanzado.
+
+#### Peligro
+
+Alias: `error`.
+
+```markdown
+> [!danger] Peligro
+> Riesgo o error grave.
+```
+
+> [!danger] Peligro
+> Riesgo o error grave.
+
+#### Error de software
+
+```markdown
+> [!bug] Error de software
+> Defecto conocido.
+```
+
+> [!bug] Error de software
+> Defecto conocido.
+
+#### Ejemplo
+
+```markdown
+> [!example] Ejemplo
+> Caso ilustrativo.
+```
+
+> [!example] Ejemplo
+> Caso ilustrativo.
+
+#### Cita
+
+Alias: `cite`.
+
+```markdown
+> [!quote] Cita
+> Texto citado; añade su fuente.
+```
+
+> [!quote] Cita
+> Texto citado; añade su fuente.
+
+#### Avisos plegables y anidados
+
+Añade `+` para mostrar el aviso abierto inicialmente o `-` para mostrarlo cerrado. Sin signo, el aviso no es plegable.
+
+```markdown
+> [!question]+ Pregunta
+> ¿Cómo se anida un aviso?
+>
+> > [!example]- Ejemplo plegado
+> > Contenido del ejemplo.
+```
+
+> [!question]+ Pregunta
+> ¿Cómo se anida un aviso?
+>
+> > [!example]- Ejemplo plegado
+> > Contenido del ejemplo.
+
+Los iconos se mantienen en `quartz/static/callout-icons.png`, con celdas de 40 × 40 píxeles. No es necesario añadir imágenes manualmente a las notas.
+
 ## Convenciones según el contenido
 
 ### Índices y secciones
@@ -194,3 +367,4 @@ No es necesario modificar el código del generador para cada nueva nota. Los cam
 - [Directorio de contenidos](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/content)
 - [Configuración del sitio](https://github.com/vorator-scientiae/vorator-scientiae.github.io/blob/v5/quartz.config.yaml)
 - [Componentes](https://github.com/vorator-scientiae/vorator-scientiae.github.io/tree/v5/quartz/components)
+- [Quartz — Callouts](https://quartz.jzhao.xyz/features/callouts)
