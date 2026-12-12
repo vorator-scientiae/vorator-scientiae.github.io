@@ -33,6 +33,10 @@ content/
 ├── productividad/
 │   ├── index.md
 │   └── kanban.md
+├── investigando/
+│   ├── index.md
+│   ├── metodo-karpathy.md
+│   └── devops.md
 ├── fotografia/
 │   └── index.md
 └── idiomas/
@@ -51,6 +55,7 @@ Estas categorías describen la función editorial de cada página. No constituye
 | Nota de conocimiento | Desarrollar un concepto con ejemplos y referencias | [[productividad/kanban|Kanban]] |
 | Portfolio | Presentar trayectoria y proyectos | [[curriculum]], [[proyectos]] |
 | Laboratorio | Reservar espacio para experimentos | [[laboratorio]] |
+| Investigación | Documentar preguntas, fuentes y experimentos pendientes | [[investigando/index|Investigando]] |
 | Documentación del sitio | Explicar decisiones, evolución y mantenimiento | [[roadmap]], [[estructura-del-sitio]] |
 | Página editorial o legal | Informar sobre revisión y atribuciones | [[revision-editorial]], [[licencias]] |
 

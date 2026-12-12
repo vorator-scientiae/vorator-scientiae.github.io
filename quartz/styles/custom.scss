@@ -854,3 +854,31 @@ html:root, html:root * {
     background: revert; border: revert; box-shadow: none;
   }
 }
+
+
+/* Investigando: icono pixel art independiente, conservando el atlas existente.
+   Funciona en la cuadrícula de Inicio y en el encabezado del índice temático. */
+body[data-slug="index"] article li a.internal:is(
+  [data-slug="investigando"], [data-slug="investigando/"], [data-slug="investigando/index"],
+  [href="investigando"], [href="investigando/"], [href="investigando/index"],
+  [href$="/investigando"], [href$="/investigando/"], [href$="/investigando/index"]
+)::before,
+body:is([data-slug="investigando"], [data-slug="investigando/"], [data-slug="investigando/index"]) .article-title::before {
+  content: "";
+  display: inline-block;
+  width: var(--workspace-icon-size, 32px);
+  height: var(--workspace-icon-size, 32px);
+  flex: 0 0 auto;
+  vertical-align: middle;
+  margin-inline-end: .4em;
+  background: url("/static/investigando.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+body[data-slug="index"] article li a.internal:is(
+  [data-slug="investigando"], [data-slug="investigando/"], [data-slug="investigando/index"],
+  [href="investigando"], [href="investigando/"], [href="investigando/index"],
+  [href$="/investigando"], [href$="/investigando/"], [href$="/investigando/index"]
+)::before {
+  display: block;
+  margin: 0;
+}

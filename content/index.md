@@ -8,6 +8,7 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 
 - [[proyectos|Proyectos]]
 - [[laboratorio|Laboratorio]]
+- [[investigando/index|Investigando]]
 - [[identidad|Sobre mí]]
 - [[curriculum|Currículum]]
 - [[roadmap|Hoja de ruta del sitio]]
