@@ -436,7 +436,7 @@ article li a.internal:is([data-slug="ferrocarril"], [href="ferrocarril"], [href$
 body:is([data-slug="ferrocarril"], [data-slug^="ferrocarril/"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 0% 0% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* laboratorio */
@@ -444,7 +444,7 @@ article li a.internal:is([data-slug="laboratorio"], [href="laboratorio"], [href$
 body:is([data-slug="laboratorio"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 33.333333% 0% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* formacion */
@@ -452,7 +452,7 @@ article li a.internal:is([data-slug="formacion"], [href="formacion"], [href$="/f
 body:is([data-slug="formacion"], [data-slug^="formacion/"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 66.666667% 0% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* productividad */
@@ -460,7 +460,7 @@ article li a.internal:is([data-slug="productividad"], [href="productividad"], [h
 body:is([data-slug="productividad"], [data-slug^="productividad/"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 100% 0% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* proyectos */
@@ -468,7 +468,7 @@ article li a.internal:is([data-slug="proyectos"], [href="proyectos"], [href$="/p
 body:is([data-slug="proyectos"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 0% 33.333333% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* roadmap */
@@ -476,7 +476,7 @@ article li a.internal:is([data-slug="roadmap"], [href="roadmap"], [href$="/roadm
 body:is([data-slug="roadmap"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 33.333333% 33.333333% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* curriculum */
@@ -484,7 +484,7 @@ article li a.internal:is([data-slug="curriculum"], [href="curriculum"], [href$="
 body:is([data-slug="curriculum"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 66.666667% 33.333333% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* revision-editorial */
@@ -492,7 +492,7 @@ article li a.internal:is([data-slug="revision-editorial"], [href="revision-edito
 body:is([data-slug="revision-editorial"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 100% 33.333333% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* hobbies */
@@ -500,7 +500,7 @@ article li a.internal:is([data-slug="hobbies"], [href="hobbies"], [href$="/hobbi
 body:is([data-slug="hobbies"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 0% 66.666667% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* tecnologia */
@@ -508,7 +508,7 @@ article li a.internal:is([data-slug="tecnologia"], [href="tecnologia"], [href$="
 body:is([data-slug="tecnologia"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 33.333333% 66.666667% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* fotografia */
@@ -516,7 +516,7 @@ article li a.internal:is([data-slug="fotografia"], [href="fotografia"], [href$="
 body:is([data-slug="fotografia"], [data-slug^="fotografia/"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 66.666667% 66.666667% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* idiomas/lengua-de-signos-espanola */
@@ -524,19 +524,19 @@ article li a.internal:is([data-slug="idiomas/lengua-de-signos-espanola"], [href=
 body:is([data-slug="idiomas/lengua-de-signos-espanola"]) .article-title::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 100% 66.666667% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-pending > strong::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 0% 100% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-reviewed > strong::before {
   content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") 100% 33.333333% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* Chicago: grey system chrome, blue title bars, white document surface. */
@@ -606,10 +606,10 @@ body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal)
 }
 /* Reuse the personal-document and academic atlas cells for the two related entries. */
 body[data-slug="index"] article li a.internal:is([data-slug="identidad"],[href="identidad"],[href$="/identidad"])::before {
-  background: url("/static/workspace-icons.png") 66.666667% 33.333333% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
 }
 body[data-slug="index"] article li a.internal:is([data-slug="formacion/grado-ingenieria-informatica"],[href="formacion/grado-ingenieria-informatica"],[href$="/formacion/grado-ingenieria-informatica"])::before {
-  background: url("/static/workspace-icons.png") 66.666667% 0% / 400% 400% no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
 }
 body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) a.internal::before {
   margin: 0; display: block;
@@ -862,7 +862,7 @@ body:is([data-slug="investigando"], [data-slug="investigando/"], [data-slug="inv
   flex: 0 0 auto;
   vertical-align: middle;
   margin-inline-end: .4em;
-  background: url("/static/investigando.png") center / contain no-repeat;
+  background: url("/static/investigando.png") center / 64px 64px no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 body[data-slug="index"] article li a.internal:is(
@@ -931,3 +931,7 @@ body:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="inves
 .workspace-file-entry[data-file-icon="investigando"] .workspace-file-icon { width:64px; height:64px; flex-basis:64px; background:url("/static/investigando.png") center / 64px 64px no-repeat; }
 /* Keep the avatar's border outside its native pixel dimensions. */
 .workspace-logo img { box-sizing: content-box; max-width: none; }
+
+/* Atlas cells are exactly 40 CSS px at 1x and 80 CSS px at 2x.
+   Never shrink an icon to fit a flex row or inherit fractional image sizing. */
+body[data-slug] .article-title::before, article li a.internal::before, .workspace-file-icon, .workspace-pending > strong::before, .workspace-reviewed > strong::before { flex-shrink: 0; image-rendering: pixelated; }
