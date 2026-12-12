@@ -946,7 +946,7 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
 @media (max-width:800px) {
   .page #quartz-body .sidebar.left { position:static; height:auto; max-height:none; overflow:visible; }
   .page #quartz-body .sidebar .workspace-mobile-files { display:block; position:relative; width:100%; min-height:44px; padding:8px; background:var(--workspace-bar); color:var(--workspace-bar-text,#fff); border:1px solid var(--workspace-border); cursor:pointer; }
-  .page #quartz-body .sidebar .explorer { position:static !important; inset:auto !important; transform:none !important; width:100% !important; height:auto !important; max-height: 75vh; max-height:75dvh; overflow:auto; visibility:visible; }
+  .page #quartz-body .sidebar .explorer { position:static !important; inset:auto !important; transform:none !important; width:100% !important; height:auto !important; max-height: 40vh; max-height:40dvh; overflow:auto; visibility:visible; }
   .page #quartz-body .sidebar .explorer:not(.workspace-files-open) { display:none !important; }
   .page #quartz-body .sidebar .explorer.workspace-files-open { display:block !important; }
   .page #quartz-body .sidebar .explorer .explorer-content { position:static !important; inset:auto !important; transform:none !important; height:auto !important; max-height:none !important; visibility:visible !important; opacity:1 !important; display:block !important; overflow:visible; }
@@ -967,8 +967,8 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
   .page #quartz-body .sidebar.left .explorer-content { display:block !important; }
 }
 
-/* Give the open mobile explorer its own generous scrollable viewport. */
+/* Give the open mobile explorer its own scrollable viewport. */
 @media (max-width:800px) {
-  .page #quartz-body .sidebar.left .explorer.workspace-files-open { box-sizing:border-box; height:75vh !important; height:75dvh !important; max-height:75vh !important; max-height:75dvh !important; min-height:0; flex:0 0 auto; overflow-y:auto !important; }
+  .page #quartz-body .sidebar.left .explorer.workspace-files-open { box-sizing:border-box; height:40vh !important; height:40dvh !important; max-height:40vh !important; max-height:40dvh !important; min-height:0; flex:0 0 auto; overflow-y:auto !important; }
   .page #quartz-body .sidebar.left .explorer.workspace-files-open .explorer-content { max-height:none !important; height:auto !important; overflow:visible !important; }
 }
