@@ -348,8 +348,34 @@
     actions.append(preview,enter);body.append(actions,make("p","Puedes cambiar estas preferencias en cualquier momento desde F8 / Temas.","workspace-tool-hint"));
     d.append(header,body);document.body.append(d);d.showModal();
   }
+  // Explorer is populated asynchronously by the native plugin. Reconcile after
+  // navigation and after it inserts rows, without changing its collapse state.
+  function highlightFiles(){
+    const current = (document.body.dataset.slug || "").replace(/(^|\/)index$/, "$1").replace(/\/$/, "");
+    const normalize = value => {
+      try {
+        const url = new URL(value, location.href);
+        if(url.origin !== location.origin) return null;
+        const base = (document.body.dataset.basepath || "").replace(/\/$/, "");
+        return decodeURIComponent(url.pathname.slice(base.length)).replace(/^\/+|\/+$/g,"").replace(/\.html$/,"").replace(/(^|\/)index$/,"$1").replace(/\/$/,"");
+      } catch { return null; }
+    };
+    document.querySelectorAll(".explorer a[href]").forEach(a=>{
+      const key = normalize(a.href);
+      const exact = key !== null && key === current;
+      const ancestor = !!key && current.startsWith(key + "/");
+      a.classList.toggle("workspace-file-current",exact);
+      a.classList.toggle("workspace-folder-current",ancestor);
+      if(exact) a.setAttribute("aria-current","page");
+      else if(a.getAttribute("aria-current")==="page") a.removeAttribute("aria-current");
+    });
+  }
+  const fileObserver = new MutationObserver(highlightFiles);
   function watch(){
     closeGraphSettings();
+    highlightFiles();
+    fileObserver.disconnect();
+    document.querySelectorAll(".explorer").forEach(el=>fileObserver.observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["href"]}));
     applyGraphPrefs();
     observer.disconnect();
     audioObserver.disconnect();

@@ -1,6 +1,6 @@
-import { FullSlug, isFolderPath, resolveRelative } from "../util/path"
+import { isFolderPath, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
-import { Date, getDate } from "./Date"
+import { getDate } from "./Date"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 
 export type SortFn = (f1: QuartzPluginData, f2: QuartzPluginData) => number
@@ -56,61 +56,26 @@ type Props = {
   sort?: SortFn
 } & QuartzComponentProps
 
-export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort }: Props) => {
+export const PageList: QuartzComponent = ({ fileData, allFiles, limit, sort }: Props) => {
   const sorter = sort ?? byDateAndAlphabeticalFolderFirst()
-  let list = allFiles.sort(sorter)
+  let list = [...allFiles].sort(sorter)
   if (limit) {
     list = list.slice(0, limit)
   }
 
   return (
-    <ul class="section-ul">
-      {list.map((page) => {
-        const title = page.frontmatter?.title
-        const tags = page.frontmatter?.tags ?? []
-
-        return (
-          <li class="section-li">
-            <div class="section">
-              <p class="meta">{page.dates && <Date date={getDate(page)!} locale={cfg.locale} />}</p>
-              <div class="desc">
-                <h2>
-                  <a
-                    href={resolveRelative(fileData.slug!, page.slug!)}
-                    class="internal internal-link"
-                  >
-                    {title}
-                  </a>
-                </h2>
-              </div>
-              <ul class="tags">
-                {tags.map((tag) => (
-                  <li>
-                    <a
-                      class="internal tag-link"
-                      href={resolveRelative(fileData.slug!, `tags/${tag}` as FullSlug)}
-                    >
-                      {tag}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        )
+    <ul class="section-ul workspace-file-list">
+      {list.map(page => {
+        const slug = page.slug!
+        const key = String(slug).replace(/(^|\/)index$/, "$1").replace(/\/$/, "")
+        return <li class="section-li" key={slug}>
+          <a class="internal internal-link workspace-file-entry" href={resolveRelative(fileData.slug!, slug)}
+            data-file-icon={key} data-file-kind={isFolderPath(slug) ? "folder" : "note"}>
+            <span class="workspace-file-icon" aria-hidden="true" />
+            <span>{page.frontmatter?.title ?? key.split("/").pop()}</span>
+          </a>
+        </li>
       })}
     </ul>
   )
 }
-
-PageList.css = `
-/* An h2 under the page's h1 (it was an h3, which skipped a level), at the h3's size. */
-.section h2 {
-  margin: 0;
-  font-size: 1.12rem;
-}
-
-.section > .tags {
-  margin: 0;
-}
-`
