@@ -38,6 +38,8 @@ configuration:
         highlight: "#0000aa"
         textHighlight: "#0000aa"
 plugins:
+  - source: "@quartz-community/backlinks"
+    enabled: false
   - source: "@quartz-community/graph"
     enabled: true
     options:

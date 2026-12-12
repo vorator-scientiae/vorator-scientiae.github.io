@@ -78,13 +78,14 @@ function externalLinks(tree: Node) {
   return [...links].map(([url, title]) => ({url, title}))
 }
 
-export function WorkspaceOutgoing(props: QuartzComponentProps) {
-  const d = workspaceData(props, String(props.fileData.slug ?? ""))
+export function WorkspaceReferences(props: QuartzComponentProps & { referenceData?: ReturnType<typeof workspaceData> }) {
+  const d = props.referenceData ?? workspaceData(props, String(props.fileData.slug ?? ""))
   const root = siteBasePath(props.ctx.argv, props.cfg.baseUrl).replace(/\/$/, "")
-  return <section class="backlinks workspace-outgoing">
-    <h3><button type="button" data-workspace-action="links">Enlaces salientes ↗</button></h3>
-    {d.outgoing.length + d.external.length === 0 && <p>Sin enlaces salientes.</p>}
-    {d.outgoing.length > 0 && <ul>{d.outgoing.map(n => <li key={n.slug}><a class="internal" href={root + "/" + n.slug.replace(/(^|\/)index$/, "$1").split("/").map(encodeURIComponent).join("/")}>{n.title}</a></li>)}</ul>}
+  return <section class="backlinks workspace-outgoing workspace-references">
+    <h3><button type="button" data-workspace-action="links">Referencias · F6</button></h3>
+    {d.incoming.length + d.outgoing.length + d.external.length === 0 && <p>Sin referencias.</p>}
+    {d.incoming.length > 0 && <><strong>Retroenlaces</strong><ul>{d.incoming.map(n => <li key={n.slug}><a class="internal" href={root + "/" + n.slug.replace(/(^|\/)index$/, "$1").split("/").map(encodeURIComponent).join("/")}>{n.title}</a></li>)}</ul></>}
+    {d.outgoing.length > 0 && <><strong>Enlaces internos salientes</strong><ul>{d.outgoing.map(n => <li key={n.slug}><a class="internal" href={root + "/" + n.slug.replace(/(^|\/)index$/, "$1").split("/").map(encodeURIComponent).join("/")}>{n.title}</a></li>)}</ul></>}
     {d.external.length > 0 && <><strong>Referencias externas</strong><ul>{d.external.map(n => <li key={n.url}><a class="external" href={n.url}>{n.title}</a></li>)}</ul></>}
   </section>
 }

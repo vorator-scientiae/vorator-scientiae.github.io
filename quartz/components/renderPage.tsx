@@ -1,7 +1,7 @@
 import { render } from "preact-render-to-string"
 import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
-import { WorkspaceHeader, WorkspaceFooter, workspaceData, WorkspaceOutgoing } from "./WorkspaceChrome"
+import { WorkspaceHeader, WorkspaceFooter, workspaceData, WorkspaceReferences } from "./WorkspaceChrome"
 import { WorkspaceReviewBanner, WorkspaceReviewIndex, editorialSlug } from "./WorkspaceReview"
 import { siteBasePath } from "../util/basePath"
 import {
@@ -435,6 +435,10 @@ export function renderPage(
 ): string {
   const root = transformPageContent(cfg, slug, componentData, transforms)
 
+  // Capture references before removing the redundant bibliography from the article.
+  const referenceData = workspaceData({...componentData, tree: root}, slug)
+  if (referenceData.path) hideReferenceSections(root)
+
   // set componentData.tree to the edited html that has transclusions rendered
   componentData.tree = root
 
@@ -460,7 +464,7 @@ export function renderPage(
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
-      <body data-slug={slug} data-basepath={basePath} data-workspace={JSON.stringify(workspaceData(componentData, slug))}>
+      <body data-slug={slug} data-basepath={basePath} data-workspace={JSON.stringify(referenceData)}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
           {slug === "index" && <WorkspaceHeader slug={slug} basePath={basePath} />}
@@ -475,7 +479,7 @@ export function renderPage(
                 pageBody: Content,
                 afterBody: slug === editorialSlug ? [WorkspaceReviewIndex, ...afterBody] : afterBody,
                 left,
-                right: right.length ? [...right, WorkspaceOutgoing] : right,
+                right: referenceData.path ? [...right, (props) => <WorkspaceReferences {...props} referenceData={referenceData} />] : right,
                 footer,
                 sidebars: { left: sidebars?.left ?? "fit", right: sidebars?.right ?? "fit" },
               }),
@@ -491,4 +495,21 @@ export function renderPage(
   )
 
   return "<!DOCTYPE html>\n" + render(doc)
+}
+
+/** Remove standalone bibliography sections from the rendered copy, not the Markdown. */
+export function hideReferenceSections(root: Root) {
+  function headingText(el: Element): string {
+    return el.children.map(c => c.type === "text" ? c.value : c.type === "element" && c.tagName !== "a" ? headingText(c) : "").join("")
+  }
+  let depth = 0
+  root.children = root.children.filter(child => {
+    const el = blockOf(child as ElementContent)
+    if (el.type === "element" && /^h[1-6]$/.test(el.tagName)) {
+      const level = Number(el.tagName[1])
+      if (depth && level <= depth) depth = 0
+      if (/^(referencias(?: externas| bibliográficas)?|fuentes(?: y referencias)?|bibliografía|enlaces (?:externos|salientes)|referencias y enlaces)\s*$/i.test(headingText(el).trim())) depth = level
+    }
+    return depth === 0
+  })
 }
