@@ -1,6 +1,6 @@
 ---
 title: Investigando
-description: Cuaderno de investigación sobre ingeniería del software, tecnologías y métodos que estoy explorando.
+description: Cuaderno de investigación sobre ingeniería del software, psicología, tecnologías y métodos que estoy explorando.
 graphParent: "index"
 graphColor: "#e5ba62"
 graphIcon: "search"
@@ -8,12 +8,14 @@ reviewed: false
 tags: [investigacion, aprendizaje, ingenieria-del-software]
 ---
 
-Esta sección recoge cuestiones técnicas que estoy **investigando**, en lugar de presentarlas como conocimientos cerrados. Cada nota diferencia ideas documentadas, hipótesis, criterios propios y experimentos todavía pendientes.
+Esta sección recoge cuestiones técnicas y científicas que estoy **investigando**, en lugar de presentarlas como conocimientos cerrados. Cada nota diferencia ideas documentadas, hipótesis, criterios propios y experimentos todavía pendientes.
 
 ## Líneas de investigación
 
 - [[investigando/metodo-karpathy|Desarrollo de software con IA: el enfoque de Andrej Karpathy]] — de Software 1.0 a Software 3.0, *vibe coding*, agentes y límites de la generación de código.
 - [[investigando/devops|DevOps]] — cultura de colaboración, integración y entrega continuas, infraestructura, operaciones, observabilidad y fiabilidad.
+
+- [[investigando/efecto-dunning-kruger|Efecto Dunning-Kruger]] — competencia, metacognición y calibración de la autoevaluación.
 
 ## Cómo registrar las investigaciones
 
