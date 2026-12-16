@@ -68,6 +68,10 @@ Los ferrocarriles son un ejemplo de sistemas distribuidos y de tiempo real: cont
 
 [[ferrocarril/metro-madrid-material-movil|Material móvil de Metro de Madrid]] · [[ferrocarril/index|Ferrocarril y Metro]] · [[formacion/grado-ingenieria-informatica|Ingeniería informática]]
 
+## Señalización exterior
+
+Consulta [[ferrocarril/senales-ferrocarril-espana|Señales de ferrocarril en España]] para estudiar las familias de señales y su relación con los sistemas de protección.
+
 ## Referencias
 
 - [BOE — Reglamento de Circulación Ferroviaria](https://www.boe.es/eli/es/rd/2015/07/17/664/con)

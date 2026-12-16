@@ -13,6 +13,8 @@ tags: [ferrocarril, transporte, aficiones]
 - [[ferrocarril/metro-madrid-material-movil|Material móvil de Metro de Madrid]]
 - [[ferrocarril/senalizacion-ferroviaria|ASFA, PATO y sistemas de señalización ferroviaria]]
 
+- [[ferrocarril/senales-ferrocarril-espana|Señales de ferrocarril en España]]
+
 ## Líneas de interés
 
 - [ ] Tracción eléctrica, motores y frenado regenerativo.
