@@ -16,7 +16,7 @@ Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, p
 - [[formacion/grado-ingenieria-informatica|Grado en Ingeniería Informática — UNED]]
 - [[fotografia/index|Fotografía]]
 - [[ferrocarril/index|Ferrocarril y Metro]]
-- [[idiomas/lengua-de-signos-espanola|Lengua de signos española (LSE)]]
+- [[idiomas/index|Rincón de idiomas]]
 - [[revision-editorial|Revisión editorial y transparencia]]
 
 > [!note] Sitio en constante desarrollo (como su dueño).
