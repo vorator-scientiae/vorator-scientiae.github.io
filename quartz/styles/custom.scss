@@ -972,3 +972,36 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
   .page #quartz-body .sidebar.left .explorer.workspace-files-open { box-sizing:border-box; height:40vh !important; height:40dvh !important; max-height:40vh !important; max-height:40dvh !important; min-height:0; flex:0 0 auto; overflow-y:auto !important; }
   .page #quartz-body .sidebar.left .explorer.workspace-files-open .explorer-content { max-height:none !important; height:auto !important; overflow:visible !important; }
 }
+
+
+/* Iconos personalizados para el rincón de idiomas y la nota de alemán.
+   PNG 64×64 extraídos de la ilustración aportada por el autor. */
+article li a.internal:is(
+  [data-slug="idiomas"], [data-slug="idiomas/index"],
+  [href="idiomas"], [href="idiomas/"], [href="idiomas/index"],
+  [href$="/idiomas"], [href$="/idiomas/"], [href$="/idiomas/index"]
+)::before,
+body:is([data-slug="idiomas"], [data-slug="idiomas/index"]) .article-title::before {
+  content: ""; display: inline-block;
+  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
+  background: url("/static/idiomas-folder.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+article li a.internal:is(
+  [data-slug="idiomas/aleman"], [href="idiomas/aleman"], [href$="/idiomas/aleman"]
+)::before,
+body[data-slug="idiomas/aleman"] .article-title::before {
+  content: ""; display: inline-block;
+  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
+  background: url("/static/aleman-flag.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.workspace-file-entry[data-file-icon="idiomas"] .workspace-file-icon,
+.workspace-file-entry[data-file-icon="idiomas/index"] .workspace-file-icon {
+  background: url("/static/idiomas-folder.png") center / contain no-repeat;
+}
+.workspace-file-entry[data-file-icon="idiomas/aleman"] .workspace-file-icon {
+  background: url("/static/aleman-flag.png") center / contain no-repeat;
+}
