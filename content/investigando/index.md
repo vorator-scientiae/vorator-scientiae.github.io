@@ -17,6 +17,8 @@ Esta sección recoge cuestiones técnicas y científicas que estoy **investigand
 
 - [[investigando/efecto-dunning-kruger|Efecto Dunning-Kruger]] — competencia, metacognición y calibración de la autoevaluación.
 
+- [[investigando/documentacion-infraestructura-ferroviaria|Documentación pública y señalización ferroviaria]] — normativa, nomenclatura y documentación oficial de Renfe y Adif.
+
 ## Cómo registrar las investigaciones
 
 1. **Pregunta:** qué quiero entender o comprobar.
