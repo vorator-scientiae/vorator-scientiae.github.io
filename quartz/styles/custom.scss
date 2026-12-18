@@ -1005,3 +1005,16 @@ body[data-slug="idiomas/aleman"] .article-title::before {
 .workspace-file-entry[data-file-icon="idiomas/aleman"] .workspace-file-icon {
   background: url("/static/aleman-flag.png") center / contain no-repeat;
 }
+
+/* Zettelkasten: original 40px VGA pixel art, at 1x or 2x. */
+article li a.internal:is([data-slug="zettelkasten"], [href="zettelkasten"], [href$="/zettelkasten"])::before,
+body[data-slug="zettelkasten"] .article-title::before {
+  content: ""; display: inline-block;
+  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
+  background: url("/static/zettelkasten.png") center / contain no-repeat;
+  image-rendering: crisp-edges; image-rendering: pixelated;
+}
+.workspace-file-entry[data-file-icon="zettelkasten"] .workspace-file-icon {
+  background: url("/static/zettelkasten.png") center / 40px 40px no-repeat;
+}

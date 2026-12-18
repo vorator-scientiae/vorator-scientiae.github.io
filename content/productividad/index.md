@@ -26,4 +26,8 @@ Seleccionar prioridades con [[productividad/matriz-de-eisenhower|Eisenhower]], i
 
 El objetivo no es estar ocupado más tiempo, sino obtener resultados útiles con un esfuerzo proporcionado y sostenible.
 
+## Gestión del conocimiento
+
+- [[zettelkasten|Zettelkasten]] — organizar y conectar ideas para construir conocimiento a largo plazo.
+
 [[/index|Inicio]]
