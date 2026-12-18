@@ -429,114 +429,114 @@ html:root[data-workspace-theme="aero"] {
   .workspace-graph-customize { max-width:48vw; }
 }
 
-/* Pixel-art section icons (40×40 cells, 4×4 atlas, transparent PNG).
+/* Pixel-art section icons (64×64 cells, 4×4 atlas, transparent PNG).
    Decorative only: keep link labels, Markdown, focus order and the native graph unchanged. */
 /* ferrocarril */
 article li a.internal:is([data-slug="ferrocarril"], [href="ferrocarril"], [href$="/ferrocarril"], [data-slug="ferrocarril/"], [href="ferrocarril/"], [href$="/ferrocarril/"], [data-slug="ferrocarril/index"], [href="ferrocarril/index"], [href$="/ferrocarril/index"])::before,
 body:is([data-slug="ferrocarril"], [data-slug^="ferrocarril/"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -0) calc(var(--workspace-icon-size, 64px) * -0) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* laboratorio */
 article li a.internal:is([data-slug="laboratorio"], [href="laboratorio"], [href$="/laboratorio"])::before,
 body:is([data-slug="laboratorio"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -0) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* formacion */
 article li a.internal:is([data-slug="formacion"], [href="formacion"], [href$="/formacion"], [data-slug="formacion/"], [href="formacion/"], [href$="/formacion/"], [data-slug="formacion/index"], [href="formacion/index"], [href$="/formacion/index"])::before,
 body:is([data-slug="formacion"], [data-slug^="formacion/"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -0) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* productividad */
 article li a.internal:is([data-slug="productividad"], [href="productividad"], [href$="/productividad"], [data-slug="productividad/"], [href="productividad/"], [href$="/productividad/"], [data-slug="productividad/index"], [href="productividad/index"], [href$="/productividad/index"])::before,
 body:is([data-slug="productividad"], [data-slug^="productividad/"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -0) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* proyectos */
 article li a.internal:is([data-slug="proyectos"], [href="proyectos"], [href$="/proyectos"])::before,
 body:is([data-slug="proyectos"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -0) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* roadmap */
 article li a.internal:is([data-slug="roadmap"], [href="roadmap"], [href$="/roadmap"])::before,
 body:is([data-slug="roadmap"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* curriculum */
 article li a.internal:is([data-slug="curriculum"], [href="curriculum"], [href$="/curriculum"])::before,
 body:is([data-slug="curriculum"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* revision-editorial */
 article li a.internal:is([data-slug="revision-editorial"], [href="revision-editorial"], [href$="/revision-editorial"])::before,
 body:is([data-slug="revision-editorial"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* hobbies */
 article li a.internal:is([data-slug="hobbies"], [href="hobbies"], [href$="/hobbies"])::before,
 body:is([data-slug="hobbies"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -0) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* tecnologia */
 article li a.internal:is([data-slug="tecnologia"], [href="tecnologia"], [href$="/tecnologia"])::before,
 body:is([data-slug="tecnologia"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* fotografia */
 article li a.internal:is([data-slug="fotografia"], [href="fotografia"], [href$="/fotografia"], [data-slug="fotografia/"], [href="fotografia/"], [href$="/fotografia/"], [data-slug="fotografia/index"], [href="fotografia/index"], [href$="/fotografia/index"])::before,
 body:is([data-slug="fotografia"], [data-slug^="fotografia/"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* idiomas/lengua-de-signos-espanola */
 article li a.internal:is([data-slug="idiomas/lengua-de-signos-espanola"], [href="idiomas/lengua-de-signos-espanola"], [href$="/idiomas/lengua-de-signos-espanola"])::before,
 body:is([data-slug="idiomas/lengua-de-signos-espanola"]) .article-title::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-pending > strong::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -0) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -0) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-reviewed > strong::before {
-  content: ""; display: inline-block; width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  content: ""; display: inline-block; width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   vertical-align: middle; margin-inline-end: .4em; flex: 0 0 auto;
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 /* Chicago: grey system chrome, blue title bars, white document surface. */
@@ -575,10 +575,10 @@ html:root[data-workspace-theme="edit"] {
   .workspace-tool button:disabled { color: var(--vga-0); border-style: dashed; opacity: .8; }
 }
 
-/* Home directory: native Markdown links, enlarged atlas icons, no client JS.
+/* Home directory: native Markdown links, 64px atlas icons, no client JS.
    Scope the grid to the home article's link list, leaving other notes alone. */
 body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) {
-  --workspace-icon-size: 80px;
+  --workspace-icon-size: 64px;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
   gap: 8px; list-style: none; padding: 12px; margin: 16px 0;
   border: 1px solid var(--workspace-border); box-sizing: border-box;
@@ -606,10 +606,10 @@ body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal)
 }
 /* Reuse the personal-document and academic atlas cells for the two related entries. */
 body[data-slug="index"] article li a.internal:is([data-slug="identidad"],[href="identidad"],[href$="/identidad"])::before {
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
 }
 body[data-slug="index"] article li a.internal:is([data-slug="formacion/grado-ingenieria-informatica"],[href="formacion/grado-ingenieria-informatica"],[href$="/formacion/grado-ingenieria-informatica"])::before {
-  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -0) / calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -0) / calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
 }
 body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal) a.internal::before {
   margin: 0; display: block;
@@ -658,14 +658,9 @@ html:root[data-workspace-theme="edit"] {
   .workspace-theme-option:has(input:checked) :is(span, strong, small) { color: inherit; }
 }
 
-/* Enlarge page-title pixel art independently of navigation icons. */
+/* Native 64px page-title icons on desktop and mobile. */
 body[data-slug] .article-title::before {
-  --workspace-icon-size: 80px;
-}
-@media (max-width: 480px) {
-  body[data-slug] .article-title::before {
-    --workspace-icon-size: 40px;
-  }
+  --workspace-icon-size: 64px;
 }
 
 /* Automatic deployment notification: use the active workspace palette. */
@@ -857,8 +852,8 @@ body[data-slug="index"] article li a.internal:is(
 body:is([data-slug="investigando"], [data-slug="investigando/"], [data-slug="investigando/index"]) .article-title::before {
   content: "";
   display: inline-block;
-  width: var(--workspace-icon-size, 40px);
-  height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px);
+  height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto;
   vertical-align: middle;
   margin-inline-end: .4em;
@@ -874,7 +869,7 @@ body[data-slug="index"] article li a.internal:is(
   margin: 0;
 }
 
-/* Native 40px atlas cells: 1x or 2x. Standalone 64px research icon: 1x. */
+/* Uniform native 64px atlas cells and standalone research icon. */
 body[data-slug="index"] article li a.internal:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="investigando/index"],[href="investigando"],[href="investigando/"],[href="investigando/index"],[href$="/investigando"],[href$="/investigando/"],[href$="/investigando/index"])::before,
 body:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="investigando/index"]) .article-title::before {
   --workspace-icon-size: 64px;
@@ -883,27 +878,27 @@ body:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="inves
 .workspace-outgoing h3 button:hover, .workspace-outgoing h3 button:focus-visible { text-decoration: underline; }
 .workspace-outgoing ul { padding-inline-start: 1.2em; overflow-wrap: anywhere; }
 
-/* Callout atlas: 160 × 160, 40px cells, native 1x rendering. Fold controls unchanged. */
+/* Callout atlas: 256 × 256, 64px cells, native 1x rendering. Fold controls unchanged. */
 .callout[data-callout] > .callout-title > .callout-icon {
-  width: 40px; height: 40px; flex: 0 0 40px; padding: 0;
+  width: 64px; height: 64px; flex: 0 0 64px; padding: 0;
   mask: none; -webkit-mask: none;
-  background: url("/static/callout-icons.png") 0 0 / 160px 160px no-repeat;
+  background: url("/static/callout-icons.png") 0 0 / 256px 256px no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .callout[data-callout] > .callout-title { align-items: center; }
 .callout:is([data-callout="note"]) > .callout-title > .callout-icon { background-position: 0px 0px; }
-.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) > .callout-title > .callout-icon { background-position: -40px 0px; }
-.callout:is([data-callout="info"]) > .callout-title > .callout-icon { background-position: -80px 0px; }
-.callout:is([data-callout="todo"]) > .callout-title > .callout-icon { background-position: -120px 0px; }
-.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) > .callout-title > .callout-icon { background-position: 0px -40px; }
-.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) > .callout-title > .callout-icon { background-position: -40px -40px; }
-.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) > .callout-title > .callout-icon { background-position: -80px -40px; }
-.callout:is([data-callout="warning"], [data-callout="attention"], [data-callout="caution"]) > .callout-title > .callout-icon { background-position: -120px -40px; }
-.callout:is([data-callout="failure"], [data-callout="missing"], [data-callout="fail"]) > .callout-title > .callout-icon { background-position: 0px -80px; }
-.callout:is([data-callout="danger"], [data-callout="error"]) > .callout-title > .callout-icon { background-position: -40px -80px; }
-.callout:is([data-callout="bug"]) > .callout-title > .callout-icon { background-position: -80px -80px; }
-.callout:is([data-callout="example"]) > .callout-title > .callout-icon { background-position: -120px -80px; }
-.callout:is([data-callout="quote"], [data-callout="cite"]) > .callout-title > .callout-icon { background-position: 0px -120px; }
+.callout:is([data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]) > .callout-title > .callout-icon { background-position: -64px 0px; }
+.callout:is([data-callout="info"]) > .callout-title > .callout-icon { background-position: -128px 0px; }
+.callout:is([data-callout="todo"]) > .callout-title > .callout-icon { background-position: -192px 0px; }
+.callout:is([data-callout="tip"], [data-callout="hint"], [data-callout="important"]) > .callout-title > .callout-icon { background-position: 0px -64px; }
+.callout:is([data-callout="success"], [data-callout="check"], [data-callout="done"]) > .callout-title > .callout-icon { background-position: -64px -64px; }
+.callout:is([data-callout="question"], [data-callout="help"], [data-callout="faq"]) > .callout-title > .callout-icon { background-position: -128px -64px; }
+.callout:is([data-callout="warning"], [data-callout="attention"], [data-callout="caution"]) > .callout-title > .callout-icon { background-position: -192px -64px; }
+.callout:is([data-callout="failure"], [data-callout="missing"], [data-callout="fail"]) > .callout-title > .callout-icon { background-position: 0px -128px; }
+.callout:is([data-callout="danger"], [data-callout="error"]) > .callout-title > .callout-icon { background-position: -64px -128px; }
+.callout:is([data-callout="bug"]) > .callout-title > .callout-icon { background-position: -128px -128px; }
+.callout:is([data-callout="example"]) > .callout-title > .callout-icon { background-position: -192px -128px; }
+.callout:is([data-callout="quote"], [data-callout="cite"]) > .callout-title > .callout-icon { background-position: 0px -192px; }
 
 /* File browser: selected path and compact entries, no dates or tags. */
 .explorer a.workspace-folder-current { background: var(--workspace-bar); color: var(--workspace-bar-text,#fff); font-weight: bold; }
@@ -912,27 +907,27 @@ body:is([data-slug="investigando"],[data-slug="investigando/"],[data-slug="inves
 .workspace-file-list .section-li { list-style: none; margin: 0; padding: 0; }
 .workspace-file-entry { display: flex; align-items: center; gap: 8px; padding: 6px; min-width: 0; border: 1px solid transparent; overflow-wrap: anywhere; text-decoration: none; }
 .workspace-file-entry:hover,.workspace-file-entry:focus-visible { border-color: currentColor; background: var(--highlight); }
-.workspace-file-icon { width: 40px; height: 40px; flex: 0 0 40px; image-rendering: crisp-edges; image-rendering: pixelated; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 1h8l5 5v13H4z'/%3E%3Cpath fill='%23fff' d='M5 2h6v5h5v11H5z'/%3E%3Cpath fill='%23888' d='M7 9h7v1H7zm0 3h7v1H7zm0 3h5v1H7z'/%3E%3C/svg%3E") center / 40px 40px no-repeat; }
+.workspace-file-icon { width: 64px; height: 64px; flex: 0 0 64px; image-rendering: crisp-edges; image-rendering: pixelated; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 1h8l5 5v13H4z'/%3E%3Cpath fill='%23fff' d='M5 2h6v5h5v11H5z'/%3E%3Cpath fill='%23888' d='M7 9h7v1H7zm0 3h7v1H7zm0 3h5v1H7z'/%3E%3C/svg%3E") center / 64px 64px no-repeat; }
 .workspace-file-entry[data-file-kind="folder"] .workspace-file-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 3h8v2h10v13H1z'/%3E%3Cpath fill='%23aa5500' d='M2 4h6v2h10v11H2z'/%3E%3Cpath fill='%23ffff55' d='M2 8h16v9H2z'/%3E%3C/svg%3E"); }
-.workspace-file-entry[data-file-icon="ferrocarril"] .workspace-file-icon { background: url("/static/workspace-icons.png") 0px 0px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="laboratorio"] .workspace-file-icon { background: url("/static/workspace-icons.png") -40px 0px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="formacion"] .workspace-file-icon { background: url("/static/workspace-icons.png") -80px 0px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="productividad"] .workspace-file-icon { background: url("/static/workspace-icons.png") -120px 0px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="proyectos"] .workspace-file-icon { background: url("/static/workspace-icons.png") 0px -40px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="roadmap"] .workspace-file-icon { background: url("/static/workspace-icons.png") -40px -40px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="curriculum"] .workspace-file-icon { background: url("/static/workspace-icons.png") -80px -40px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="identidad"] .workspace-file-icon { background: url("/static/workspace-icons.png") -80px -40px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="revision-editorial"] .workspace-file-icon { background: url("/static/workspace-icons.png") -120px -40px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="hobbies"] .workspace-file-icon { background: url("/static/workspace-icons.png") 0px -80px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="tecnologia"] .workspace-file-icon { background: url("/static/workspace-icons.png") -40px -80px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="fotografia"] .workspace-file-icon { background: url("/static/workspace-icons.png") -80px -80px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="idiomas/lengua-de-signos-espanola"] .workspace-file-icon { background: url("/static/workspace-icons.png") -120px -80px / 160px 160px no-repeat; }
-.workspace-file-entry[data-file-icon="formacion/grado-ingenieria-informatica"] .workspace-file-icon { background: url("/static/workspace-icons.png") -80px 0px / 160px 160px no-repeat; }
+.workspace-file-entry[data-file-icon="ferrocarril"] .workspace-file-icon { background: url("/static/workspace-icons.png") 0px 0px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="laboratorio"] .workspace-file-icon { background: url("/static/workspace-icons.png") -64px 0px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="formacion"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px 0px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="productividad"] .workspace-file-icon { background: url("/static/workspace-icons.png") -192px 0px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="proyectos"] .workspace-file-icon { background: url("/static/workspace-icons.png") 0px -64px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="roadmap"] .workspace-file-icon { background: url("/static/workspace-icons.png") -64px -64px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="curriculum"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px -64px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="identidad"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px -64px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="revision-editorial"] .workspace-file-icon { background: url("/static/workspace-icons.png") -192px -64px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="hobbies"] .workspace-file-icon { background: url("/static/workspace-icons.png") 0px -128px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="tecnologia"] .workspace-file-icon { background: url("/static/workspace-icons.png") -64px -128px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="fotografia"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px -128px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="idiomas/lengua-de-signos-espanola"] .workspace-file-icon { background: url("/static/workspace-icons.png") -192px -128px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="formacion/grado-ingenieria-informatica"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px 0px / 256px 256px no-repeat; }
 .workspace-file-entry[data-file-icon="investigando"] .workspace-file-icon { width:64px; height:64px; flex-basis:64px; background:url("/static/investigando.png") center / 64px 64px no-repeat; }
 /* Keep the avatar's border outside its native pixel dimensions. */
 .workspace-logo img { box-sizing: content-box; max-width: none; }
 
-/* Atlas cells are exactly 40 CSS px at 1x and 80 CSS px at 2x.
+/* Atlas cells are exactly 64 CSS px at 1x.
    Never shrink an icon to fit a flex row or inherit fractional image sizing. */
 body[data-slug] .article-title::before, article li a.internal::before, .workspace-file-icon, .workspace-pending > strong::before, .workspace-reviewed > strong::before { flex-shrink: 0; image-rendering: pixelated; }
 
@@ -983,7 +978,7 @@ article li a.internal:is(
 )::before,
 body:is([data-slug="idiomas"], [data-slug="idiomas/index"]) .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
   background: url("/static/idiomas-folder.png") center / contain no-repeat;
   image-rendering: pixelated;
@@ -993,7 +988,7 @@ article li a.internal:is(
 )::before,
 body[data-slug="idiomas/aleman"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
   background: url("/static/aleman-flag.png") center / contain no-repeat;
   image-rendering: pixelated;
@@ -1006,34 +1001,34 @@ body[data-slug="idiomas/aleman"] .article-title::before {
   background: url("/static/aleman-flag.png") center / contain no-repeat;
 }
 
-/* Zettelkasten: original 40px VGA pixel art, at 1x or 2x. */
+/* Zettelkasten: 64px VGA pixel art. */
 article li a.internal:is([data-slug="zettelkasten"], [href="zettelkasten"], [href$="/zettelkasten"])::before,
 body[data-slug="zettelkasten"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
   background: url("/static/zettelkasten.png") center / contain no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="zettelkasten"] .workspace-file-icon {
-  background: url("/static/zettelkasten.png") center / 40px 40px no-repeat;
+  background: url("/static/zettelkasten.png") center / 64px 64px no-repeat;
 }
 
-/* Additional note icons: native 40px cells, 5 columns × 4 rows.
+/* Additional note icons: native 64px cells, 5 columns × 4 rows.
    A separate atlas preserves every existing section icon. */
 
 /* estructura-del-sitio */
 article li a.internal:not(.workspace-file-entry):is([data-slug="estructura-del-sitio"], [href="estructura-del-sitio"], [href$="/estructura-del-sitio"])::before,
 body[data-slug="estructura-del-sitio"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="estructura-del-sitio"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1041,14 +1036,14 @@ body[data-slug="estructura-del-sitio"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="ferrocarril/metro-madrid-material-movil"], [href="ferrocarril/metro-madrid-material-movil"], [href$="/ferrocarril/metro-madrid-material-movil"], [href="metro-madrid-material-movil"], [href="./metro-madrid-material-movil"])::before,
 body[data-slug="ferrocarril/metro-madrid-material-movil"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="ferrocarril/metro-madrid-material-movil"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1056,14 +1051,14 @@ body[data-slug="ferrocarril/metro-madrid-material-movil"] .article-title::before
 article li a.internal:not(.workspace-file-entry):is([data-slug="ferrocarril/senales-ferrocarril-espana"], [href="ferrocarril/senales-ferrocarril-espana"], [href$="/ferrocarril/senales-ferrocarril-espana"], [href="senales-ferrocarril-espana"], [href="./senales-ferrocarril-espana"])::before,
 body[data-slug="ferrocarril/senales-ferrocarril-espana"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="ferrocarril/senales-ferrocarril-espana"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1071,14 +1066,14 @@ body[data-slug="ferrocarril/senales-ferrocarril-espana"] .article-title::before 
 article li a.internal:not(.workspace-file-entry):is([data-slug="ferrocarril/senalizacion-ferroviaria"], [href="ferrocarril/senalizacion-ferroviaria"], [href$="/ferrocarril/senalizacion-ferroviaria"], [href="senalizacion-ferroviaria"], [href="./senalizacion-ferroviaria"])::before,
 body[data-slug="ferrocarril/senalizacion-ferroviaria"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="ferrocarril/senalizacion-ferroviaria"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1086,14 +1081,14 @@ body[data-slug="ferrocarril/senalizacion-ferroviaria"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="formacion/gestion-de-proyectos-informaticos"], [href="formacion/gestion-de-proyectos-informaticos"], [href$="/formacion/gestion-de-proyectos-informaticos"], [href="gestion-de-proyectos-informaticos"], [href="./gestion-de-proyectos-informaticos"])::before,
 body[data-slug="formacion/gestion-de-proyectos-informaticos"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -4) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -4) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="formacion/gestion-de-proyectos-informaticos"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -4) calc(var(--workspace-icon-size, 40px) * 0) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -4) calc(var(--workspace-icon-size, 64px) * 0) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1101,15 +1096,15 @@ body[data-slug="formacion/gestion-de-proyectos-informaticos"] .article-title::be
 article li a.internal:not(.workspace-file-entry):is([data-slug="index"], [href="/"], [href="/index"], [href="/index.html"])::before,
 body[data-slug="index"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon=""] .workspace-file-icon,
 .workspace-file-entry[data-file-icon="index"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1117,14 +1112,14 @@ body[data-slug="index"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="investigando/devops"], [href="investigando/devops"], [href$="/investigando/devops"], [href="devops"], [href="./devops"])::before,
 body[data-slug="investigando/devops"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="investigando/devops"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1132,14 +1127,14 @@ body[data-slug="investigando/devops"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="investigando/documentacion-infraestructura-ferroviaria"], [href="investigando/documentacion-infraestructura-ferroviaria"], [href$="/investigando/documentacion-infraestructura-ferroviaria"], [href="documentacion-infraestructura-ferroviaria"], [href="./documentacion-infraestructura-ferroviaria"])::before,
 body[data-slug="investigando/documentacion-infraestructura-ferroviaria"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="investigando/documentacion-infraestructura-ferroviaria"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1147,14 +1142,14 @@ body[data-slug="investigando/documentacion-infraestructura-ferroviaria"] .articl
 article li a.internal:not(.workspace-file-entry):is([data-slug="investigando/efecto-dunning-kruger"], [href="investigando/efecto-dunning-kruger"], [href$="/investigando/efecto-dunning-kruger"], [href="efecto-dunning-kruger"], [href="./efecto-dunning-kruger"])::before,
 body[data-slug="investigando/efecto-dunning-kruger"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="investigando/efecto-dunning-kruger"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1162,14 +1157,14 @@ body[data-slug="investigando/efecto-dunning-kruger"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="investigando/metodo-karpathy"], [href="investigando/metodo-karpathy"], [href$="/investigando/metodo-karpathy"], [href="metodo-karpathy"], [href="./metodo-karpathy"])::before,
 body[data-slug="investigando/metodo-karpathy"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -4) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -4) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="investigando/metodo-karpathy"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -4) calc(var(--workspace-icon-size, 40px) * -1) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -4) calc(var(--workspace-icon-size, 64px) * -1) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1177,14 +1172,14 @@ body[data-slug="investigando/metodo-karpathy"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="licencias"], [href="licencias"], [href$="/licencias"])::before,
 body[data-slug="licencias"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="licencias"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1192,14 +1187,14 @@ body[data-slug="licencias"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="productividad/gantt"], [href="productividad/gantt"], [href$="/productividad/gantt"], [href="gantt"], [href="./gantt"])::before,
 body[data-slug="productividad/gantt"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="productividad/gantt"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1207,14 +1202,14 @@ body[data-slug="productividad/gantt"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="productividad/kanban"], [href="productividad/kanban"], [href$="/productividad/kanban"], [href="kanban"], [href="./kanban"])::before,
 body[data-slug="productividad/kanban"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="productividad/kanban"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1222,14 +1217,14 @@ body[data-slug="productividad/kanban"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="productividad/ley-de-parkinson"], [href="productividad/ley-de-parkinson"], [href$="/productividad/ley-de-parkinson"], [href="ley-de-parkinson"], [href="./ley-de-parkinson"])::before,
 body[data-slug="productividad/ley-de-parkinson"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="productividad/ley-de-parkinson"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -3) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -3) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1237,14 +1232,14 @@ body[data-slug="productividad/ley-de-parkinson"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="productividad/matriz-de-eisenhower"], [href="productividad/matriz-de-eisenhower"], [href$="/productividad/matriz-de-eisenhower"], [href="matriz-de-eisenhower"], [href="./matriz-de-eisenhower"])::before,
 body[data-slug="productividad/matriz-de-eisenhower"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -4) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -4) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="productividad/matriz-de-eisenhower"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -4) calc(var(--workspace-icon-size, 40px) * -2) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -4) calc(var(--workspace-icon-size, 64px) * -2) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1252,14 +1247,14 @@ body[data-slug="productividad/matriz-de-eisenhower"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="productividad/principio-de-pareto"], [href="productividad/principio-de-pareto"], [href$="/productividad/principio-de-pareto"], [href="principio-de-pareto"], [href="./principio-de-pareto"])::before,
 body[data-slug="productividad/principio-de-pareto"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="productividad/principio-de-pareto"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * 0) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * 0) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1267,14 +1262,14 @@ body[data-slug="productividad/principio-de-pareto"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="productividad/timeboxing"], [href="productividad/timeboxing"], [href$="/productividad/timeboxing"], [href="timeboxing"], [href="./timeboxing"])::before,
 body[data-slug="productividad/timeboxing"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="productividad/timeboxing"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -1) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -1) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1282,14 +1277,14 @@ body[data-slug="productividad/timeboxing"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="reglamento-personal-de-guillermo"], [href="reglamento-personal-de-guillermo"], [href$="/reglamento-personal-de-guillermo"])::before,
 body[data-slug="reglamento-personal-de-guillermo"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 .workspace-file-entry[data-file-icon="reglamento-personal-de-guillermo"] .workspace-file-icon {
-  --workspace-icon-size: 40px;
-  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -3) / calc(var(--workspace-icon-size, 40px) * 5) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+  --workspace-icon-size: 64px;
+  background: url("/static/workspace-note-icons.png") calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -3) / calc(var(--workspace-icon-size, 64px) * 5) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: crisp-edges; image-rendering: pixelated;
 }
 
@@ -1297,25 +1292,25 @@ body[data-slug="reglamento-personal-de-guillermo"] .article-title::before {
 article li a.internal:not(.workspace-file-entry):is([data-slug="identidad"], [href="identidad"], [href$="/identidad"])::before,
 body[data-slug="identidad"] .article-title::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
   background: url("/static/workspace-icons.png")
-    calc(var(--workspace-icon-size, 40px) * -2) calc(var(--workspace-icon-size, 40px) * -1) /
-    calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+    calc(var(--workspace-icon-size, 64px) * -2) calc(var(--workspace-icon-size, 64px) * -1) /
+    calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: pixelated;
 }
 article li a.internal:not(.workspace-file-entry):is([data-slug="formacion/grado-ingenieria-informatica"], [href="formacion/grado-ingenieria-informatica"], [href$="/formacion/grado-ingenieria-informatica"], [href="grado-ingenieria-informatica"], [href="./grado-ingenieria-informatica"])::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
   background: url("/static/workspace-icons.png")
-    calc(var(--workspace-icon-size, 40px) * -2) 0 /
-    calc(var(--workspace-icon-size, 40px) * 4) calc(var(--workspace-icon-size, 40px) * 4) no-repeat;
+    calc(var(--workspace-icon-size, 64px) * -2) 0 /
+    calc(var(--workspace-icon-size, 64px) * 4) calc(var(--workspace-icon-size, 64px) * 4) no-repeat;
   image-rendering: pixelated;
 }
 body:not([data-slug="index"]) article li a.internal:not(.workspace-file-entry):is([data-slug="investigando"], [data-slug="investigando/index"], [href="investigando"], [href$="/investigando"], [href$="/investigando/"], [href$="/investigando/index"])::before {
   content: ""; display: inline-block;
-  width: var(--workspace-icon-size, 40px); height: var(--workspace-icon-size, 40px);
+  width: var(--workspace-icon-size, 64px); height: var(--workspace-icon-size, 64px);
   flex: 0 0 auto; vertical-align: middle; margin-inline-end: .4em;
   background: url("/static/investigando.png") center / contain no-repeat;
   image-rendering: pixelated;

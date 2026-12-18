@@ -313,7 +313,7 @@ Añade `+` para mostrar el aviso abierto inicialmente o `-` para mostrarlo cerra
 > > [!example]- Ejemplo plegado
 > > Contenido del ejemplo.
 
-Los iconos se mantienen en `quartz/static/callout-icons.png`, con celdas de 40 × 40 píxeles. No es necesario añadir imágenes manualmente a las notas.
+Los iconos se mantienen en `quartz/static/callout-icons.png`, con celdas de 64 × 64 píxeles. No es necesario añadir imágenes manualmente a las notas.
 
 ## Convenciones según el contenido
 
