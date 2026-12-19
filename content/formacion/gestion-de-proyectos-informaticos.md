@@ -27,11 +27,13 @@ Asignatura obligatoria del cuarto curso, segundo semestre, de 6 ECTS. La cursé 
 
 ## Extraído del texto base - Por analizar
 
-Síntesis de Pressman y Maxim, *Ingeniería de software. Un enfoque práctico*, 9.ª edición. Las páginas corresponden a la numeración impresa. El caso de la importación de matrículas, sus cifras y las preguntas finales son ejemplos propios para contrastar las ideas del libro.
+Técnicas de gestión recogidas en Pressman y Maxim, *Ingeniería de software. Un enfoque práctico*, 9.ª edición. Las referencias siguen la paginación impresa. El caso del importador de matrículas y las cifras son ejemplos ilustrativos elaborados para esta nota.
 
-### Cómo delimitar el proyecto
+### Alcance y prioridades
 
-**Las cuatro P** (cap. 24, pp. 491–500) permiten detectar huecos en un plan. Si se encarga «importar matrículas», todavía quedan cuatro decisiones pendientes.
+#### Las cuatro P
+
+Usar las cuatro perspectivas del capítulo 24 (pp. 491–500) como lista de comprobación al arrancar el proyecto. Cada pregunta pendiente se convierte en una decisión con responsable y fecha.
 
 | Perspectiva | Decisión que falta |
 | --- | --- |
@@ -40,26 +42,79 @@ Síntesis de Pressman y Maxim, *Ingeniería de software. Un enfoque práctico*, 
 | Proceso | ¿Conviene validar primero un prototipo con Secretaría? ¿Qué revisiones y pruebas hacen falta? |
 | Proyecto | ¿Qué se puede entregar antes de abrir la matrícula y qué dependencias amenazan esa fecha? |
 
+#### W5HH de Boehm
+
 El **principio W5HH** de Boehm (apartado 24.6, p. 501) sirve como guion para la reunión inicial. Hay que justificar **por qué** merece la pena la inversión, precisar **qué** se hará y **cuándo**, identificar **quién** responde de cada tarea y **dónde** se sitúa esa responsabilidad en la organización, acordar **cómo** se trabajará y calcular **cuántos recursos** harán falta.
 
 La distinción entre quién y dónde tiene consecuencias. El equipo puede programar la detección de duplicados, pero Secretaría debe decidir qué combinación de campos identifica una matrícula. Esa decisión externa también necesita responsable y fecha.
 
-### Del alcance a una estimación defendible
+#### Votación por puntos de prioridad
 
-**Viabilidad y recursos** (cap. 25, pp. 505–511). Antes de fijar un plazo, conviene escribir las entradas, salidas, restricciones, interfaces y exclusiones. Para una primera entrega se podría admitir un único formato CSV y dejar fuera la corrección automática de datos. Una prueba con un fichero representativo permitiría comprobar si el lector existente se puede reutilizar y cuánto costaría adaptarlo. También hacen falta un entorno de pruebas y disponibilidad de quien valida los resultados.
+Repartir el mismo presupuesto de puntos entre los participantes. Cada persona distribuye sus puntos entre los requisitos sin reutilizarlos. Sumar los votos por requisito y discutir las diferencias antes de decidir el alcance (apartado 7.2.3, p. 108).
 
-**Dos estimaciones independientes** (pp. 511–519).
+Por ejemplo, con diez puntos se pueden asignar seis a la vista previa, tres al informe de errores y uno a la exportación. Conviene separar antes las obligaciones innegociables. El libro llama a esta votación «póquer de planeación». En este recuadro los puntos expresan prioridad, no esfuerzo.
 
-1. Por producto, descomponer la funcionalidad en lectura, validación, registro e informe. Estimar su tamaño mediante líneas de código o puntos de función y aplicar datos históricos comparables. Los puntos de función consideran entradas, salidas, consultas, ficheros internos e interfaces externas.
-2. Por proceso, cruzar cada función con las actividades que exige. Sumar el esfuerzo de análisis, diseño, construcción, pruebas e integración. Esta matriz ayuda a descubrir trabajo omitido, como probar la recuperación ante una importación interrumpida.
+#### Descomposición del producto
 
-El libro pondera tres escenarios de tamaño mediante **S = (optimista + 4 × más probable + pesimista) / 6**. Para 400, 700 y 1.200 líneas, el resultado es unas 733 líneas. Con una productividad histórica de 100 líneas por persona y día, el esfuerzo estimado sería de 7,3 jornadas-persona. Esa conversión solo tiene sentido si el histórico cubre actividades, lenguaje y condiciones comparables.
+Dividir una petición amplia en funciones con entradas y salidas comprobables (apartado 24.3, p. 497). Para «importar matrículas», separar lectura, validación, registro e informe. Para la validación, precisar qué identifica un duplicado, qué ocurre con las filas erróneas y qué datos recibe el informe. Así se puede estimar cada función y detectar decisiones pendientes.
 
-Si la segunda estimación da 12 jornadas, antes de promediarlas hay que investigar la diferencia. ¿Incluye el histórico las pruebas de integración? ¿Se ha supuesto que el lector es reutilizable sin comprobarlo? En un desarrollo iterativo se puede revisar la previsión con el trabajo que el equipo termina en cada iteración.
+### Estimación del esfuerzo
 
-### Qué determina la fecha de entrega
+#### Estimación por tres valores
 
-**Red de tareas y camino crítico** (cap. 25, pp. 520–530). El esfuerzo mide trabajo acumulado. La duración depende además de las precedencias y de la disponibilidad de personas. Incorporar gente a un proyecto retrasado puede consumir tiempo en formación y coordinación.
+El libro pondera tres escenarios de tamaño mediante **S = (optimista + 4 × más probable + pesimista) / 6**. Para 400, 700 y 1.200 líneas, el resultado es unas 733 líneas.
+
+El peso central favorece el escenario más probable (apartado 25.6.3, pp. 512–514). Conviene conservar los extremos y anotar qué los explica, por ejemplo, si el lector existente admite el formato o exige una adaptación.
+
+#### Estimación por líneas de código (LOC)
+
+Estimar las líneas de cada función, sumarlas y dividir por la productividad histórica en líneas por jornada-persona (apartado 25.6.3, pp. 512–514). Con una productividad histórica de 100 líneas por persona y día, el esfuerzo estimado sería de 7,3 jornadas-persona. Esa conversión solo tiene sentido si el histórico cubre actividades, lenguaje y condiciones comparables.
+
+#### Estimación por puntos de función (FP)
+
+Delimitar el sistema y contar entradas, salidas, consultas, ficheros lógicos internos y ficheros externos de interfaz. Ponderar cada elemento según su complejidad, sumar y aplicar los factores de ajuste del método. Dividir el resultado por la productividad histórica en FP por unidad de esfuerzo (apartado 25.6.4, pp. 514–515).
+
+El envío de un CSV puede contar como una entrada aunque contenga miles de filas. El volumen de datos sí importa al estimar las pruebas de rendimiento.
+
+#### Estimación por puntos de casos de uso (UCP)
+
+Clasificar los actores y casos de uso por complejidad, sumar sus pesos y ajustar el total según los factores técnicos y del entorno. Convertir los puntos en esfuerzo con datos de proyectos comparables (apartado 25.6.6, pp. 517–518).
+
+Al comparar dos importadores, revisar si ambos casos de uso describen con el mismo detalle las excepciones y los reintentos. Un relato más resumido puede ocultar transacciones que también habrá que implementar.
+
+#### Matriz de funciones y actividades
+
+Colocar las funciones en filas y las actividades del proceso en columnas. Estimar cada celda en jornadas-persona y sumar por filas y columnas (apartado 25.6.5, pp. 515–517).
+
+| Función | Análisis y diseño | Desarrollo | Pruebas e integración | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Lectura | 0,5 | 1 | 0,5 | 2 |
+| Validación | 1 | 2 | 1 | 4 |
+| Registro | 1 | 1 | 2 | 4 |
+| Informe | 0,5 | 1 | 0,5 | 2 |
+| **Total** | **3** | **5** | **4** | **12** |
+
+La columna de pruebas obliga a considerar casos como una interrupción a mitad de la carga. Si se estima solo la programación, se pierden siete de las doce jornadas previstas.
+
+#### Reconciliación de estimaciones
+
+Comparar métodos independientes para el mismo alcance y en las mismas unidades (apartado 25.6.7, p. 518). Aquí las LOC sugieren 7,3 jornadas y la matriz, 12. Antes de promediar, comprobar si el histórico incluye integración y si ambas estimaciones suponen el mismo grado de reutilización. Probar el lector con un fichero representativo permitiría revisar ese supuesto.
+
+#### Estimación ágil por historias de usuario
+
+Descomponer cada historia en tareas, estimarlas y sumar su esfuerzo. Contrastar el conjunto de historias con la capacidad disponible en la iteración (apartado 25.6.8, p. 519).
+
+Para «como responsable de Secretaría quiero previsualizar los errores antes de confirmar», incluir la simulación de la carga, la presentación del informe y la prueba de que la vista previa no modifica expedientes.
+
+### Calendario y seguimiento
+
+#### Estructura de desglose del trabajo (EDT)
+
+Refinar cada bloque de trabajo hasta poder asignar un responsable, estimar el esfuerzo y definir un resultado verificable (apartados 25.8–25.10, pp. 523–526). Por ejemplo, dividir «preparar pruebas» en crear datos ficticios, introducir duplicados y documentar el resultado esperado. La EDT identifica el trabajo. Las dependencias se establecen al construir la red.
+
+#### Red de tareas
+
+Anotar los predecesores inmediatos de cada tarea y su duración. Identificar qué tareas pueden solaparse y comprobar si hay recursos suficientes para hacerlo (apartado 25.9, p. 525).
 
 Supongamos que dos personas pueden trabajar en paralelo y que cada tarea requiere una sola persona.
 
@@ -70,15 +125,50 @@ Supongamos que dos personas pueden trabajar en paralelo y que cada tarea requier
 | C. Preparar datos de prueba | A | 3 días |
 | D. Probar la importación completa | B y C | 2 días |
 
+#### Camino crítico y holgura
+
+Sumar las duraciones de cada recorrido desde el inicio hasta la entrega. Con recursos suficientes, el recorrido más largo fija la duración mínima. La holgura total es el retraso que admite una tarea sin mover la fecha final (apartados 25.7 y 25.9–25.10, pp. 520–528).
+
 El esfuerzo suma **12 jornadas-persona**. La entrega más temprana sería al cabo de **9 días** por el camino A → B → D. La tarea C tiene dos días de holgura. Acortarla un día no adelantaría la entrega. Si B y C dependieran de la misma persona y se ejecutaran en serie, harían falta 12 días.
+
+Si C pasa de tres a seis días, A → C → D se convierte en el camino crítico y la entrega pasa al día 10.
+
+#### Seguimiento por hitos
+
+Acordar para cada hito una fecha, una evidencia de finalización y quién la validará. Al llegar a la fecha, contrastar el resultado real con el previsto y actualizar las tareas dependientes (apartado 25.10.2, pp. 528–530).
 
 El [[productividad/gantt|Gantt]] permite representar esas dependencias. En [[productividad/kanban|Kanban]] interesa observar dónde se acumula el trabajo bloqueado. Para el seguimiento, un hito verificable sería «Secretaría comprueba que al importar dos veces el mismo fichero no se duplican matrículas». Con esa evidencia resulta más fácil evaluar el avance que con un porcentaje declarado.
 
-### Qué hacer antes de que falle algo
+### Gestión de riesgos
 
-**Gestión proactiva del riesgo** (cap. 26, pp. 533–547). Conviene distinguir riesgos del proyecto, como perder disponibilidad de personal, riesgos técnicos, como una incompatibilidad de formatos, y riesgos de negocio, como la retirada de financiación. Para poder actuar, describir la condición que origina cada riesgo y su consecuencia.
+#### Refinamiento condición–transición–consecuencia (CTC)
+
+Partir de una condición observable, describir qué podría cambiar y precisar el daño resultante. Dividir las condiciones demasiado amplias hasta encontrar una acción concreta (apartado 26.5, p. 542).
+
+- **Condición.** El proveedor puede modificar el CSV sin previo aviso.
+- **Transición.** Desaparece la columna que identifica al estudiante.
+- **Consecuencia.** Se bloquea la carga y Secretaría debe solicitar otro fichero.
+
+#### Tabla de riesgos y umbral de actuación
+
+Registrar cada riesgo con categoría, probabilidad, impacto y respuesta. Ordenar por prioridad y fijar un umbral de actuación según la tolerancia del proyecto (apartado 26.4, pp. 538–540).
+
+| Riesgo | Probabilidad | Impacto | Respuesta |
+| --- | ---: | --- | --- |
+| Cambio de esquema | 20 % | Bloquea la matrícula | Probar una muestra semanal |
+| Informe sin formato | 40 % | Dificulta la lectura | Revisar en la siguiente iteración |
+
+El primer riesgo merece atención inmediata aunque sea menos probable. El segundo permite seguir matriculando.
+
+#### Cálculo de la exposición al riesgo
+
+Multiplicar la probabilidad por la pérdida si se materializa el riesgo (apartado 26.4.2, pp. 540–542).
 
 Si el proveedor cambia el formato sin avisar, la importación podría fallar al abrirse el plazo. Con una probabilidad estimada del 20 % y un coste de recuperación de 5.000 €, la **exposición al riesgo** es 0,20 × 5.000 € = **1.000 €**. Es una pérdida esperada. Si ocurre el incidente, podrían hacer falta los 5.000 € completos.
+
+Una medida de 600 € que reduzca la probabilidad del 20 % al 10 % ahorraría 500 € de pérdida esperada. Por sí sola, esa reducción no cubre el coste. La decisión podría cambiar si cerrar la matrícula durante un día tuviera consecuencias que los 5.000 € no recogen.
+
+#### Plan de mitigación, seguimiento y gestión (RMMM)
 
 El plan **RMMM** (apartados 26.6 y 26.7) separa tres decisiones que suelen confundirse.
 
@@ -86,35 +176,31 @@ El plan **RMMM** (apartados 26.6 y 26.7) separa tres decisiones que suelen confu
 - **Seguimiento.** El responsable de integración compara una muestra semanal con el esquema acordado. Cualquier columna obligatoria ausente activa una revisión.
 - **Contingencia.** Si llega un fichero incompatible, detener la carga antes de escribir datos, conservar el original y solicitar una exportación compatible.
 
-Una medida de 600 € que reduzca la probabilidad del 20 % al 10 % ahorraría 500 € de pérdida esperada. Por sí sola, esa reducción no cubre el coste. La decisión podría cambiar si cerrar la matrícula durante un día tuviera consecuencias que los 5.000 € no recogen.
+### Calidad y control de cambios
 
-### Cómo interpretar el avance y la calidad
+#### Análisis de Pareto de las causas de defectos
 
-**Medidas, métricas e indicadores** (cap. 23, pp. 461–463 y 476–487). Contar fallos aporta una medida. Relacionarlos con el número de importaciones permite comparar periodos con volúmenes distintos. Si la tasa sube tras cambiar el lector, hay un motivo para investigar esa versión. La coincidencia temporal por sí sola no demuestra la causa.
+Clasificar los defectos por causa, contar su frecuencia, ordenar de mayor a menor y calcular el porcentaje acumulado. Investigar primero las causas que concentran más incidencias y repetir el recuento tras intervenir (apartado 17.6, pp. 347–349).
+
+Si 12 de 20 fallos proceden de fechas ambiguas y otros 5 de identificadores vacíos, dos causas explican el 85 %. Conviene probar reglas explícitas para ambos campos. La proporción 80/20 es orientativa y la gravedad se evalúa por separado.
+
+#### Eficiencia de eliminación de defectos (DRE)
+
+Definir un periodo de observación y contar los errores detectados antes de la entrega (E) y los defectos descubiertos después (D), según el apartado 23.8 (pp. 482–485).
 
 La **eficiencia de eliminación de defectos** se calcula como **DRE = E / (E + D)**. Si se detectan 18 errores antes de entregar y aparecen 2 defectos después, la DRE observada es del 90 %. Si más adelante se descubren otros 4, baja al 75 %. Para comparar entregas hay que fijar ventanas de observación equivalentes y considerar también la gravedad de los fallos.
 
-El **coste de la calidad** (apartado 15.3.2, p. 317) ayuda a interpretar esas cifras. Se puede invertir en prevenir errores al acordar el esquema, en detectarlos mediante revisiones y pruebas, o asumir el coste de corregirlos. Un duplicado descubierto en pruebas exige repetir la carga. En producción puede obligar además a rectificar expedientes y atender reclamaciones.
+#### Análisis del coste de la calidad
 
-### Cambios de alcance y soporte tras la entrega
+Clasificar los costes en prevención, evaluación, fallos internos y fallos externos. Comparar cuánto cuesta evitar un problema con lo que cuesta descubrirlo en pruebas o resolverlo una vez entregado el sistema (apartado 15.3.2, p. 317).
 
-**Control de cambios** (cap. 22, pp. 448–458). Si se pide aceptar hojas de cálculo además de CSV, registrar la petición, identificar los requisitos, componentes, pruebas y manuales afectados, estimar el impacto y decidir quién aprueba la nueva versión del alcance. La trazabilidad debe permitir reconstruir qué se autorizó, qué versión lo incorpora y cómo se verificó.
+En el importador, acordar el esquema es prevención y comprobarlo es evaluación. Corregir un duplicado en pruebas es un coste interno. Rectificar expedientes y atender reclamaciones tras la entrega añade costes externos.
 
-**Mantenimiento** (cap. 27, pp. 550–562). Reservar capacidad para el soporte exige distinguir qué origina el trabajo.
+#### Análisis de impacto y control de cambios
 
-| Tipo | Ejemplo tras la puesta en servicio |
-| --- | --- |
-| Correctivo | Corregir un fallo que duplica registros. |
-| Adaptativo | Ajustar el lector a un cambio obligatorio del sistema de origen. |
-| Perfectivo | Añadir al informe una explicación de cada fila rechazada. |
-| Preventivo | Separar las reglas de validación del lector para facilitar futuros cambios sin alterar el comportamiento actual. |
+Si se pide aceptar hojas de cálculo además de CSV, registrar la petición, identificar los requisitos, componentes, pruebas y manuales afectados, estimar el impacto y decidir quién aprueba la nueva versión del alcance. La trazabilidad debe permitir reconstruir qué se autorizó, qué versión lo incorpora y cómo se verificó.
 
-### Preguntas para analizar
-
-- Si la fecha de apertura es inamovible, ¿qué funcionalidad se podría aplazar sin comprometer la integridad de los datos?
-- Si la preparación de datos de prueba tarda seis días en vez de tres, ¿cuál pasa a ser el camino crítico y qué fecha se puede defender?
-- ¿Qué dato permitiría decidir si merece la pena adaptar el lector existente o sustituirlo?
-- ¿Cómo podría mejorar la DRE y, al mismo tiempo, aumentar el perjuicio para los usuarios?
+Como comprobación final, partir de la versión publicada y localizar la petición, la decisión y las pruebas asociadas (apartado 22.5, pp. 448–452).
 
 ## Bibliografía
 
