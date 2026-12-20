@@ -36,6 +36,9 @@ no se reescriben. En Quartz se respeta la resolución de enlaces nativa (`data-s
 No se modifica el explorador, el grafo ni los callouts.
 
 ## Obsidian (local y sin conexión)
+El [README de instalación](content/.obsidian/plugins/vorator-note-icons/README.md)
+explica cómo instalar el ZIP del plugin con su catálogo desde GitHub.
+
 Abre `content/` como vault o sincroniza su contenido con tu vault. El plugin viene
 preparado en
 [`content/.obsidian/plugins/vorator-note-icons/`](content/.obsidian/plugins/vorator-note-icons/).
