@@ -4,6 +4,8 @@ const { Decoration, ViewPlugin, WidgetType } = require("@codemirror/view");
 
 const DIRECTORY = "note-icons";
 const CATALOG = DIRECTORY + "/catalog.json";
+const isCatalog = path => path === CATALOG || path?.endsWith("/" + CATALOG);
+const isAsset = path => path?.startsWith(DIRECTORY + "/") || path?.includes("/" + DIRECTORY + "/");
 const CLASS = "vorator-note-icon";
 const validId = /^[a-z0-9][a-z0-9-]*$/;
 const validFile = /^[a-z0-9][a-z0-9-]*\.png$/;
@@ -29,7 +31,7 @@ class IconWidget extends WidgetType {
 
 module.exports = class NoteIcons extends Plugin {
   async onload() {
-    this.catalog = new Map();
+    this.catalogs = new Map();
     this.editors = new Set();
     this.sources = new WeakMap();
     this.refreshEffect = StateEffect.define();
@@ -67,9 +69,11 @@ module.exports = class NoteIcons extends Plugin {
     this.registerEvent(this.app.metadataCache.on("resolved", () => this.scheduleRefresh()));
     for (const event of ["create", "modify", "delete", "rename"]) {
       this.registerEvent(this.app.vault.on(event, (file, oldPath) => {
-        if (file.path === CATALOG || oldPath === CATALOG) void this.loadCatalog();
-        else if (file.path.startsWith(DIRECTORY + "/") || oldPath?.startsWith(DIRECTORY + "/") ||
-                 file.extension === "md") this.scheduleRefresh();
+        if (isCatalog(file.path) || isCatalog(oldPath) || event === "rename" && !(file instanceof TFile)) {
+          void this.loadCatalog();
+        } else if (isAsset(file.path) || isAsset(oldPath) || file.extension === "md") {
+          this.scheduleRefresh();
+        }
       }));
     }
     this.registerEvent(this.app.workspace.on("layout-change", () => this.scheduleRefresh()));
@@ -82,29 +86,43 @@ module.exports = class NoteIcons extends Plugin {
 
   async loadCatalog() {
     const revision = ++this.revision;
-    const next = new Map();
-    try {
-      const value = JSON.parse(await this.app.vault.adapter.read(CATALOG));
-      if (value && typeof value === "object" && !Array.isArray(value)) {
-        for (const [id, file] of Object.entries(value)) {
-          if (validId.test(id) && typeof file === "string" && validFile.test(file)) {
-            next.set(id, DIRECTORY + "/" + file);
+    const catalogs = new Map();
+    const paths = this.app.vault.getFiles().map(file => file.path).filter(isCatalog);
+    await Promise.all(paths.map(async path => {
+      const root = path.slice(0, -CATALOG.length);
+      const entries = new Map();
+      catalogs.set(root, entries);
+      try {
+        const value = JSON.parse(await this.app.vault.adapter.read(path));
+        if (value && typeof value === "object" && !Array.isArray(value)) {
+          for (const [id, file] of Object.entries(value)) {
+            if (validId.test(id) && typeof file === "string" && validFile.test(file)) {
+              entries.set(id, root + DIRECTORY + "/" + file);
+            }
           }
         }
-      }
-    } catch { /* missing/invalid catalog: notes remain unchanged */ }
+      } catch { /* missing/invalid catalog: notes remain unchanged */ }
+    }));
     if (this.unloaded || revision !== this.revision) return;
-    this.catalog = next;
+    this.catalogs = catalogs;
     this.scheduleRefresh();
   }
 
   iconUrl(file) {
     if (!(file instanceof TFile) || file.extension !== "md") return null;
     const id = this.app.metadataCache.getFileCache(file)?.frontmatter?.icono;
-    const path = typeof id === "string" ? this.catalog.get(id) : null;
-    if (!path) return null;
-    const icon = this.app.vault.getAbstractFileByPath(path);
-    return icon instanceof TFile ? this.app.vault.getResourcePath(icon) : null;
+    if (typeof id !== "string") return null;
+    let root = file.path.slice(0, file.path.lastIndexOf("/") + 1);
+    while (true) {
+      const catalog = this.catalogs.get(root);
+      if (catalog) {
+        const path = catalog.get(id);
+        const icon = path && this.app.vault.getAbstractFileByPath(path);
+        return icon instanceof TFile ? this.app.vault.getResourcePath(icon) : null;
+      }
+      if (!root) return null;
+      root = root.slice(0, root.lastIndexOf("/", root.length - 2) + 1);
+    }
   }
 
   target(linktext, sourcePath) {

@@ -51,12 +51,13 @@ function fixture() {
       },
     },
     vault: {
+      getFiles: () => [new TFile("note-icons/catalog.json")],
       getAbstractFileByPath: p => p === png.path ? png : null,
       getResourcePath: f => "app://local/" + f.path,
       adapter: { read: async () => '{"kanban":"kanban.png","bad":"../outside.png"}' },
     },
   };
-  instance.catalog = new Map([["kanban", png.path]]);
+  instance.catalogs = new Map([["", new Map([["kanban", png.path]])]]);
   instance.revision = 0;
   instance.scheduleRefresh = () => {};
   return { instance, source, file, png, cache };
@@ -65,7 +66,7 @@ function fixture() {
 test("same local catalog, unknown and missing files, encoded paths and headings", async () => {
   const { instance, source, file, png, cache } = fixture();
   await instance.loadCatalog();
-  assert.equal(instance.catalog.size, 1);
+  assert.equal(instance.catalogs.get("").size, 1);
   assert.equal(instance.target("productividad/Kanban#Tablero", source.path), file);
   assert.equal(instance.iconUrl(file), "app://local/" + png.path);
   file.path = "productividad/Tablero ágil.md";
@@ -76,6 +77,29 @@ test("same local catalog, unknown and missing files, encoded paths and headings"
   assert.equal(instance.iconUrl(file), null);
   cache.get(file).frontmatter.icono = "kanban";
   png.path = "note-icons/renamed.png";
+  assert.equal(instance.iconUrl(file), null);
+});
+
+test("notes in a nested site use its catalog, while other notes use the vault catalog", async () => {
+  const { instance, source, file, png, cache } = fixture();
+  const prefix = "Vorator científico/content/";
+  file.path = prefix + file.path;
+  const nestedPng = new TFile(prefix + "note-icons/tablero.png");
+  instance.app.vault.getFiles = () => [
+    new TFile("note-icons/catalog.json"),
+    new TFile(prefix + "note-icons/catalog.json"),
+  ];
+  instance.app.vault.adapter.read = async path =>
+    path.startsWith(prefix) ? '{"kanban":"tablero.png"}' : '{"kanban":"kanban.png"}';
+  instance.app.vault.getAbstractFileByPath = path =>
+    [png, nestedPng].find(icon => icon.path === path);
+  cache.get(source).frontmatter = { icono: "kanban" };
+  await instance.loadCatalog();
+  assert.equal(instance.iconUrl(file), "app://local/" + nestedPng.path);
+  assert.equal(instance.iconUrl(source), "app://local/" + png.path);
+
+  instance.app.vault.adapter.read = async () => '{';
+  await instance.loadCatalog();
   assert.equal(instance.iconUrl(file), null);
 });
 

@@ -40,8 +40,11 @@ Abre `content/` como vault o sincroniza su contenido con tu vault. El plugin vie
 preparado en
 [`content/.obsidian/plugins/vorator-note-icons/`](content/.obsidian/plugins/vorator-note-icons/).
 Si el vault está en otra ubicación, copia esa carpeta completa a
-`.obsidian/plugins/vorator-note-icons/` dentro del vault, y copia
-`note-icons/` en la raíz del vault.
+`.obsidian/plugins/vorator-note-icons/` en la raíz del vault. Si el proyecto
+está en una subcarpeta de ese vault, deja `note-icons/` junto a las notas del
+sitio, dentro de `content/`. El plugin usa el catálogo más cercano en las
+carpetas ascendentes de cada nota. Si copias las notas sueltas a la raíz del
+vault, coloca allí también `note-icons/`.
 
 1. Abre Ajustes → Plugins de la comunidad; desactiva el modo restringido si procede.
 2. Activa **Vorator Scientiae – Iconos de notas**. Si no aparece, reinicia Obsidian.
