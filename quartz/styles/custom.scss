@@ -773,7 +773,7 @@ html:root, html:root * {
 .workspace-file-entry[data-file-icon="tecnologia"] .workspace-file-icon { background: url("/static/workspace-icons.png") -64px -128px / 256px 256px no-repeat; }
 .workspace-file-entry[data-file-icon="fotografia"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px -128px / 256px 256px no-repeat; }
 .workspace-file-entry[data-file-icon="idiomas/lengua-de-signos-espanola"] .workspace-file-icon { background: url("/static/workspace-icons.png") -192px -128px / 256px 256px no-repeat; }
-.workspace-file-entry[data-file-icon="formacion/grado-ingenieria-informatica"] .workspace-file-icon { background: url("/static/workspace-icons.png") -128px 0px / 256px 256px no-repeat; }
+.workspace-file-entry[data-file-icon="formacion/grado-ingenieria-informatica"] .workspace-file-icon { background: url("/static/workspace-icons.png") -64px -192px / 256px 256px no-repeat; }
 .workspace-file-entry[data-file-icon="investigando"] .workspace-file-icon { width:64px; height:64px; flex-basis:64px; background:url("/static/investigando.png") center / 64px 64px no-repeat; }
 /* Keep the avatar's border outside its native pixel dimensions. */
 .workspace-logo img { box-sizing: content-box; max-width: none; }

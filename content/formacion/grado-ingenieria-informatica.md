@@ -2,7 +2,7 @@
 reviewed: true
 graphColor: "#73bc8c"
 graphParent: "index"
-icono: formacion.png
+icono: uned.png
 aliases:
   - grado-ingenieria-informatica
   - formacion/index

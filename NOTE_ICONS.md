@@ -14,7 +14,8 @@ icono: aleman.png
 Usa minúsculas ASCII, dígitos y guiones en los nombres. Para pixel art se
 recomiendan 64 × 64 px y fondo transparente. Puedes reutilizar un PNG en
 varias notas y reemplazarlo conservando su nombre. Borra la propiedad para
-quitar el icono. Si el PNG no existe, la nota y sus enlaces se muestran sin
+quitar el icono. Para las notas académicas de la UNED, puedes usar `icono: uned.png`.
+Si el PNG no existe, la nota y sus enlaces se muestran sin
 icono. Los valores antiguos como `icono: aleman` se leen como `aleman.png`.
 Si usabas un alias personalizado, sustituye ese alias por el nombre del archivo PNG.
 
