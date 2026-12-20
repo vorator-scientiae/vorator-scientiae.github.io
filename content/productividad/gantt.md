@@ -1,5 +1,5 @@
 ---
-icono: gantt
+icono: gantt.png
 reviewed: true
 title: Diagrama de Gantt
 description: Representación temporal de actividades, hitos y dependencias de un proyecto.

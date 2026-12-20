@@ -1,6 +1,6 @@
 ---
 graphColor: "#c19bed"
-icono: aleman
+icono: aleman.png
 graphParent: "idiomas/index"
 title: Alemán — Deutsch
 description: Refranes, frases personales y referencias culturales en alemán.

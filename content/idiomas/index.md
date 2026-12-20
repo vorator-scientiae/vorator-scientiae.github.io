@@ -1,6 +1,6 @@
 ---
 graphColor: "#c19bed"
-icono: idiomas
+icono: idiomas.png
 graphParent: "index"
 title: Rincón de idiomas
 description: Lenguas, expresiones memorables, referencias culturales y recursos para aprender.

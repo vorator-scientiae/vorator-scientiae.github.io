@@ -1,9 +1,9 @@
 {
   "id": "vorator-note-icons",
   "name": "Vorator Scientiae – Iconos de notas",
-  "version": "1.0.1",
+  "version": "1.2.0",
   "minAppVersion": "1.5.0",
-  "description": "Iconos locales del frontmatter en títulos y enlaces de notas.",
+  "description": "Títulos editoriales editables e iconos locales del frontmatter.",
   "author": "Vorator Scientiae",
   "isDesktopOnly": false
 }

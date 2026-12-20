@@ -1,5 +1,5 @@
 ---
-icono: timeboxing
+icono: timeboxing.png
 reviewed: true
 aliases:
   - timeboxing

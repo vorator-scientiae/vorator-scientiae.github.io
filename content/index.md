@@ -1,6 +1,6 @@
 ---
 graphColor: "#a0adc0"
-icono: home
+icono: home.png
 title: Inicio
 description: Portfolio profesional y jardín digital.
 ---

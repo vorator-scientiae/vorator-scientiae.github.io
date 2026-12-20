@@ -4,7 +4,7 @@ import BodyConstructor from "./Body"
 import { WorkspaceHeader, WorkspaceFooter, workspaceData, WorkspaceReferences } from "./WorkspaceChrome"
 import { WorkspaceReviewBanner, WorkspaceReviewIndex, editorialSlug } from "./WorkspaceReview"
 import { siteBasePath } from "../util/basePath"
-import { noteIconStyles, readNoteIconCatalog } from "../util/noteIcons"
+import { noteIconStyles, readNoteIconFiles } from "../util/noteIcons"
 import {
   CSSResource,
   JSResource,
@@ -463,7 +463,7 @@ export function renderPage(
   // Under --serve the dev server serves the site below --baseDir (not baseUrl's path)
   const basePath = siteBasePath(componentData.ctx.argv, cfg.baseUrl)
   const icons = noteIconStyles(
-    readNoteIconCatalog(componentData.ctx.argv.directory),
+    readNoteIconFiles(componentData.ctx.argv.directory),
     componentData.allFiles,
     componentData.fileData,
     slug,

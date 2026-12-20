@@ -9,7 +9,7 @@ import { unreadableFileError } from "../../util/pluginErrors"
 import { QuartzConfig } from "../../cfg"
 import { visit } from "unist-util-visit"
 import { Element } from "hast"
-import { readNoteIconCatalog } from "../../util/noteIcons"
+import { noteIconPath, readNoteIconFiles } from "../../util/noteIcons"
 
 function getPageTypeExtensions(ctx: BuildCtx): Set<string> {
   const extensions = new Set<string>()
@@ -44,10 +44,13 @@ function decode(value: string): string {
  * page's output location (its slug), and point at slugified file names.
  */
 function extractAssetReferences(content: ProcessedContent[], directory: string): Set<string> {
-  // Icons are referenced by render-time CSS rather than Markdown image nodes.
-  const assets = new Set<string>(readNoteIconCatalog(directory).values())
+  const assets = new Set<string>()
+  const iconFiles = readNoteIconFiles(directory)
 
   for (const [tree, file] of content) {
+    // Icons are referenced by render-time CSS rather than Markdown image nodes.
+    const icon = noteIconPath(file.data.frontmatter)
+    if (icon && iconFiles.has(icon)) assets.add(icon)
     const location = file.data.slug ?? file.data.relativePath ?? ""
     const baseDir = path.posix.dirname(location) === "." ? "" : path.posix.dirname(location)
 
@@ -154,7 +157,7 @@ export const Assets: QuartzEmitterPlugin = () => {
       // themselves appearing in changeEvents. In that case, reconcile the
       // full candidate set against the freshly-extracted references instead
       // of only looking at what changed on disk.
-      const markdownChanged = changeEvents.some((e) => path.extname(e.path) === ".md" || e.path === "note-icons/catalog.json")
+      const markdownChanged = changeEvents.some((e) => path.extname(e.path) === ".md")
 
       if (publishAssets === "referenced" && markdownChanged) {
         const referencedAssets = extractAssetReferences(content, ctx.argv.directory)
@@ -182,11 +185,8 @@ export const Assets: QuartzEmitterPlugin = () => {
           continue
         }
 
-        if (publishAssets === "referenced" && !isReferenced(referencedAssets!, changeEvent.path)) {
-          continue
-        }
-
         if (changeEvent.type === "add" || changeEvent.type === "change") {
+          if (referencedAssets && !isReferenced(referencedAssets, changeEvent.path)) continue
           try {
             yield copyFile(ctx.argv, changeEvent.path)
           } catch (err) {

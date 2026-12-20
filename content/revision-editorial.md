@@ -1,7 +1,7 @@
 ---
 graphColor: "#a0adc0"
 graphParent: "index"
-icono: revision-editorial
+icono: revision-editorial.png
 title: Revisión editorial y transparencia
 description: Política de uso de IA y estado de revisión humana de los contenidos de Vorator Scientiae.
 reviewed: true

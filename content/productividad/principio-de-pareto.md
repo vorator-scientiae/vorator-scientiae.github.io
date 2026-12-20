@@ -1,5 +1,5 @@
 ---
-icono: pareto
+icono: pareto.png
 reviewed: true
 aliases:
   - Regla del 80/20

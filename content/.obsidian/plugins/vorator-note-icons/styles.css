@@ -25,3 +25,8 @@ img.vorator-note-icon-widget {
   image-rendering: pixelated;
 }
 img.vorator-note-icon-widget[hidden] { display: none; }
+
+.inline-title.vorator-native-title-hidden,
+body.show-inline-title .vorator-editorial-title ~ .metadata-container .metadata-property[data-property-key="title"] {
+  display: none !important;
+}

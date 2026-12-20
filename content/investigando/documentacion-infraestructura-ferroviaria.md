@@ -1,5 +1,5 @@
 ---
-icono: documentacion-ferroviaria
+icono: documentacion-ferroviaria.png
 title: Documentación pública y señalización ferroviaria
 description: Investigación abierta sobre documentación oficial y nomenclatura de señales ferroviarias.
 graphParent: "investigando/index"

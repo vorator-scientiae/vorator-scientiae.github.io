@@ -3,7 +3,7 @@ title: Investigando
 description: Cuaderno de investigación sobre ingeniería del software, psicología, tecnologías y métodos que estoy explorando.
 graphParent: "index"
 graphColor: "#e5ba62"
-icono: investigando
+icono: investigando.png
 reviewed: false
 tags: [investigacion, aprendizaje, ingenieria-del-software]
 ---

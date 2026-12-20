@@ -2,35 +2,24 @@ import fs from "node:fs"
 import path from "node:path"
 import type { QuartzPluginData } from "../plugins/vfile"
 
-export const iconDirectory = "note-icons"
-const validId = /^[a-z0-9][a-z0-9-]*$/
-const validFile = /^[a-z0-9][a-z0-9-]*\.png$/
+const iconDirectory = "note-icons"
+const validIcon = /^[a-z0-9][a-z0-9-]*(?:\.png)?$/
 
-/** Only individual local PNGs listed in the vault catalog may be rendered or published. */
-export function readNoteIconCatalog(directory: string): Map<string, string> {
-  const result = new Map<string, string>()
+export function readNoteIconFiles(directory: string): ReadonlySet<string> {
   try {
-    const data: unknown = JSON.parse(fs.readFileSync(path.join(directory, iconDirectory, "catalog.json"), "utf8"))
-    if (!data || typeof data !== "object" || Array.isArray(data)) return result
-    for (const [id, file] of Object.entries(data)) {
-      if (!validId.test(id) || typeof file !== "string" || !validFile.test(file)) continue
-      const relative = `${iconDirectory}/${file}`
-      // A missing file, or an unexpected directory/symlink, is simply not an icon.
-      try {
-        if (fs.lstatSync(path.join(directory, relative)).isFile()) result.set(id, relative)
-      } catch {
-        continue
-      }
-    }
+    return new Set(fs.readdirSync(path.join(directory, iconDirectory), { withFileTypes: true })
+      .filter(entry => entry.isFile() && entry.name.endsWith(".png") && validIcon.test(entry.name))
+      .map(entry => `${iconDirectory}/${entry.name}`))
   } catch {
-    // The feature is optional: an absent or malformed catalog doesn't break the site.
+    return new Set()
   }
-  return result
 }
 
-export function noteIcon(catalog: ReadonlyMap<string, string>, frontmatter: Record<string, unknown> | undefined): string | undefined {
-  const id = frontmatter?.icono
-  return typeof id === "string" ? catalog.get(id) : undefined
+export function noteIconPath(frontmatter: Record<string, unknown> | undefined): string | undefined {
+  const name = frontmatter?.icono
+  if (typeof name !== "string" || !validIcon.test(name)) return undefined
+  // Existing Vorator notes used the basename as the identifier.
+  return `${iconDirectory}/${name.endsWith(".png") ? name : name + ".png"}`
 }
 
 function publicNote(file: QuartzPluginData): boolean {
@@ -55,26 +44,30 @@ const mentionScope = ":is(article,.workspace-outgoing,.recent-notes,.workspace-r
  * resolved link and never matches mere basename suffixes in a different folder.
  */
 export function noteIconStyles(
-  catalog: ReadonlyMap<string, string>,
+  iconFiles: ReadonlySet<string>,
   files: readonly QuartzPluginData[],
   currentFile: QuartzPluginData,
   currentSlug: string,
   basePath: string,
 ): string {
-  if (!catalog.size) return ""
+  if (!iconFiles.size) return ""
+  const iconFor = (file: QuartzPluginData) => {
+    const icon = noteIconPath(file.frontmatter)
+    return icon && iconFiles.has(icon) ? icon : undefined
+  }
   const addresses = new Map<string, string | undefined>()
   const published = files.filter(publicNote)
   // Actual page paths take precedence over aliases, including pages without icons.
-  for (const file of published) addresses.set(file.slug!, noteIcon(catalog, file.frontmatter))
+  for (const file of published) addresses.set(file.slug!, iconFor(file))
   for (const file of published) {
     for (const alias of file.aliases ?? []) {
-      if (!addresses.has(alias)) addresses.set(alias, noteIcon(catalog, file.frontmatter))
+      if (!addresses.has(alias)) addresses.set(alias, iconFor(file))
     }
   }
   const styles: string[] = []
   const declarations = (icon: string) =>
     `{--workspace-note-icon-content:"";--workspace-note-icon:url(${cssString(basePath + "/" + icon)})}`
-  const own = noteIcon(catalog, currentFile.frontmatter)
+  const own = iconFor(currentFile)
   if (own && currentSlug !== "404") styles.push(`.article-title::before${declarations(own)}`)
 
   const currentDir = path.posix.dirname(currentSlug)

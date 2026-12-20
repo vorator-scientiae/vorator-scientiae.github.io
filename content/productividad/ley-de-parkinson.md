@@ -1,5 +1,5 @@
 ---
-icono: parkinson
+icono: parkinson.png
 reviewed: true
 aliases:
   - ley-de-parkinson

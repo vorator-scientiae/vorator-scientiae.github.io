@@ -1,7 +1,7 @@
 ---
 graphColor: "#dca85c"
 graphParent: "index"
-icono: proyectos
+icono: proyectos.png
 reviewed: true
 title: Proyectos
 ---

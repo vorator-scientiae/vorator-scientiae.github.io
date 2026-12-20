@@ -1,5 +1,5 @@
 ---
-icono: zettelkasten
+icono: zettelkasten.png
 title: Zettelkasten
 description: Método de gestión del conocimiento basado en notas conectadas y su aplicación personal en Vorator Scientiae.
 reviewed: false

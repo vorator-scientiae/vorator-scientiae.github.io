@@ -1,14 +1,13 @@
-const { Plugin, MarkdownView, TFile, editorInfoField, editorLivePreviewField, parseLinktext } = require("obsidian");
+const { Plugin, MarkdownView, Notice, TFile, editorInfoField, editorLivePreviewField, parseLinktext } = require("obsidian");
 const { StateEffect } = require("@codemirror/state");
 const { Decoration, ViewPlugin, WidgetType } = require("@codemirror/view");
 
 const DIRECTORY = "note-icons";
-const CATALOG = DIRECTORY + "/catalog.json";
-const isCatalog = path => path === CATALOG || path?.endsWith("/" + CATALOG);
-const isAsset = path => path?.startsWith(DIRECTORY + "/") || path?.includes("/" + DIRECTORY + "/");
+const isAsset = path => path?.split("/").includes(DIRECTORY);
 const CLASS = "vorator-note-icon";
-const validId = /^[a-z0-9][a-z0-9-]*$/;
-const validFile = /^[a-z0-9][a-z0-9-]*\.png$/;
+const HIDDEN_TITLE = "vorator-native-title-hidden";
+const validIcon = /^[a-z0-9][a-z0-9-]*(?:\.png)?$/;
+const singleLine = text => text.trim().replace(/\s*\r?\n\s*/g, " ");
 
 class IconWidget extends WidgetType {
   constructor(url) {
@@ -30,12 +29,11 @@ class IconWidget extends WidgetType {
 }
 
 module.exports = class NoteIcons extends Plugin {
-  async onload() {
-    this.catalogs = new Map();
+  onload() {
     this.editors = new Set();
+    this.headings = new Map();
     this.sources = new WeakMap();
     this.refreshEffect = StateEffect.define();
-    this.revision = 0;
     this.unloaded = false;
     this.timer = null;
     const plugin = this;
@@ -53,10 +51,14 @@ module.exports = class NoteIcons extends Plugin {
         this.view = view;
         plugin.editors.add(view);
         this.decorations = plugin.decorations(view);
+        plugin.scheduleRefresh();
       }
       update(update) {
+        const modeChanged = update.startState.field(editorLivePreviewField, false) !==
+          update.state.field(editorLivePreviewField, false);
+        if (modeChanged) plugin.scheduleRefresh();
         if (update.docChanged || update.viewportChanged ||
-            update.startState.field(editorLivePreviewField, false) !== update.state.field(editorLivePreviewField, false) ||
+            modeChanged ||
             update.startState.field(editorInfoField, false)?.file !== update.state.field(editorInfoField, false)?.file ||
             update.transactions.some(t => t.effects.some(e => e.is(plugin.refreshEffect)))) {
           this.decorations = plugin.decorations(update.view);
@@ -69,9 +71,8 @@ module.exports = class NoteIcons extends Plugin {
     this.registerEvent(this.app.metadataCache.on("resolved", () => this.scheduleRefresh()));
     for (const event of ["create", "modify", "delete", "rename"]) {
       this.registerEvent(this.app.vault.on(event, (file, oldPath) => {
-        if (isCatalog(file.path) || isCatalog(oldPath) || event === "rename" && !(file instanceof TFile)) {
-          void this.loadCatalog();
-        } else if (isAsset(file.path) || isAsset(oldPath) || file.extension === "md") {
+        if (isAsset(file.path) || isAsset(oldPath) || file.extension === "md" ||
+            event === "rename" && !(file instanceof TFile)) {
           this.scheduleRefresh();
         }
       }));
@@ -81,45 +82,19 @@ module.exports = class NoteIcons extends Plugin {
     this.app.workspace.onLayoutReady(() => {
       if (!this.unloaded) this.scheduleRefresh();
     });
-    await this.loadCatalog();
-  }
-
-  async loadCatalog() {
-    const revision = ++this.revision;
-    const catalogs = new Map();
-    const paths = this.app.vault.getFiles().map(file => file.path).filter(isCatalog);
-    await Promise.all(paths.map(async path => {
-      const root = path.slice(0, -CATALOG.length);
-      const entries = new Map();
-      catalogs.set(root, entries);
-      try {
-        const value = JSON.parse(await this.app.vault.adapter.read(path));
-        if (value && typeof value === "object" && !Array.isArray(value)) {
-          for (const [id, file] of Object.entries(value)) {
-            if (validId.test(id) && typeof file === "string" && validFile.test(file)) {
-              entries.set(id, root + DIRECTORY + "/" + file);
-            }
-          }
-        }
-      } catch { /* missing/invalid catalog: notes remain unchanged */ }
-    }));
-    if (this.unloaded || revision !== this.revision) return;
-    this.catalogs = catalogs;
     this.scheduleRefresh();
   }
 
   iconUrl(file) {
     if (!(file instanceof TFile) || file.extension !== "md") return null;
-    const id = this.app.metadataCache.getFileCache(file)?.frontmatter?.icono;
-    if (typeof id !== "string") return null;
+    const name = this.app.metadataCache.getFileCache(file)?.frontmatter?.icono;
+    if (typeof name !== "string" || !validIcon.test(name)) return null;
+    const filename = name.endsWith(".png") ? name : name + ".png";
+    const relative = DIRECTORY + "/" + filename;
     let root = file.path.slice(0, file.path.lastIndexOf("/") + 1);
     while (true) {
-      const catalog = this.catalogs.get(root);
-      if (catalog) {
-        const path = catalog.get(id);
-        const icon = path && this.app.vault.getAbstractFileByPath(path);
-        return icon instanceof TFile ? this.app.vault.getResourcePath(icon) : null;
-      }
+      const icon = this.app.vault.getAbstractFileByPath(root + relative);
+      if (icon instanceof TFile) return this.app.vault.getResourcePath(icon);
       if (!root) return null;
       root = root.slice(0, root.lastIndexOf("/", root.length - 2) + 1);
     }
@@ -155,6 +130,110 @@ module.exports = class NoteIcons extends Plugin {
     this.decorate(link, this.iconUrl(this.target(text, sourcePath)));
   }
 
+  editorialTitle(file) {
+    const title = this.app.metadataCache.getFileCache(file)?.frontmatter?.title;
+    return (typeof title === "string" && title.trim()) || file.basename;
+  }
+
+  restoreHeading(view) {
+    const heading = this.headings.get(view);
+    if (!heading) return;
+    heading.editor.onblur = null;
+    heading.editor.remove();
+    heading.native.classList.remove(HIDDEN_TITLE);
+    this.headings.delete(view);
+  }
+
+  refreshHeading(view) {
+    const file = view.file;
+    const native = view.inlineTitleEl;
+    const visible = file instanceof TFile && file.extension === "md" && native &&
+      view.contentEl.contains(native) && (view.getMode() === "preview" || view.getState().source === false);
+    let heading = this.headings.get(view);
+    if (heading && (!visible || heading.file !== file || heading.native !== native)) {
+      this.restoreHeading(view);
+      heading = undefined;
+    }
+    if (!visible) return;
+
+    if (!heading) {
+      // Reuse Obsidian's theme class, with a separate editing element and no rename handlers.
+      const editor = native.ownerDocument.createElement("div");
+      editor.className = "inline-title vorator-editorial-title";
+      editor.setAttribute("contenteditable", "plaintext-only");
+      if (editor.contentEditable !== "plaintext-only") editor.contentEditable = "true";
+      editor.spellcheck = native.spellcheck;
+      editor.setAttribute("autocapitalize", "on");
+      editor.setAttribute("enterkeyhint", "done");
+      editor.setAttribute("role", "textbox");
+      editor.setAttribute("aria-label", "Título editorial");
+      heading = { native, editor, file, initial: null, draft: null, saving: false };
+      this.headings.set(view, heading);
+      editor.onfocus = () => {
+        heading.initial = editor.textContent;
+        heading.draft = null;
+      };
+      editor.oninput = () => {
+        heading.initial ??= this.editorialTitle(file);
+        heading.draft = editor.innerText;
+      };
+      editor.onblur = () => void this.saveHeading(heading);
+      editor.onkeydown = event => {
+        if (event.isComposing || (event.key !== "Enter" && event.key !== "Escape")) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.key === "Escape") {
+          heading.initial = null;
+          editor.textContent = this.editorialTitle(file);
+        } else {
+          void this.saveHeading(heading);
+        }
+        editor.blur();
+      };
+      editor.onbeforeinput = event => {
+        if (event.isComposing || !["insertLineBreak", "insertParagraph"].includes(event.inputType)) return;
+        event.preventDefault();
+        void this.saveHeading(heading);
+        editor.blur();
+      };
+    }
+    const { editor } = heading;
+    if (native.nextElementSibling !== editor) native.after(editor);
+    native.classList.add(HIDDEN_TITLE);
+    if (heading.initial === null && !heading.saving) {
+      const title = this.editorialTitle(file);
+      if (editor.textContent !== title) editor.textContent = title;
+    }
+    this.decorate(editor, this.iconUrl(file));
+  }
+
+  async saveHeading(heading) {
+    const { file, editor, initial } = heading;
+    heading.initial = null;
+    if (this.unloaded || initial === null || heading.saving) return;
+    const title = singleLine(heading.draft ?? editor.innerText);
+    if (title === singleLine(initial)) {
+      this.scheduleRefresh();
+      return;
+    }
+    heading.saving = true;
+    const editable = editor.contentEditable;
+    editor.contentEditable = "false";
+    try {
+      await this.app.fileManager.processFrontMatter(file, frontmatter => {
+        if (title) frontmatter.title = title;
+        else delete frontmatter.title;
+      });
+    } catch (error) {
+      new Notice("No se pudo guardar el título de la nota.");
+      console.error("Vorator: error al guardar el título editorial", error);
+    } finally {
+      heading.saving = false;
+      editor.contentEditable = editable;
+      this.scheduleRefresh();
+    }
+  }
+
   decorations(view) {
     const state = view.state;
     const file = state.field(editorInfoField, false)?.file;
@@ -187,17 +266,18 @@ module.exports = class NoteIcons extends Plugin {
     this.timer = setTimeout(() => {
       this.timer = null;
       if (this.unloaded) return;
+      const closed = new Set(this.headings.keys());
       this.app.workspace.iterateAllLeaves(leaf => {
         const view = leaf.view;
         if (!(view instanceof MarkdownView) || !view.file) return;
-        for (const title of view.contentEl.querySelectorAll(".inline-title")) {
-          this.decorate(title, this.iconUrl(view.file));
-        }
+        closed.delete(view);
+        this.refreshHeading(view);
         for (const link of view.contentEl.querySelectorAll(".markdown-reading-view a.internal-link")) {
           const source = this.sources.get(link);
           this.decorateLink(link, source instanceof TFile ? source.path : source || view.file.path);
         }
       });
+      for (const view of closed) this.restoreHeading(view);
       for (const view of this.editors) view.dispatch({ effects: this.refreshEffect.of(null) });
     }, 40);
   }
@@ -205,6 +285,7 @@ module.exports = class NoteIcons extends Plugin {
   onunload() {
     this.unloaded = true;
     if (this.timer !== null) clearTimeout(this.timer);
+    for (const view of this.headings.keys()) this.restoreHeading(view);
     this.app.workspace.iterateAllLeaves(leaf => {
       if (!(leaf.view instanceof MarkdownView)) return;
       for (const el of leaf.view.contentEl.querySelectorAll("." + CLASS)) this.decorate(el, null);

@@ -1,5 +1,5 @@
 ---
-icono: kanban
+icono: kanban.png
 reviewed: true
 aliases:
   - kanban

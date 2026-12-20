@@ -11,6 +11,7 @@ class TFile {
   constructor(path) {
     this.path = path;
     this.extension = path.split(".").pop();
+    this.basename = path.split("/").pop().replace(/\.[^.]+$/, "");
   }
 }
 class WidgetType {}
@@ -38,7 +39,7 @@ function fixture() {
   const source = new TFile("carpeta/Nota de origen.md");
   const png = new TFile("note-icons/kanban.png");
   const cache = new Map([
-    [file, { frontmatter: { icono: "kanban" } }],
+    [file, { frontmatter: { icono: "kanban.png" } }],
     [source, { links: [] }],
   ]);
   let target = file;
@@ -51,56 +52,44 @@ function fixture() {
       },
     },
     vault: {
-      getFiles: () => [new TFile("note-icons/catalog.json")],
       getAbstractFileByPath: p => p === png.path ? png : null,
       getResourcePath: f => "app://local/" + f.path,
-      adapter: { read: async () => '{"kanban":"kanban.png","bad":"../outside.png"}' },
     },
   };
-  instance.catalogs = new Map([["", new Map([["kanban", png.path]])]]);
-  instance.revision = 0;
-  instance.scheduleRefresh = () => {};
   return { instance, source, file, png, cache };
 }
 
-test("same local catalog, unknown and missing files, encoded paths and headings", async () => {
+test("direct PNG, legacy basename, missing files, encoded paths and headings", () => {
   const { instance, source, file, png, cache } = fixture();
-  await instance.loadCatalog();
-  assert.equal(instance.catalogs.get("").size, 1);
   assert.equal(instance.target("productividad/Kanban#Tablero", source.path), file);
   assert.equal(instance.iconUrl(file), "app://local/" + png.path);
   file.path = "productividad/Tablero ágil.md";
   assert.equal(instance.target("productividad/Tablero%20%C3%A1gil#Ejemplo", source.path), file);
   assert.equal(instance.target("productividad/Kanban", source.path), null);
   assert.equal(instance.target("https://example.com/note", source.path), null);
-  cache.get(file).frontmatter.icono = "desconocido";
-  assert.equal(instance.iconUrl(file), null);
+  for (const value of ["desconocido.png", "../kanban.png", "https://example.com/kanban.png", ["kanban.png"]]) {
+    cache.get(file).frontmatter.icono = value;
+    assert.equal(instance.iconUrl(file), null);
+  }
   cache.get(file).frontmatter.icono = "kanban";
+  assert.equal(instance.iconUrl(file), "app://local/" + png.path);
   png.path = "note-icons/renamed.png";
   assert.equal(instance.iconUrl(file), null);
 });
 
-test("notes in a nested site use its catalog, while other notes use the vault catalog", async () => {
+test("PNG in the nearest note-icons directory takes precedence", () => {
   const { instance, source, file, png, cache } = fixture();
   const prefix = "Vorator científico/content/";
   file.path = prefix + file.path;
-  const nestedPng = new TFile(prefix + "note-icons/tablero.png");
-  instance.app.vault.getFiles = () => [
-    new TFile("note-icons/catalog.json"),
-    new TFile(prefix + "note-icons/catalog.json"),
-  ];
-  instance.app.vault.adapter.read = async path =>
-    path.startsWith(prefix) ? '{"kanban":"tablero.png"}' : '{"kanban":"kanban.png"}';
-  instance.app.vault.getAbstractFileByPath = path =>
-    [png, nestedPng].find(icon => icon.path === path);
-  cache.get(source).frontmatter = { icono: "kanban" };
-  await instance.loadCatalog();
+  const nestedPng = new TFile(prefix + "note-icons/kanban.png");
+  const files = [png, nestedPng];
+  instance.app.vault.getAbstractFileByPath = path => files.find(icon => icon.path === path);
+  cache.get(source).frontmatter = { icono: "kanban.png" };
   assert.equal(instance.iconUrl(file), "app://local/" + nestedPng.path);
   assert.equal(instance.iconUrl(source), "app://local/" + png.path);
 
-  instance.app.vault.adapter.read = async () => '{';
-  await instance.loadCatalog();
-  assert.equal(instance.iconUrl(file), null);
+  files.pop();
+  assert.equal(instance.iconUrl(file), "app://local/" + png.path);
 });
 
 test("reading view is idempotent: no inserted text or duplicate icons", () => {
@@ -146,4 +135,48 @@ test("live preview decorates the parsed alias once; stale cache and source mode 
   assert.equal(instance.decorations(view).length, 0);
   live = false; text = original;
   assert.equal(instance.decorations(view).length, 0);
+});
+
+test("the editorial title falls back to the basename for absent, blank and invalid values", () => {
+  const { instance, file, cache } = fixture();
+  for (const title of [undefined, "", " \t ", 42, false, ["Título"], { text: "Título" }]) {
+    cache.get(file).frontmatter.title = title;
+    assert.equal(instance.editorialTitle(file), "Kanban");
+  }
+  cache.get(file).frontmatter.title = "  Gestión de proyectos informáticos  ";
+  assert.equal(instance.editorialTitle(file), "Gestión de proyectos informáticos");
+});
+
+test("heading edits only write title through processFrontMatter and clear it when emptied", async () => {
+  const { instance, file, cache } = fixture();
+  const frontmatter = cache.get(file).frontmatter;
+  frontmatter.reviewed = false;
+  frontmatter.aliases = ["Tablero"];
+  let writes = 0;
+  instance.scheduleRefresh = () => {};
+  instance.app.fileManager = {
+    processFrontMatter: async (target, edit) => {
+      assert.equal(target, file);
+      writes++;
+      edit(frontmatter);
+    },
+  };
+  const editor = { innerText: "Kanban", contentEditable: "plaintext-only" };
+  const heading = { file, editor, initial: "Kanban", saving: false };
+  await instance.saveHeading(heading);
+  assert.equal(writes, 0, "blur without editing does not create title");
+  heading.initial = "Kanban";
+  editor.innerText = "  Gestión de proyectos\ninformáticos ";
+  await instance.saveHeading(heading);
+  assert.equal(frontmatter.title, "Gestión de proyectos informáticos");
+  assert.equal(editor.contentEditable, "plaintext-only");
+  heading.initial = frontmatter.title;
+  editor.innerText = " ";
+  await instance.saveHeading(heading);
+  assert.equal(writes, 2);
+  assert.equal(Object.hasOwn(frontmatter, "title"), false);
+  assert.equal(frontmatter.icono, "kanban.png");
+  assert.equal(frontmatter.reviewed, false);
+  assert.deepEqual(frontmatter.aliases, ["Tablero"]);
+  assert.equal(file.path, "productividad/Kanban.md");
 });

@@ -1,5 +1,5 @@
 ---
-icono: curriculum
+icono: curriculum.png
 graphParent: "identidad"
 reviewed: false
 title: Currículum

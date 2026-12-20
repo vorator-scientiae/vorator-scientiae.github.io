@@ -1,5 +1,5 @@
 ---
-icono: roadmap
+icono: roadmap.png
 graphParent: "proyectos"
 reviewed: false
 title: Hoja de ruta de Vorator Scientiae

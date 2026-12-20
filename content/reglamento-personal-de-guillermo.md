@@ -1,5 +1,5 @@
 ---
-icono: reglamento
+icono: reglamento.png
 title: Reglamento personal de Guillermo
 description: Sátira humorística y autocrítica sobre las manías de Guillermo.
 reviewed: true
