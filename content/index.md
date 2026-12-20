@@ -4,6 +4,9 @@ icono: home
 title: Inicio
 description: Portfolio profesional y jardín digital.
 ---
+
+> [!failure] Atención, la complejidad de los ficheros de desarrollo está creciendo a un ritmo exponencial, difícil de gestionar por un único integrante. Es por ello que se va a realizar una reforma de la estructura del sistema, pudiéndose producir interrupciones en la creación de nuevas notas, una temporal bajada de calidad en la calidad de estas o cambios significativos en la interfaz.
+
 Bienvenido a mi portfolio y jardín digital. Este espacio conecta tecnología, proyectos y aficiones.
 
 - [[proyectos|Proyectos]]
