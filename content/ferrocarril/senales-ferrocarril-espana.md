@@ -3,7 +3,7 @@ title: Señales de ferrocarril en España
 description: Introducción divulgativa a las familias de señales ferroviarias españolas.
 graphParent: "ferrocarril/index"
 graphColor: "#e68279"
-graphIcon: "train"
+icono: senales-ferroviarias
 reviewed: false
 tags: [ferrocarril, senalizacion, seguridad-ferroviaria]
 ---

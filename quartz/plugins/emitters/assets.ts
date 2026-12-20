@@ -9,6 +9,7 @@ import { unreadableFileError } from "../../util/pluginErrors"
 import { QuartzConfig } from "../../cfg"
 import { visit } from "unist-util-visit"
 import { Element } from "hast"
+import { readNoteIconCatalog } from "../../util/noteIcons"
 
 function getPageTypeExtensions(ctx: BuildCtx): Set<string> {
   const extensions = new Set<string>()
@@ -42,8 +43,9 @@ function decode(value: string): string {
  * Site paths of everything published pages link to or embed. Page hrefs are relative to the
  * page's output location (its slug), and point at slugified file names.
  */
-function extractAssetReferences(content: ProcessedContent[]): Set<string> {
-  const assets = new Set<string>()
+function extractAssetReferences(content: ProcessedContent[], directory: string): Set<string> {
+  // Icons are referenced by render-time CSS rather than Markdown image nodes.
+  const assets = new Set<string>(readNoteIconCatalog(directory).values())
 
   for (const [tree, file] of content) {
     const location = file.data.slug ?? file.data.relativePath ?? ""
@@ -130,7 +132,7 @@ export const Assets: QuartzEmitterPlugin = () => {
       const allCandidates = await filesToCopy(ctx.argv, ctx.cfg, excludeExtensions)
 
       if (publishAssets === "referenced") {
-        const referencedAssets = extractAssetReferences(content)
+        const referencedAssets = extractAssetReferences(content, ctx.argv.directory)
         for (const fp of allCandidates) {
           if (isReferenced(referencedAssets, fp)) {
             yield copyFile(ctx.argv, fp)
@@ -152,10 +154,10 @@ export const Assets: QuartzEmitterPlugin = () => {
       // themselves appearing in changeEvents. In that case, reconcile the
       // full candidate set against the freshly-extracted references instead
       // of only looking at what changed on disk.
-      const markdownChanged = changeEvents.some((e) => path.extname(e.path) === ".md")
+      const markdownChanged = changeEvents.some((e) => path.extname(e.path) === ".md" || e.path === "note-icons/catalog.json")
 
       if (publishAssets === "referenced" && markdownChanged) {
-        const referencedAssets = extractAssetReferences(content)
+        const referencedAssets = extractAssetReferences(content, ctx.argv.directory)
         const allCandidates = await filesToCopy(ctx.argv, ctx.cfg, excludeExtensions)
         for (const fp of allCandidates) {
           const dest = joinSegments(ctx.argv.output, slugifyFilePath(fp)) as FilePath
@@ -169,7 +171,7 @@ export const Assets: QuartzEmitterPlugin = () => {
       }
 
       const referencedAssets =
-        publishAssets === "referenced" ? extractAssetReferences(content) : null
+        publishAssets === "referenced" ? extractAssetReferences(content, ctx.argv.directory) : null
 
       for (const changeEvent of changeEvents) {
         const ext = path.extname(changeEvent.path)

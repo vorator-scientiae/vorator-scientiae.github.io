@@ -1,4 +1,5 @@
 ---
+icono: pareto
 reviewed: true
 aliases:
   - Regla del 80/20

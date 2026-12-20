@@ -1,7 +1,7 @@
 ---
 graphColor: "#b6a4ef"
 graphParent: "index"
-graphIcon: "user"
+icono: curriculum
 reviewed: false
 title: Identidad
 ---

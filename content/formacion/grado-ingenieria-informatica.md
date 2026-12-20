@@ -2,7 +2,7 @@
 reviewed: true
 graphColor: "#73bc8c"
 graphParent: "index"
-graphIcon: "book"
+icono: formacion
 aliases:
   - grado-ingenieria-informatica
   - formacion/index

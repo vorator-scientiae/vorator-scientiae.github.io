@@ -1,7 +1,7 @@
 ---
 graphColor: "#e68279"
 graphParent: "index"
-graphIcon: "train"
+icono: ferrocarril
 reviewed: false
 title: Ferrocarril y Metro
 description: Material rodante, señalización, automatización y sistemas ferroviarios.

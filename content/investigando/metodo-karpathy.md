@@ -3,7 +3,7 @@ title: "Desarrollo de software con IA: el enfoque de Andrej Karpathy"
 description: Investigación sobre Software 1.0, 2.0 y 3.0, vibe coding, agentes de programación y verificación del código generado.
 graphParent: "investigando/index"
 graphColor: "#e5ba62"
-graphIcon: "code"
+icono: karpathy
 reviewed: false
 aliases: ["Método Karpathy", "Software 3.0", "Vibe coding"]
 tags: [investigacion, inteligencia-artificial, desarrollo-de-software, programacion]

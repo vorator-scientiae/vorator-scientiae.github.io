@@ -3,7 +3,7 @@ title: Efecto Dunning-Kruger
 description: Investigación sobre competencia, metacognición, autoevaluación y las limitaciones estadísticas del efecto Dunning-Kruger.
 graphParent: "investigando/index"
 graphColor: "#e5ba62"
-graphIcon: "search"
+icono: dunning-kruger
 reviewed: false
 aliases: ["Dunning-Kruger effect", "Efecto Dunning–Kruger"]
 tags: [investigacion, psicologia, metacognicion, aprendizaje]

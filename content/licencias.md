@@ -1,4 +1,5 @@
 ---
+icono: licencias
 title: Licencias y atribuciones
 description: Créditos y licencias de los recursos de terceros utilizados en Vorator Scientiae.
 ---

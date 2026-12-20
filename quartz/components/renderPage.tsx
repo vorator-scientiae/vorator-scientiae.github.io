@@ -4,6 +4,7 @@ import BodyConstructor from "./Body"
 import { WorkspaceHeader, WorkspaceFooter, workspaceData, WorkspaceReferences } from "./WorkspaceChrome"
 import { WorkspaceReviewBanner, WorkspaceReviewIndex, editorialSlug } from "./WorkspaceReview"
 import { siteBasePath } from "../util/basePath"
+import { noteIconStyles, readNoteIconCatalog } from "../util/noteIcons"
 import {
   CSSResource,
   JSResource,
@@ -461,11 +462,19 @@ export function renderPage(
   const direction = i18n(cfg.locale).direction ?? "ltr"
   // Under --serve the dev server serves the site below --baseDir (not baseUrl's path)
   const basePath = siteBasePath(componentData.ctx.argv, cfg.baseUrl)
+  const icons = noteIconStyles(
+    readNoteIconCatalog(componentData.ctx.argv.directory),
+    componentData.allFiles,
+    componentData.fileData,
+    slug,
+    basePath,
+  )
   const doc = (
     <html lang={lang} dir={direction}>
       <Head {...componentData} />
       <body data-slug={slug} data-basepath={basePath} data-workspace={JSON.stringify(referenceData)}>
         {frame.css && <style dangerouslySetInnerHTML={{ __html: frame.css }} />}
+        {icons && <style dangerouslySetInnerHTML={{ __html: icons }} />}
         <div id="quartz-root" class="page" data-frame={frame.name}>
           {slug === "index" && <WorkspaceHeader slug={slug} basePath={basePath} />}
           <WorkspaceReviewBanner file={componentData.fileData} basePath={basePath} />

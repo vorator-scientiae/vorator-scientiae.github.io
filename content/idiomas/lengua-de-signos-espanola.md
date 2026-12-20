@@ -1,4 +1,5 @@
 ---
+icono: lse
 graphColor: "#c19bed"
 graphParent: "index"
 title: Lengua de signos española (LSE)

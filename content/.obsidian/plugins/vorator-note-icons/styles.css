@@ -1,0 +1,27 @@
+/* Purely decorative; the text, link target and editor document stay unchanged. */
+.vorator-note-icon::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  margin-inline-end: .3em;
+  background: var(--vorator-note-icon-url) center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.inline-title.vorator-note-icon::before {
+  width: 64px;
+  height: 64px;
+}
+img.vorator-note-icon-widget {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  max-width: none;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-inline-end: .3em;
+  image-rendering: pixelated;
+}
+img.vorator-note-icon-widget[hidden] { display: none; }

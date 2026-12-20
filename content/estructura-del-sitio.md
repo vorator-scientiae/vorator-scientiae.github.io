@@ -3,7 +3,7 @@ title: Estructura e implementación de las páginas
 description: Organización del contenido, tipos de páginas, metadatos y convenciones para ampliar Vorator Scientiae.
 graphParent: proyectos
 graphColor: "#dca85c"
-graphIcon: code
+icono: estructura-del-sitio
 reviewed: false
 tags: [documentacion, desarrollo]
 ---
@@ -72,7 +72,7 @@ description: Descripción breve del contenido.
 reviewed: false
 graphParent: proyectos
 graphColor: "#6aa9ff"
-graphIcon: code
+icono: estructura-del-sitio
 tags:
   - tecnologia
 ---
@@ -104,7 +104,7 @@ Fuentes consultadas.
 | `aliases` | Nombres alternativos de una nota |
 | `graphParent` | Referencia al nodo padre en la organización del grafo |
 | `graphColor` | Color asociado al nodo |
-| `graphIcon` | Identificador del icono asociado al nodo |
+| `icono` | Identificador del icono de la nota en el catálogo `note-icons/catalog.json` (título y enlaces; no modifica el grafo) |
 | `reviewed` | Estado de revisión humana |
 
 Los campos del grafo aparecen en las páginas principales y en algunos índices; no todas las notas los declaran. No deben confundirse con la ruta física del archivo ni con los enlaces del cuerpo.

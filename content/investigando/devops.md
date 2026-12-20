@@ -3,7 +3,7 @@ title: DevOps
 description: Investigación sobre cultura DevOps, integración y entrega continua, infraestructura, observabilidad y fiabilidad del software.
 graphParent: "investigando/index"
 graphColor: "#e5ba62"
-graphIcon: "git-branch"
+icono: devops
 reviewed: false
 tags: [investigacion, devops, cicd, automatizacion, sre]
 ---

@@ -1,4 +1,5 @@
 ---
+icono: senalizacion-ferroviaria
 reviewed: false
 title: ASFA, PATO y sistemas ferroviarios
 description: Protección, conducción automática, apertura de puertas y control del tráfico ferroviario.

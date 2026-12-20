@@ -1,4 +1,5 @@
 ---
+icono: parkinson
 reviewed: true
 aliases:
   - ley-de-parkinson

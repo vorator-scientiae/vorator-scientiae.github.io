@@ -1,4 +1,5 @@
 ---
+icono: eisenhower
 reviewed: true
 title: Matriz de Eisenhower
 description: Método para priorizar tareas según su importancia y urgencia.

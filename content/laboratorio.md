@@ -1,7 +1,7 @@
 ---
 graphColor: "#5ec5c8"
 graphParent: "index"
-graphIcon: "flask"
+icono: laboratorio
 reviewed: true
 title: Laboratorio
 ---

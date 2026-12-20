@@ -1,4 +1,5 @@
 ---
+icono: gestion-proyectos
 reviewed: false
 title: Gestión de Proyectos Informáticos — UNED
 description: Asignatura 71014052 y notas sobre planificación, estimación, seguimiento y gestión del flujo de trabajo.

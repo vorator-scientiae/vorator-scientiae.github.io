@@ -1,4 +1,5 @@
 ---
+icono: curriculum
 graphParent: "identidad"
 reviewed: false
 title: Currículum

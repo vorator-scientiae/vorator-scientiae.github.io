@@ -3,7 +3,7 @@ title: Fotografía
 description: Experimentación con la luz, el tiempo de exposición, la composición y el revelado digital.
 graphParent: "index"
 graphColor: "#c19bed"
-graphIcon: camera
+icono: fotografia
 reviewed: false
 tags:
   - fotografia
