@@ -967,7 +967,7 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
 /* Note icons are selected from frontmatter during rendering. No icon means no pseudo-element.
    File-list cards already have their own icons; they are outside this integration. */
 .article-title::before,
-:is(article, .workspace-outgoing, .recent-notes, .workspace-review-index) a.internal:not(.workspace-file-entry):not(.broken)::before {
+:where(article, .workspace-outgoing, .recent-notes, .workspace-review-index) a.internal:not(.workspace-file-entry):not(.broken)::before {
   content: var(--workspace-note-icon-content, none);
   display: inline-block;
   width: 32px;
@@ -987,3 +987,6 @@ body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal)
   display: block;
   margin: 0;
 }
+
+/* A hover preview is a partial foreign page, not this page's title. */
+.popover .article-title::before { content: none; }
