@@ -990,3 +990,33 @@ body[data-slug="index"] article ul:has(> li > a.internal, > li > p > a.internal)
 
 /* A hover preview is a partial foreign page, not this page's title. */
 .popover .article-title::before { content: none; }
+
+
+// Visible note dates; retain the native content-meta reading time, not its duplicate date.
+.popover-hint:has(.workspace-note-dates) > .content-meta > time {
+  display: none;
+}
+
+.workspace-note-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.25rem;
+  margin: 0.5rem 0 1rem;
+  color: var(--darkgray);
+  font-size: 0.9rem;
+  line-height: 1.35;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

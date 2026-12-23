@@ -3,6 +3,7 @@ import { QuartzComponent, QuartzComponentProps } from "./types"
 import BodyConstructor from "./Body"
 import { WorkspaceHeader, WorkspaceFooter, workspaceData, WorkspaceReferences } from "./WorkspaceChrome"
 import { WorkspaceReviewBanner, WorkspaceReviewIndex, editorialSlug } from "./WorkspaceReview"
+import { WorkspaceNoteDates } from "./WorkspaceNoteDates"
 import { siteBasePath } from "../util/basePath"
 import { noteIconStyles, readNoteIconFiles } from "../util/noteIcons"
 import {
@@ -484,7 +485,7 @@ export function renderPage(
                 componentData,
                 head: Head,
                 header,
-                beforeBody,
+                beforeBody: [...beforeBody, WorkspaceNoteDates],
                 pageBody: Content,
                 afterBody: slug === editorialSlug ? [WorkspaceReviewIndex, ...afterBody] : afterBody,
                 left,
