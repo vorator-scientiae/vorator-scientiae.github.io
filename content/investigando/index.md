@@ -19,6 +19,8 @@ Esta sección recoge cuestiones técnicas y científicas que estoy **investigand
 
 - [[investigando/documentacion-infraestructura-ferroviaria|Documentación pública y señalización ferroviaria]] — normativa, nomenclatura y documentación oficial de Renfe y Adif.
 
+- [[investigando/toon|TOON (Token-Oriented Object Notation)]] — serialización de datos, eficiencia de tokens y comparación con JSON y CSV en modelos de lenguaje.
+
 ## Cómo registrar las investigaciones
 
 1. **Pregunta:** qué quiero entender o comprobar.
