@@ -11,8 +11,7 @@ icono: aleman.png
 ---
 ```
 
-Usa minúsculas ASCII, dígitos y guiones en los nombres. Para pixel art se
-recomiendan 64 × 64 px y fondo transparente. Puedes reutilizar un PNG en
+Usa minúsculas ASCII, dígitos y guiones en los nombres. Conserva la resolución nativa del dibujo, con lienzo cuadrado y fondo transparente. El estilo puede ser pixel art o retro, pero no reduzcas el PNG a 64 × 64 px ni cuantices su paleta para simularlo. Quartz y Obsidian ajustan el tamaño visual (32 o 64 px) mediante CSS, sin alterar el archivo. Puedes reutilizar un PNG en
 varias notas y reemplazarlo conservando su nombre. Borra la propiedad para
 quitar el icono. Para las notas académicas de la UNED, puedes usar `icono: uned.png`.
 Si el PNG no existe, la nota y sus enlaces se muestran sin
@@ -22,7 +21,7 @@ Si usabas un alias personalizado, sustituye ese alias por el nombre del archivo 
 Las menciones usan el icono de la **nota de destino**, no de la etiqueta visible
 (`[[productividad/kanban|Tablero de tareas]]`). El alias, el texto y la navegación
 no se reescriben. En Quartz se respeta la resolución de enlaces nativa (`data-slug`).
-No se modifica el explorador, el grafo ni los callouts.
+Las tarjetas de listas también usan el mismo PNG, si está disponible. Se conservan los iconos genéricos de estas tarjetas como respaldo. No se modifica el explorador, el grafo ni los callouts.
 
 ## Obsidian (local y sin conexión)
 El [README de instalación](content/.obsidian/plugins/vorator-note-icons/README.md)

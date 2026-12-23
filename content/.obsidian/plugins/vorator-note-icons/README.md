@@ -42,7 +42,7 @@ guardado al salir del campo.
 ## Asignar un icono
 
 Añade a la nota la propiedad `icono` con el nombre del PNG. Usa minúsculas
-ASCII, dígitos y guiones. Obsidian busca el archivo en las carpetas
+ASCII, dígitos y guiones. Conserva la resolución nativa del PNG cuadrado y su transparencia: el plugin adapta el tamaño visual a 32 o 64 px sin reducir la imagen. Obsidian busca el archivo en las carpetas
 `note-icons/` desde la nota hacia la raíz y usa la primera coincidencia.
 
 ```yaml

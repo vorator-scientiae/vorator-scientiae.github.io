@@ -964,8 +964,8 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
 }
 
 
-/* Note icons are selected from frontmatter during rendering. No icon means no pseudo-element.
-   File-list cards already have their own icons; they are outside this integration. */
+/* Note icons use the original PNG selected from frontmatter during rendering.
+   File-list cards use the same asset when available; legacy sprites are fallbacks. */
 .article-title::before,
 :where(article, .workspace-outgoing, .recent-notes, .workspace-review-index) a.internal:not(.workspace-file-entry):not(.broken)::before {
   content: var(--workspace-note-icon-content, none);
@@ -976,7 +976,7 @@ dialog.workspace-avatar-viewer[open] { display:flex; flex-direction:column; widt
   margin-inline-end: .3em;
   flex: 0 0 auto;
   background: var(--workspace-note-icon, none) center / contain no-repeat;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .article-title::before,
 article li a.internal:not(.workspace-file-entry):not(.broken)::before {

@@ -70,6 +70,25 @@ export function noteIconStyles(
   const own = iconFor(currentFile)
   if (own && currentSlug !== "404") styles.push(`.article-title::before${declarations(own)}`)
 
+  // File-list cards use the exact same original PNG, not a resampled sprite.
+  // Match the canonical slug; "foo" and "foo/index" are distinct pages.
+  for (const file of published) {
+    const icon = iconFor(file)
+    if (!icon) continue
+    const slug = file.slug!
+    const selectors = [`.workspace-file-entry[data-file-slug=${cssString(slug)}][data-file-kind] .workspace-file-icon`]
+    // A folder list may represent the source note as "folder/".
+    if (slug.endsWith("/index") && !published.some(other => other.slug === simple(slug))) {
+      selectors.push(`.workspace-file-entry[data-file-slug=${cssString(simple(slug))}][data-file-kind="folder"] .workspace-file-icon`)
+    }
+    styles.push(`${selectors.join(",")}{background:url(${cssString(basePath + "/" + icon)}) center / contain no-repeat;image-rendering:auto}`)
+  }
+  const reviewedIcon = addresses.get("revision-editorial")
+  if (reviewedIcon) {
+    styles.push(`.workspace-reviewed > strong::before{background:url(${cssString(basePath + "/" + reviewedIcon)}) center / contain no-repeat;image-rendering:auto}`)
+  }
+
+
   const currentDir = path.posix.dirname(currentSlug)
   for (const [slug, icon] of addresses) {
     if (!icon) continue

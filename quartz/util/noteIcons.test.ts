@@ -41,6 +41,7 @@ test("render-time styles use destination slugs, aliases, folders and the same PN
   assert.doesNotMatch(styles, /data-slug="otras\/notas"/)
   assert.doesNotMatch(noteIconStyles(iconFiles, [destination], source, "otras/notas", ""), /^\.article-title/)
   assert.match(styles, /:not\(\.workspace-file-entry\)/)
+  assert.match(styles, /\[data-file-slug="carpeta\/kanban"\]\[data-file-kind\] \.workspace-file-icon\{background:url\("\/site\/note-icons\/kanban\.png"\) center \/ contain no-repeat;image-rendering:auto\}/)
 })
 
 test("renames and special characters follow the updated slug, and draft/unknown icons are not exposed", () => {
@@ -56,4 +57,19 @@ test("renames and special characters follow the updated slug, and draft/unknown 
   assert.ok(!css.includes("sin-icono"))
   assert.ok(!css.includes("nombre-antiguo"))
   assert.equal(noteIconStyles(new Set(), [renamed], renamed, "nuevo", ""), "")
+})
+
+test("file-list icons share original assets and distinguish note/folder paths", () => {
+  const iconFiles = new Set(["note-icons/home.png", "note-icons/kanban.png", "note-icons/revision-editorial.png"])
+  const note = mockNote("carpeta", "home.png")
+  const folder = mockNote("carpeta/index", "kanban.png")
+  const reviewed = mockNote("revision-editorial", "revision-editorial.png")
+  const css = noteIconStyles(iconFiles, [note, folder, reviewed], note, "carpeta", "/site")
+  const rules = css.split("\n").filter(line => line.includes(".workspace-file-icon"))
+  assert.ok(rules.some(line => line.includes('[data-file-slug="carpeta"]') && line.includes("home.png")))
+  assert.ok(rules.some(line => line.includes('[data-file-slug="carpeta/index"]') &&
+    line.includes('[data-file-slug="carpeta/"][data-file-kind="folder"]') && line.includes("kanban.png")))
+  assert.match(css, /\.workspace-reviewed > strong::before\{background:url\("\/site\/note-icons\/revision-editorial\.png"\)/)
+  const hidden = mockNote("privada", "home.png", [], { draft: true })
+  assert.doesNotMatch(noteIconStyles(iconFiles, [hidden, note], note, "carpeta", "/site"), /privada/)
 })

@@ -70,7 +70,7 @@ export const PageList: QuartzComponent = ({ fileData, allFiles, limit, sort }: P
         const key = String(slug).replace(/(^|\/)index$/, "$1").replace(/\/$/, "")
         return <li class="section-li" key={slug}>
           <a class="internal internal-link workspace-file-entry" href={resolveRelative(fileData.slug!, slug)}
-            data-file-icon={key} data-file-kind={isFolderPath(slug) ? "folder" : "note"}>
+            data-file-icon={key} data-file-slug={slug} data-file-kind={isFolderPath(slug) ? "folder" : "note"}>
             <span class="workspace-file-icon" aria-hidden="true" />
             <span>{page.frontmatter?.title ?? key.split("/").pop()}</span>
           </a>

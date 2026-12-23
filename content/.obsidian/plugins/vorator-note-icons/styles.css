@@ -8,7 +8,7 @@
   vertical-align: middle;
   margin-inline-end: .3em;
   background: var(--vorator-note-icon-url) center / contain no-repeat;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .inline-title.vorator-note-icon::before {
   width: 64px;
@@ -22,7 +22,7 @@ img.vorator-note-icon-widget {
   object-fit: contain;
   vertical-align: middle;
   margin-inline-end: .3em;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 img.vorator-note-icon-widget[hidden] { display: none; }
 
